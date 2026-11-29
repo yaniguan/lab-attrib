@@ -43,9 +43,95 @@ try:
 except ImportError:  # pragma: no cover
     _np = None
 
+try:
+    import torch as _torch  # type: ignore[import-not-found]
+except ImportError:  # pragma: no cover
+    _torch = None
+
 _GOLDEN_PHI: float = (math.sqrt(5.0) - 1.0) * 0.5
 _LN4: float = math.log(4.0)
 _FOUR_LN2: float = 4.0 * math.log(2.0)
+
+
+def _fast_1d_float64_numpy(seq: Any, name: str, *, clamp_nonneg: bool = False) -> Any:
+    """Fast NumPy 1D finite float64 conversion rejecting booleans, NaN, and +-Infinity."""
+    assert _np is not None
+    if isinstance(seq, _np.ndarray):
+        if seq.dtype == _np.bool_ or seq.ndim != 1:
+            if seq.dtype == _np.bool_:
+                raise ValueError(f"{name}[0] must be a real number, got bool")
+            raise ValueError(f"{name} must be 1-dimensional, got shape {seq.shape}")
+        arr = seq.astype(_np.float64, copy=clamp_nonneg)
+    else:
+        for i, v in enumerate(seq):
+            if isinstance(v, bool):
+                raise ValueError(f"{name}[{i}] must be a real number, got bool {v!r}")
+        arr = _np.asarray(seq, dtype=_np.float64)
+        if arr.ndim != 1:
+            raise ValueError(f"{name} must be 1-dimensional, got shape {arr.shape}")
+    if not bool(_np.all(_np.isfinite(arr))):
+        bad_idx = int(_np.flatnonzero(~_np.isfinite(arr))[0])
+        raise ValueError(
+            f"{name}[{bad_idx}] must be finite (no NaN or Infinity), got {arr[bad_idx]!r}"
+        )
+    if clamp_nonneg:
+        _np.maximum(arr, 0.0, out=arr)
+    return arr
+
+
+def _fast_2d_float64_numpy(mat_in: Any, name: str, *, clamp_nonneg: bool = False) -> Any:
+    """Fast NumPy 2D finite float64 conversion rejecting booleans, NaN, and +-Infinity."""
+    assert _np is not None
+    if _torch is not None and isinstance(mat_in, _torch.Tensor):
+        if mat_in.dtype == _torch.bool:
+            raise ValueError(f"{name} must contain real numbers, got torch.bool")
+        arr_raw = mat_in.detach().cpu().numpy()
+    elif isinstance(mat_in, _np.ndarray):
+        if mat_in.dtype == _np.bool_:
+            raise ValueError(f"{name} must contain real numbers, got bool ndarray")
+        arr_raw = mat_in
+    else:
+        rows_list = list(mat_in)
+        if rows_list:
+            r0 = rows_list[0]
+            if isinstance(r0, (int, float)) and not isinstance(r0, bool):
+                for c_idx, val in enumerate(rows_list):
+                    if isinstance(val, bool):
+                        raise ValueError(f"{name}[{c_idx}] must be a real number, got bool {val!r}")
+            else:
+                expected_len = len(r0)
+                for r_idx, row in enumerate(rows_list):
+                    if len(row) != expected_len:
+                        raise ValueError(
+                            f"{name}[{r_idx}] length {len(row)} != {expected_len}"
+                        )
+                    if isinstance(row, _np.ndarray):
+                        if row.dtype == _np.bool_:
+                            raise ValueError(f"{name}[{r_idx}] must not have bool dtype")
+                    else:
+                        for c_idx, val in enumerate(row):
+                            if isinstance(val, bool):
+                                raise ValueError(
+                                    f"{name}[{r_idx}][{c_idx}] must be a real number, got bool {val!r}"
+                                )
+        arr_raw = _np.asarray(rows_list, dtype=_np.float64)
+
+    if arr_raw.dtype == _np.bool_:
+        raise ValueError(f"{name} must contain real numbers, got bool")
+    arr = arr_raw.astype(_np.float64, copy=clamp_nonneg)
+    if arr.ndim == 1:
+        arr = arr.reshape(1, -1)
+    elif arr.ndim != 2:
+        raise ValueError(f"{name} must be 2D, got shape {arr.shape}")
+    if arr.size > 0 and not bool(_np.all(_np.isfinite(arr))):
+        r_bad, c_bad = _np.argwhere(~_np.isfinite(arr))[0]
+        raise ValueError(
+            f"{name}[{int(r_bad)}][{int(c_bad)}] must be finite (no NaN or Infinity), "
+            f"got {arr[r_bad, c_bad]!r}"
+        )
+    if clamp_nonneg and arr.size > 0:
+        _np.maximum(arr, 0.0, out=arr)
+    return arr
 
 
 def _expand_nonneg_vector(
@@ -722,6 +808,102 @@ def elastic_nnls(
     Minimizes over `c >= 0`:
         `0.5 * sum_i w_i * (y_i - (A c)_i)^2 + sum_j l1_j * c_j + 0.5 * sum_j l2_j * c_j^2`.
     """
+    run_np = (_np is not None) if use_numpy is None else bool(use_numpy)
+    if run_np and _np is None:  # pragma: no cover
+        raise RuntimeError("use_numpy=True requested, but numpy is not installed")
+
+    tol_val = _require_finite_float(tol, "tol")
+    thresh_val = _require_finite_float(support_threshold, "support_threshold")
+    if tol_val <= 0.0:
+        raise ValueError("tol must be positive")
+    if thresh_val < 0.0:
+        raise ValueError("support_threshold must be non-negative")
+    if isinstance(max_iter, bool) or not isinstance(max_iter, int) or max_iter < 1:
+        raise ValueError("max_iter must be a positive integer")
+
+    if run_np:
+        assert _np is not None
+        y_arr = _fast_1d_float64_numpy(observed_y, "observed_y", clamp_nonneg=True)
+        m = int(y_arr.shape[0])
+        if m < 2:
+            raise ValueError("observed_y must have length >= 2")
+        p = len(columns)
+        l1_vec = _expand_nonneg_vector(l1_alpha, p, "l1_alpha")
+        l2_vec = _expand_nonneg_vector(l2_alpha, p, "l2_alpha")
+        if sample_weights is None:
+            w_arr = _np.ones(m, dtype=_np.float64)
+        else:
+            if len(sample_weights) != m:
+                raise ValueError("sample_weights length must match observed_y length")
+            w_arr = _fast_1d_float64_numpy(sample_weights, "sample_weights", clamp_nonneg=False)
+            if bool(_np.any(w_arr < 0.0)):
+                raise ValueError("sample_weights must be non-negative")
+            if float(_np.sum(w_arr)) <= 0.0:
+                raise ValueError("sample_weights must contain positive entries")
+        if p == 0:
+            obj0 = 0.5 * float(_np.sum(w_arr * y_arr * y_arr))
+            return ElasticNNLSResult(
+                weights=(),
+                fitted=tuple([0.0] * m),
+                objective=obj0,
+                kkt_max_violation=0.0,
+                iterations=0,
+                converged=True,
+                used_numpy=True,
+                support_indices=(),
+            )
+        for j, col in enumerate(columns):
+            if len(col) != m:
+                raise ValueError(f"columns[{j}] length {len(col)} != {m}")
+        cols_arr = _fast_2d_float64_numpy(columns, "columns", clamp_nonneg=False)  # (P, M)
+        sqrt_w_arr = _np.sqrt(w_arr)
+        y_w_arr = sqrt_w_arr * y_arr
+        w_cols_arr = cols_arr * sqrt_w_arr[None, :]
+        weights, _, kkt_viol, iters = _solve_elastic_nnls_numpy(
+            w_cols_arr, y_w_arr, l1_vec, l2_vec, tol_val, max_iter  # type: ignore[arg-type]
+        )
+        support = [j for j, c_val in enumerate(weights) if c_val > thresh_val]
+        if debias_support and any(v > 0.0 for v in l1_vec) and support:
+            always_keep = (
+                [j for j, keep in enumerate(unpenalized_Debias_mask) if keep]
+                if unpenalized_Debias_mask is not None
+                else []
+            )
+            kept = sorted(set(support) | set(always_keep))
+            sub_cols_arr = w_cols_arr[kept]
+            sub_l2 = [l2_vec[j] for j in kept]
+            sub_w, _, sub_kkt, sub_iters = _solve_elastic_nnls_numpy(
+                sub_cols_arr, y_w_arr, [0.0] * len(kept), sub_l2, tol_val, max_iter  # type: ignore[arg-type]
+            )
+            full_w = [0.0] * p
+            for local_i, orig_j in enumerate(kept):
+                full_w[orig_j] = sub_w[local_i]
+            weights = full_w
+            kkt_viol = sub_kkt
+            iters += sub_iters
+            support = [j for j, c_val in enumerate(weights) if c_val > thresh_val]
+            eval_l1 = [0.0] * p
+        else:
+            eval_l1 = l1_vec
+
+        w_np = _np.asarray(weights, dtype=_np.float64)
+        fitted_np = w_np @ cols_arr
+        diff_np = y_arr - fitted_np
+        rss = 0.5 * float(_np.sum(w_arr * diff_np * diff_np))
+        reg_l1 = sum(eval_l1[j] * weights[j] for j in range(p))
+        reg_l2 = 0.5 * sum(l2_vec[j] * (weights[j] ** 2) for j in range(p))
+        converged = kkt_viol <= max(tol_val * 100.0, 1e-6)
+        return ElasticNNLSResult(
+            weights=tuple(weights),
+            fitted=tuple(float(v) for v in fitted_np.tolist()),
+            objective=rss + reg_l1 + reg_l2,
+            kkt_max_violation=kkt_viol,
+            iterations=iters,
+            converged=converged,
+            used_numpy=True,
+            support_indices=tuple(support),
+        )
+
     y = [max(0.0, _require_finite_float(v, f"observed_y[{i}]")) for i, v in enumerate(observed_y)]
     m = len(y)
     if m < 2:
@@ -735,15 +917,6 @@ def elastic_nnls(
         cols_clean.append(
             [_require_finite_float(v, f"columns[{j}][{i}]") for i, v in enumerate(col)]
         )
-
-    tol_val = _require_finite_float(tol, "tol")
-    thresh_val = _require_finite_float(support_threshold, "support_threshold")
-    if tol_val <= 0.0:
-        raise ValueError("tol must be positive")
-    if thresh_val < 0.0:
-        raise ValueError("support_threshold must be non-negative")
-    if isinstance(max_iter, bool) or not isinstance(max_iter, int) or max_iter < 1:
-        raise ValueError("max_iter must be a positive integer")
 
     l1_vec = _expand_nonneg_vector(l1_alpha, p, "l1_alpha")
     l2_vec = _expand_nonneg_vector(l2_alpha, p, "l2_alpha")
@@ -762,10 +935,6 @@ def elastic_nnls(
         if sum(w_vec) <= 0.0:
             raise ValueError("sample_weights must contain positive entries")
 
-    run_np = (_np is not None) if use_numpy is None else bool(use_numpy)
-    if run_np and _np is None:  # pragma: no cover
-        raise RuntimeError("use_numpy=True requested, but numpy is not installed")
-
     if p == 0:
         obj0 = 0.5 * sum(w_vec[i] * y[i] * y[i] for i in range(m))
         return ElasticNNLSResult(
@@ -775,7 +944,7 @@ def elastic_nnls(
             kkt_max_violation=0.0,
             iterations=0,
             converged=True,
-            used_numpy=run_np,
+            used_numpy=False,
             support_indices=(),
         )
 
@@ -783,8 +952,9 @@ def elastic_nnls(
     y_w = [sqrt_w[i] * y[i] for i in range(m)]
     w_cols = [[sqrt_w[i] * cols_clean[j][i] for i in range(m)] for j in range(p)]
 
-    solver_fn = _solve_elastic_nnls_numpy if run_np else _solve_elastic_nnls_stdlib
-    weights, _, kkt_viol, iters = solver_fn(w_cols, y_w, l1_vec, l2_vec, tol_val, max_iter)
+    weights, _, kkt_viol, iters = _solve_elastic_nnls_stdlib(
+        w_cols, y_w, l1_vec, l2_vec, tol_val, max_iter
+    )
 
     support = [j for j, c_val in enumerate(weights) if c_val > thresh_val]
     if debias_support and any(v > 0.0 for v in l1_vec) and support:
@@ -796,7 +966,7 @@ def elastic_nnls(
         kept = sorted(set(support) | set(always_keep))
         sub_cols = [w_cols[j] for j in kept]
         sub_l2 = [l2_vec[j] for j in kept]
-        sub_w, _, sub_kkt, sub_iters = solver_fn(
+        sub_w, _, sub_kkt, sub_iters = _solve_elastic_nnls_stdlib(
             sub_cols, y_w, [0.0] * len(kept), sub_l2, tol_val, max_iter
         )
         full_w = [0.0] * p
@@ -829,8 +999,886 @@ def elastic_nnls(
         kkt_max_violation=kkt_viol,
         iterations=iters,
         converged=converged,
-        used_numpy=run_np,
+        used_numpy=False,
         support_indices=tuple(support),
+    )
+
+
+# ---------------------------------------------------------------------------
+# 2b. Batched Lipschitz-Exact Nesterov FISTA Non-Negative Deconvolution
+# ---------------------------------------------------------------------------
+
+
+@dataclass(frozen=True)
+class BatchFISTAResult:
+    """Structured output of batched Lipschitz-exact Nesterov FISTA non-negative deconvolution."""
+
+    weights: Any  # np.ndarray of shape (M, K) (or tuple[tuple[float, ...], ...] in stdlib mode)
+    fitted: Any  # np.ndarray of shape (M, N) (or tuple[tuple[float, ...], ...] in stdlib mode)
+    gram_matrix: Any  # np.ndarray of shape (K, K): G = D^T W D + diag(l2)
+    lipschitz_constant: float  # exact spectral norm L = ||G||_2
+    mse_per_spectrum: tuple[float, ...]
+    mean_mse: float
+    objectives: tuple[float, ...]
+    kkt_max_violation: float
+    kkt_per_spectrum: tuple[float, ...]
+    iterations: int
+    converged: bool
+    backend_used: str
+
+    def to_dict(self) -> dict[str, Any]:
+        return {
+            "n_spectra": len(self.mse_per_spectrum),
+            "lipschitz_constant": round(self.lipschitz_constant, 10),
+            "mean_mse": round(self.mean_mse, 12),
+            "kkt_max_violation": round(self.kkt_max_violation, 12),
+            "iterations": self.iterations,
+            "converged": self.converged,
+            "backend_used": self.backend_used,
+        }
+
+
+def _jacobi_symmetric_spectral_norm_stdlib(sym_mat: list[list[float]]) -> float:
+    """Exact largest eigenvalue of a real PSD symmetric matrix via cyclic Jacobi rotations."""
+    k = len(sym_mat)
+    if k == 0:
+        return 0.0
+    if k == 1:
+        return abs(sym_mat[0][0])
+    a = [row[:] for row in sym_mat]
+    for _ in range(48):
+        max_off = 0.0
+        for p in range(k):
+            for q in range(p + 1, k):
+                apq = abs(a[p][q])
+                if apq > max_off:
+                    max_off = apq
+                if apq <= 1e-15:
+                    continue
+                tau = (a[q][q] - a[p][p]) / (2.0 * a[p][q])
+                t = (1.0 / (abs(tau) + math.sqrt(1.0 + tau * tau))) * (
+                    1.0 if tau >= 0.0 else -1.0
+                )
+                c = 1.0 / math.sqrt(1.0 + t * t)
+                s = t * c
+                app = a[p][p]
+                aqq = a[q][q]
+                apq_signed = a[p][q]
+                a[p][p] = app - t * apq_signed
+                a[q][q] = aqq + t * apq_signed
+                a[p][q] = 0.0
+                a[q][p] = 0.0
+                for r in range(k):
+                    if r != p and r != q:
+                        arp = a[r][p]
+                        arq = a[r][q]
+                        a[r][p] = c * arp - s * arq
+                        a[p][r] = a[r][p]
+                        a[r][q] = s * arp + c * arq
+                        a[q][r] = a[r][q]
+        if max_off <= 1e-14:
+            break
+    return max(0.0, max(a[i][i] for i in range(k)))
+
+
+def _fista_core_numpy(
+    g_work: Any,
+    b_work: Any,
+    l1_work: Any,
+    active_mask: Any,
+    lipschitz_work: float,
+    tol: float,
+    max_iter: int,
+    check_every: int,
+    adaptive_restart: bool,
+    support_mask: Any | None = None,
+) -> tuple[Any, Any, float, int]:
+    """Vectorized BLAS Level-3 Nesterov FISTA kernel with O'Donoghue-Candes gradient restart."""
+    assert _np is not None
+    m_spec, k_comp = b_work.shape
+    c_mat = _np.zeros((m_spec, k_comp), dtype=_np.float64)
+    z_mat = _np.zeros((m_spec, k_comp), dtype=_np.float64)
+    if lipschitz_work <= 1e-30 or k_comp == 0:
+        return c_mat, _np.zeros(m_spec, dtype=_np.float64), 0.0, 0
+
+    inv_l = 1.0 / lipschitz_work
+    l1_step = (l1_work * inv_l)[None, :]
+    act_row = active_mask[None, :]
+    t_nest = _np.ones((m_spec, 1), dtype=_np.float64)
+    kkt_per = _np.zeros(m_spec, dtype=_np.float64)
+    kkt_max = float("inf")
+    iters_done = 0
+
+    for it in range(1, max_iter + 1):
+        iters_done = it
+        grad_z = z_mat @ g_work - b_work
+        c_next = z_mat - inv_l * grad_z - l1_step
+        _np.maximum(c_next, 0.0, out=c_next)
+        if support_mask is not None:
+            c_next *= support_mask
+        c_next[:, ~active_mask] = 0.0
+
+        diff = c_next - c_mat
+        if adaptive_restart:
+            # Generalized gradient inner product > 0 indicates Nesterov momentum overshoot
+            restart = _np.sum((z_mat - c_next) * diff, axis=1, keepdims=True) > 0.0
+            t_next = _np.where(
+                restart, 1.0, 0.5 * (1.0 + _np.sqrt(1.0 + 4.0 * t_nest * t_nest))
+            )
+            beta = _np.where(restart, 0.0, (t_nest - 1.0) / t_next)
+        else:
+            t_next = 0.5 * (1.0 + _np.sqrt(1.0 + 4.0 * t_nest * t_nest))
+            beta = (t_nest - 1.0) / t_next
+
+        z_mat = c_next + beta * diff
+        c_mat = c_next
+        t_nest = t_next
+
+        if (it % check_every == 0) or (it == max_iter):
+            grad_c = c_mat @ g_work - b_work + l1_work[None, :]
+            grad_c[:, ~active_mask] = 0.0
+            if support_mask is not None:
+                grad_c = _np.where(support_mask, grad_c, 0.0)
+            viol = _np.where(
+                c_mat > 1e-13, _np.abs(grad_c), _np.maximum(0.0, -grad_c)
+            )
+            viol = _np.where(act_row, viol, 0.0)
+            kkt_per = _np.max(viol, axis=1)
+            kkt_max = float(_np.max(kkt_per)) if m_spec > 0 else 0.0
+            if kkt_max <= tol:
+                break
+
+    return c_mat, kkt_per, kkt_max, iters_done
+
+
+def _deconvolve_batch_fista_torch(
+    spectra: Any,
+    dictionary: Any,
+    *,
+    l1_vec: list[float],
+    l2_vec: list[float],
+    sample_weights: Sequence[float] | None,
+    tol_val: float,
+    max_iter: int,
+    check_every: int,
+    adaptive_restart: bool,
+    equilibrate: bool,
+    debias_support: bool,
+    unpenalized_debias_mask: Sequence[bool] | None,
+    thresh_val: float,
+    clamp_observed: bool,
+    device: str | None,
+    dtype: Literal["float64", "float32"],
+) -> BatchFISTAResult:
+    """PyTorch (`CPU` / `CUDA`) tensor kernel for batched Gram-FISTA deconvolution."""
+    if _torch is None:  # pragma: no cover
+        raise RuntimeError("backend='torch' requested, but PyTorch is not installed")
+    if device is not None:
+        dev = _torch.device(device)
+        if dev.type == "cuda" and not _torch.cuda.is_available():
+            raise RuntimeError(
+                f"CUDA device {device!r} requested, but torch.cuda.is_available() is False"
+            )
+    elif isinstance(spectra, _torch.Tensor):
+        dev = spectra.device
+    elif isinstance(dictionary, _torch.Tensor):
+        dev = dictionary.device
+    else:
+        dev = _torch.device("cuda" if _torch.cuda.is_available() else "cpu")
+
+    t_dtype = _torch.float32 if dtype == "float32" else _torch.float64
+
+    with _torch.inference_mode():
+        if isinstance(spectra, _torch.Tensor):
+            if spectra.dtype == _torch.bool:
+                raise ValueError("spectra must contain real numbers, got torch.bool")
+            y_t = spectra.to(device=dev, dtype=t_dtype)
+            if y_t.ndim == 1:
+                y_t = y_t.unsqueeze(0)
+            elif y_t.ndim != 2:
+                raise ValueError(f"spectra must be 1D or 2D, got shape {tuple(y_t.shape)}")
+            if not bool(_torch.all(_torch.isfinite(y_t)).item()):
+                raise ValueError("spectra must be finite (no NaN or Infinity)")
+            if clamp_observed:
+                y_t = _torch.clamp_min(y_t, 0.0)
+        elif _np is not None:
+            y_np = _fast_2d_float64_numpy(spectra, "spectra", clamp_nonneg=clamp_observed)
+            y_t = _torch.as_tensor(y_np, dtype=t_dtype, device=dev)
+        else:  # pragma: no cover
+            y_t = _torch.tensor(spectra, dtype=t_dtype, device=dev)
+            if y_t.ndim == 1:
+                y_t = y_t.unsqueeze(0)
+            if clamp_observed:
+                y_t = _torch.clamp_min(y_t, 0.0)
+
+        m_spec, n_chan = int(y_t.shape[0]), int(y_t.shape[1])
+        if m_spec < 1 or n_chan < 2:
+            raise ValueError(
+                f"spectra shape ({m_spec}, {n_chan}) requires n_spectra >= 1 and n_channels >= 2"
+            )
+
+        if isinstance(dictionary, _torch.Tensor):
+            if dictionary.dtype == _torch.bool:
+                raise ValueError("dictionary must contain real numbers, got torch.bool")
+            d_t = dictionary.to(device=dev, dtype=t_dtype)
+            if d_t.ndim != 2:
+                raise ValueError(f"dictionary must be 2D, got shape {tuple(d_t.shape)}")
+            if not bool(_torch.all(_torch.isfinite(d_t)).item()):
+                raise ValueError("dictionary must be finite (no NaN or Infinity)")
+        elif _np is not None:
+            d_np = _fast_2d_float64_numpy(dictionary, "dictionary", clamp_nonneg=False)
+            d_t = _torch.as_tensor(d_np, dtype=t_dtype, device=dev)
+        else:  # pragma: no cover
+            d_t = _torch.tensor(dictionary, dtype=t_dtype, device=dev)
+
+        if int(d_t.shape[0]) != n_chan:
+            raise ValueError(
+                f"dictionary shape {tuple(d_t.shape)} first axis must match spectra n_channels={n_chan}"
+            )
+        k_comp = int(d_t.shape[1])
+
+        if sample_weights is None:
+            w_t = _torch.ones(n_chan, dtype=t_dtype, device=dev)
+            d_w = d_t
+            y_w = y_t
+        else:
+            if len(sample_weights) != n_chan:
+                raise ValueError("sample_weights length must match spectra n_channels")
+            w_list = [
+                _require_finite_float(v, f"sample_weights[{i}]")
+                for i, v in enumerate(sample_weights)
+            ]
+            if any(v < 0.0 for v in w_list):
+                raise ValueError("sample_weights must be non-negative")
+            if sum(w_list) <= 0.0:
+                raise ValueError("sample_weights must contain positive entries")
+            w_t = _torch.tensor(w_list, dtype=t_dtype, device=dev)
+            sqrt_w = _torch.sqrt(w_t)
+            d_w = d_t * sqrt_w.unsqueeze(1)
+            y_w = y_t * sqrt_w.unsqueeze(0)
+
+        l1_t = _torch.tensor(l1_vec, dtype=t_dtype, device=dev)
+        l2_t = _torch.tensor(l2_vec, dtype=t_dtype, device=dev)
+
+        if k_comp == 0:
+            fitted_t = _torch.zeros_like(y_t)
+            mse_t = _torch.mean(w_t.unsqueeze(0) * (y_t * y_t), dim=1)
+            obj_t = 0.5 * _torch.sum(w_t.unsqueeze(0) * (y_t * y_t), dim=1)
+            weights_out = (
+                _np.zeros((m_spec, 0), dtype=_np.float64)
+                if _np is not None
+                else tuple(() for _ in range(m_spec))
+            )
+            fitted_out = (
+                fitted_t.cpu().numpy()
+                if _np is not None
+                else tuple(tuple(float(v) for v in row) for row in fitted_t.cpu().tolist())
+            )
+            gram_out = _np.zeros((0, 0), dtype=_np.float64) if _np is not None else ()
+            mse_list = tuple(float(v) for v in mse_t.cpu().tolist())
+            return BatchFISTAResult(
+                weights=weights_out,
+                fitted=fitted_out,
+                gram_matrix=gram_out,
+                lipschitz_constant=0.0,
+                mse_per_spectrum=mse_list,
+                mean_mse=float(sum(mse_list) / max(1, m_spec)),
+                objectives=tuple(float(v) for v in obj_t.cpu().tolist()),
+                kkt_max_violation=0.0,
+                kkt_per_spectrum=tuple(0.0 for _ in range(m_spec)),
+                iterations=0,
+                converged=True,
+                backend_used=f"torch:{dev}",
+            )
+
+        # Precompute Gram matrix G = D_w^T D_w + diag(l2) and exact spectral norm L = ||G||_2 ONCE
+        col_sq = _torch.sum(d_w * d_w, dim=0)
+        gram_t = (d_w.T @ d_w) + _torch.diag(l2_t)
+        gram_t = 0.5 * (gram_t + gram_t.T)
+        lipschitz_exact = float(_torch.linalg.eigvalsh(gram_t)[-1].item())
+        b_t = y_w @ d_w
+
+        diag_g = _torch.diag(gram_t)
+        active_t = (col_sq > 1e-30) & (diag_g > 1e-30)
+
+        if equilibrate:
+            scales_t = _torch.ones(k_comp, dtype=t_dtype, device=dev)
+            scales_t[active_t] = _torch.sqrt(diag_g[active_t])
+            inv_s = _torch.zeros(k_comp, dtype=t_dtype, device=dev)
+            inv_s[active_t] = 1.0 / scales_t[active_t]
+            g_work = gram_t * (inv_s.unsqueeze(1) * inv_s.unsqueeze(0))
+            g_work = 0.5 * (g_work + g_work.T)
+            l_work = (
+                float(_torch.linalg.eigvalsh(g_work)[-1].item())
+                if bool(_torch.any(active_t).item())
+                else 0.0
+            )
+            b_work = b_t * inv_s.unsqueeze(0)
+            l1_work = l1_t * inv_s
+        else:
+            inv_s = _torch.where(
+                active_t,
+                _torch.ones(k_comp, dtype=t_dtype, device=dev),
+                _torch.zeros(k_comp, dtype=t_dtype, device=dev),
+            )
+            g_work = gram_t
+            l_work = lipschitz_exact
+            b_work = b_t
+            l1_work = l1_t
+
+        def _run_torch_fista(
+            l1_vec_cur: Any,
+            supp_mask: Any | None = None,
+        ) -> tuple[Any, Any, float, int]:
+            c_cur = _torch.zeros((m_spec, k_comp), dtype=t_dtype, device=dev)
+            z_cur = _torch.zeros((m_spec, k_comp), dtype=t_dtype, device=dev)
+            if l_work <= 1e-30:
+                return c_cur, _torch.zeros(m_spec, dtype=t_dtype, device=dev), 0.0, 0
+            inv_lw = 1.0 / l_work
+            l1_st = (l1_vec_cur * inv_lw).unsqueeze(0)
+            t_cur = _torch.ones((m_spec, 1), dtype=t_dtype, device=dev)
+            ones_t = _torch.ones((m_spec, 1), dtype=t_dtype, device=dev)
+            zeros_t = _torch.zeros((m_spec, 1), dtype=t_dtype, device=dev)
+            act_r = active_t.unsqueeze(0)
+            kkt_p = _torch.zeros(m_spec, dtype=t_dtype, device=dev)
+            kkt_m = float("inf")
+            it_done = 0
+
+            for it_idx in range(1, max_iter + 1):
+                it_done = it_idx
+                grad_z = z_cur @ g_work - b_work
+                c_nxt = _torch.clamp_min(z_cur - inv_lw * grad_z - l1_st, 0.0)
+                if supp_mask is not None:
+                    c_nxt = c_nxt * supp_mask
+                c_nxt = _torch.where(act_r, c_nxt, 0.0)
+
+                df = c_nxt - c_cur
+                if adaptive_restart:
+                    rest = _torch.sum((z_cur - c_nxt) * df, dim=1, keepdim=True) > 0.0
+                    t_nxt = _torch.where(
+                        rest, ones_t, 0.5 * (1.0 + _torch.sqrt(1.0 + 4.0 * t_cur * t_cur))
+                    )
+                    bt = _torch.where(rest, zeros_t, (t_cur - 1.0) / t_nxt)
+                else:
+                    t_nxt = 0.5 * (1.0 + _torch.sqrt(1.0 + 4.0 * t_cur * t_cur))
+                    bt = (t_cur - 1.0) / t_nxt
+                z_cur = c_nxt + bt * df
+                c_cur = c_nxt
+                t_cur = t_nxt
+
+                if (it_idx % check_every == 0) or (it_idx == max_iter):
+                    gc = c_cur @ g_work - b_work + l1_vec_cur.unsqueeze(0)
+                    gc = _torch.where(act_r, gc, 0.0)
+                    if supp_mask is not None:
+                        gc = _torch.where(supp_mask > 0.0, gc, 0.0)
+                    vl = _torch.where(
+                        c_cur > 1e-13, _torch.abs(gc), _torch.clamp_min(-gc, 0.0)
+                    )
+                    kkt_p = _torch.amax(vl, dim=1)
+                    kkt_m = float(_torch.amax(kkt_p).item())
+                    if kkt_m <= tol_val:
+                        break
+            return c_cur, kkt_p, kkt_m, it_done
+
+        c_scaled, kkt_p_t, kkt_max, iters = _run_torch_fista(l1_work)
+        c_unscaled = c_scaled * inv_s.unsqueeze(0)
+
+        if debias_support and any(v > 0.0 for v in l1_vec):
+            supp_b = c_unscaled > thresh_val
+            if unpenalized_debias_mask is not None:
+                keep_t = _torch.tensor(
+                    [bool(v) for v in unpenalized_debias_mask],
+                    dtype=_torch.bool,
+                    device=dev,
+                ).unsqueeze(0)
+                supp_b = supp_b | keep_t
+            if bool(_torch.any(supp_b).item()):
+                c_deb, kkt_p_t, kkt_max, deb_iters = _run_torch_fista(
+                    _torch.zeros_like(l1_work), supp_b.to(dtype=t_dtype)
+                )
+                c_unscaled = c_deb * inv_s.unsqueeze(0)
+                iters += deb_iters
+                eval_l1_t = _torch.zeros_like(l1_t)
+            else:
+                eval_l1_t = l1_t
+        else:
+            eval_l1_t = l1_t
+
+        fitted_t = c_unscaled @ d_t.T
+        err_t = y_t - fitted_t
+        w_err_sq = w_t.unsqueeze(0) * (err_t * err_t)
+        mse_t = _torch.mean(w_err_sq, dim=1)
+        obj_t = (
+            0.5 * _torch.sum(w_err_sq, dim=1)
+            + _torch.sum(c_unscaled * eval_l1_t.unsqueeze(0), dim=1)
+            + 0.5 * _torch.sum((c_unscaled * c_unscaled) * l2_t.unsqueeze(0), dim=1)
+        )
+        eff_tol = max(tol_val * 100.0, 1e-5 if dtype == "float32" else 1e-6)
+        converged = kkt_max <= eff_tol
+
+        mse_tuple = tuple(float(v) for v in mse_t.cpu().tolist())
+        obj_tuple = tuple(float(v) for v in obj_t.cpu().tolist())
+        kkt_tuple = tuple(float(v) for v in kkt_p_t.cpu().tolist())
+        mean_mse = float(sum(mse_tuple) / max(1, m_spec))
+
+        if _np is not None:
+            weights_host: Any = c_unscaled.to(dtype=_torch.float64).cpu().numpy()
+            fitted_host: Any = fitted_t.to(dtype=_torch.float64).cpu().numpy()
+            gram_host: Any = gram_t.to(dtype=_torch.float64).cpu().numpy()
+        else:  # pragma: no cover
+            weights_host = tuple(tuple(float(v) for v in row) for row in c_unscaled.cpu().tolist())
+            fitted_host = tuple(tuple(float(v) for v in row) for row in fitted_t.cpu().tolist())
+            gram_host = tuple(tuple(float(v) for v in row) for row in gram_t.cpu().tolist())
+
+        return BatchFISTAResult(
+            weights=weights_host,
+            fitted=fitted_host,
+            gram_matrix=gram_host,
+            lipschitz_constant=lipschitz_exact,
+            mse_per_spectrum=mse_tuple,
+            mean_mse=mean_mse,
+            objectives=obj_tuple,
+            kkt_max_violation=kkt_max,
+            kkt_per_spectrum=kkt_tuple,
+            iterations=iters,
+            converged=converged,
+            backend_used=f"torch:{dev}",
+        )
+
+
+def deconvolve_batch_fista(
+    spectra: Any,
+    dictionary: Any,
+    *,
+    l1_alpha: float | Sequence[float] = 0.0,
+    l2_alpha: float | Sequence[float] = 0.0,
+    sample_weights: Sequence[float] | None = None,
+    tol: float = 1e-7,
+    max_iter: int = 500,
+    check_every: int = 20,
+    adaptive_restart: bool = True,
+    equilibrate: bool = True,
+    debias_support: bool = False,
+    unpenalized_debias_mask: Sequence[bool] | None = None,
+    support_threshold: float = 1e-6,
+    clamp_observed: bool = True,
+    backend: Literal["auto", "numpy", "torch", "stdlib"] = "auto",
+    device: str | None = None,
+    dtype: Literal["float64", "float32"] = "float64",
+) -> BatchFISTAResult:
+    """Batched Lipschitz-exact Nesterov FISTA non-negative spectral deconvolution.
+
+    Solves simultaneously across all `M` spectra (`m = 0 .. M - 1`, e.g. `M = 384` wells):
+        `min_{C_m >= 0} 0.5 * ||W^{1/2}(D C_m^T - y_m^T)||_2^2 + sum_j l1_j C_{m,j} + 0.5 * sum_j l2_j C_{m,j}^2`
+    by precomputing the exact Gram matrix `G = D^T W D + diag(l2)` (`K x K`) and exact spectral
+    Lipschitz constant `L = ||G||_2` ONCE across the batch, turning `M` separate `O(N K^2)` QR
+    active-set loops into compact `O(M K^2)` BLAS Level-3 / cuBLAS `GEMM` steps with per-spectrum
+    O'Donoghue-Candes gradient-mapping momentum restarts.
+
+    Parameters
+    ----------
+    spectra:
+        2D batch of `M` observed spectra of shape `(M, N)` (or 1D `(N,)` promoted to `(1, N)`).
+    dictionary:
+        2D reference dictionary `D` of shape `(N, K)` whose columns are the `K` basis spectra.
+    """
+    tol_val = _require_finite_float(tol, "tol")
+    thresh_val = _require_finite_float(support_threshold, "support_threshold")
+    if tol_val <= 0.0:
+        raise ValueError("tol must be positive")
+    if thresh_val < 0.0:
+        raise ValueError("support_threshold must be non-negative")
+    if isinstance(max_iter, bool) or not isinstance(max_iter, int) or max_iter < 1:
+        raise ValueError("max_iter must be a positive integer")
+    if isinstance(check_every, bool) or not isinstance(check_every, int) or check_every < 1:
+        raise ValueError("check_every must be a positive integer")
+    if backend not in ("auto", "numpy", "torch", "stdlib"):
+        raise ValueError(f"backend must be 'auto', 'numpy', 'torch', or 'stdlib', got {backend!r}")
+    if dtype not in ("float64", "float32"):
+        raise ValueError(f"dtype must be 'float64' or 'float32', got {dtype!r}")
+
+    # Determine execution backend
+    if backend == "auto":
+        if (
+            _torch is not None
+            and (
+                isinstance(spectra, _torch.Tensor)
+                or isinstance(dictionary, _torch.Tensor)
+                or device is not None
+            )
+        ):
+            resolved_backend = "torch"
+        elif _np is not None:
+            resolved_backend = "numpy"
+        else:
+            resolved_backend = "stdlib"
+    else:
+        resolved_backend = backend
+
+    if resolved_backend == "torch":
+        # Determine K upfront for l1/l2 expansion
+        if _torch is not None and isinstance(dictionary, _torch.Tensor):
+            if dictionary.ndim != 2:
+                raise ValueError(f"dictionary must be 2D, got shape {tuple(dictionary.shape)}")
+            k_peek = int(dictionary.shape[1])
+        elif _np is not None and isinstance(dictionary, _np.ndarray):
+            if dictionary.ndim != 2:
+                raise ValueError(f"dictionary must be 2D, got shape {dictionary.shape}")
+            k_peek = int(dictionary.shape[1])
+        else:
+            d_rows = list(dictionary)
+            if not d_rows:
+                raise ValueError("dictionary must have >= 2 channel rows")
+            k_peek = len(d_rows[0])
+        l1_vec_t = _expand_nonneg_vector(l1_alpha, k_peek, "l1_alpha")
+        l2_vec_t = _expand_nonneg_vector(l2_alpha, k_peek, "l2_alpha")
+        return _deconvolve_batch_fista_torch(
+            spectra,
+            dictionary,
+            l1_vec=l1_vec_t,
+            l2_vec=l2_vec_t,
+            sample_weights=sample_weights,
+            tol_val=tol_val,
+            max_iter=max_iter,
+            check_every=check_every,
+            adaptive_restart=adaptive_restart,
+            equilibrate=equilibrate,
+            debias_support=debias_support,
+            unpenalized_debias_mask=unpenalized_debias_mask,
+            thresh_val=thresh_val,
+            clamp_observed=clamp_observed,
+            device=device,
+            dtype=dtype,
+        )
+
+    if resolved_backend == "numpy":
+        if _np is None:  # pragma: no cover
+            raise RuntimeError("backend='numpy' requested, but numpy is not installed")
+        y_mat = _fast_2d_float64_numpy(spectra, "spectra", clamp_nonneg=clamp_observed)
+        m_spec, n_chan = int(y_mat.shape[0]), int(y_mat.shape[1])
+        if m_spec < 1 or n_chan < 2:
+            raise ValueError(
+                f"spectra shape ({m_spec}, {n_chan}) requires n_spectra >= 1 and n_channels >= 2"
+            )
+        d_mat = _fast_2d_float64_numpy(dictionary, "dictionary", clamp_nonneg=False)
+        if int(d_mat.shape[0]) != n_chan:
+            raise ValueError(
+                f"dictionary shape {d_mat.shape} first axis must match spectra n_channels={n_chan}"
+            )
+        k_comp = int(d_mat.shape[1])
+        l1_vec = _expand_nonneg_vector(l1_alpha, k_comp, "l1_alpha")
+        l2_vec = _expand_nonneg_vector(l2_alpha, k_comp, "l2_alpha")
+        l1_arr = _np.asarray(l1_vec, dtype=_np.float64)
+        l2_arr = _np.asarray(l2_vec, dtype=_np.float64)
+
+        if sample_weights is None:
+            w_arr = _np.ones(n_chan, dtype=_np.float64)
+            d_w = d_mat
+            y_w = y_mat
+        else:
+            if len(sample_weights) != n_chan:
+                raise ValueError("sample_weights length must match spectra n_channels")
+            w_arr = _fast_1d_float64_numpy(sample_weights, "sample_weights", clamp_nonneg=False)
+            if bool(_np.any(w_arr < 0.0)):
+                raise ValueError("sample_weights must be non-negative")
+            if float(_np.sum(w_arr)) <= 0.0:
+                raise ValueError("sample_weights must contain positive entries")
+            sqrt_w = _np.sqrt(w_arr)
+            d_w = d_mat * sqrt_w[:, None]
+            y_w = y_mat * sqrt_w[None, :]
+
+        if k_comp == 0:
+            fitted_zero = _np.zeros_like(y_mat)
+            w_sq0 = w_arr[None, :] * (y_mat * y_mat)
+            mse_arr0 = _np.mean(w_sq0, axis=1)
+            obj_arr0 = 0.5 * _np.sum(w_sq0, axis=1)
+            mse_t0 = tuple(float(v) for v in mse_arr0.tolist())
+            return BatchFISTAResult(
+                weights=_np.zeros((m_spec, 0), dtype=_np.float64),
+                fitted=fitted_zero,
+                gram_matrix=_np.zeros((0, 0), dtype=_np.float64),
+                lipschitz_constant=0.0,
+                mse_per_spectrum=mse_t0,
+                mean_mse=float(_np.mean(mse_arr0)),
+                objectives=tuple(float(v) for v in obj_arr0.tolist()),
+                kkt_max_violation=0.0,
+                kkt_per_spectrum=tuple(0.0 for _ in range(m_spec)),
+                iterations=0,
+                converged=True,
+                backend_used="numpy",
+            )
+
+        # Precompute Gram matrix G = D_w^T D_w + diag(l2) and exact spectral norm L = ||G||_2 ONCE
+        col_sq = _np.sum(d_w * d_w, axis=0)
+        gram = (d_w.T @ d_w) + _np.diag(l2_arr)
+        gram = 0.5 * (gram + gram.T)
+        lipschitz_exact = float(_np.linalg.eigvalsh(gram)[-1])
+        b_mat = y_w @ d_w
+
+        diag_g = _np.diag(gram)
+        active = (col_sq > 1e-30) & (diag_g > 1e-30)
+
+        if equilibrate:
+            scales = _np.ones(k_comp, dtype=_np.float64)
+            scales[active] = _np.sqrt(diag_g[active])
+            inv_s = _np.zeros(k_comp, dtype=_np.float64)
+            inv_s[active] = 1.0 / scales[active]
+            g_work = gram * (inv_s[:, None] * inv_s[None, :])
+            g_work = 0.5 * (g_work + g_work.T)
+            l_work = float(_np.linalg.eigvalsh(g_work)[-1]) if bool(_np.any(active)) else 0.0
+            b_work = b_mat * inv_s[None, :]
+            l1_work = l1_arr * inv_s
+        else:
+            inv_s = _np.where(active, 1.0, 0.0)
+            g_work = gram
+            l_work = lipschitz_exact
+            b_work = b_mat
+            l1_work = l1_arr
+
+        c_scaled, kkt_per, kkt_max, iters = _fista_core_numpy(
+            g_work,
+            b_work,
+            l1_work,
+            active,
+            l_work,
+            tol_val,
+            max_iter,
+            check_every,
+            adaptive_restart,
+        )
+        c_unscaled = c_scaled * inv_s[None, :]
+
+        if debias_support and bool(_np.any(l1_arr > 0.0)):
+            supp_mask = c_unscaled > thresh_val
+            if unpenalized_debias_mask is not None:
+                keep_arr = _np.asarray([bool(v) for v in unpenalized_debias_mask], dtype=bool)
+                supp_mask = supp_mask | keep_arr[None, :]
+            if bool(_np.any(supp_mask)):
+                c_deb, kkt_per, kkt_max, deb_iters = _fista_core_numpy(
+                    g_work,
+                    b_work,
+                    _np.zeros_like(l1_work),
+                    active,
+                    l_work,
+                    tol_val,
+                    max_iter,
+                    check_every,
+                    adaptive_restart,
+                    support_mask=supp_mask.astype(_np.float64),
+                )
+                c_unscaled = c_deb * inv_s[None, :]
+                iters += deb_iters
+                eval_l1_arr = _np.zeros_like(l1_arr)
+            else:
+                eval_l1_arr = l1_arr
+        else:
+            eval_l1_arr = l1_arr
+
+        fitted_mat = c_unscaled @ d_mat.T
+        err_mat = y_mat - fitted_mat
+        w_err_sq = w_arr[None, :] * (err_mat * err_mat)
+        mse_arr = _np.mean(w_err_sq, axis=1)
+        obj_arr = (
+            0.5 * _np.sum(w_err_sq, axis=1)
+            + (c_unscaled @ eval_l1_arr)
+            + 0.5 * ((c_unscaled * c_unscaled) @ l2_arr)
+        )
+        converged = kkt_max <= max(tol_val * 100.0, 1e-6)
+        return BatchFISTAResult(
+            weights=c_unscaled,
+            fitted=fitted_mat,
+            gram_matrix=gram,
+            lipschitz_constant=lipschitz_exact,
+            mse_per_spectrum=tuple(float(v) for v in mse_arr.tolist()),
+            mean_mse=float(_np.mean(mse_arr)),
+            objectives=tuple(float(v) for v in obj_arr.tolist()),
+            kkt_max_violation=kkt_max,
+            kkt_per_spectrum=tuple(float(v) for v in kkt_per.tolist()),
+            iterations=iters,
+            converged=converged,
+            backend_used="numpy",
+        )
+
+    # Pure-Python stdlib fallback (`resolved_backend == "stdlib"`)
+    raw_spec_list = list(spectra)
+    if not raw_spec_list:
+        raise ValueError("spectra must contain >= 1 spectrum")
+    if isinstance(raw_spec_list[0], (int, float)) and not isinstance(raw_spec_list[0], bool):
+        raw_spec_list = [raw_spec_list]
+    y_rows: list[list[float]] = []
+    n_chan_std: int | None = None
+    for m_idx, row in enumerate(raw_spec_list):
+        cleaned_r = [
+            (
+                max(0.0, _require_finite_float(v, f"spectra[{m_idx}][{i}]"))
+                if clamp_observed
+                else _require_finite_float(v, f"spectra[{m_idx}][{i}]")
+            )
+            for i, v in enumerate(row)
+        ]
+        if n_chan_std is None:
+            n_chan_std = len(cleaned_r)
+        elif len(cleaned_r) != n_chan_std:
+            raise ValueError(f"spectra[{m_idx}] length {len(cleaned_r)} != {n_chan_std}")
+        y_rows.append(cleaned_r)
+    assert n_chan_std is not None
+    if n_chan_std < 2:
+        raise ValueError("spectra must have n_channels >= 2")
+    m_spec_std = len(y_rows)
+
+    d_rows_raw = list(dictionary)
+    if len(d_rows_raw) != n_chan_std:
+        raise ValueError(
+            f"dictionary row count {len(d_rows_raw)} must match spectra n_channels={n_chan_std}"
+        )
+    k_std = len(d_rows_raw[0])
+    d_rows_std: list[list[float]] = []
+    for i_idx, d_row in enumerate(d_rows_raw):
+        if len(d_row) != k_std:
+            raise ValueError(f"dictionary[{i_idx}] length {len(d_row)} != {k_std}")
+        d_rows_std.append(
+            [_require_finite_float(v, f"dictionary[{i_idx}][{j}]") for j, v in enumerate(d_row)]
+        )
+
+    l1_std = _expand_nonneg_vector(l1_alpha, k_std, "l1_alpha")
+    l2_std = _expand_nonneg_vector(l2_alpha, k_std, "l2_alpha")
+    if sample_weights is None:
+        w_std = [1.0] * n_chan_std
+    else:
+        if len(sample_weights) != n_chan_std:
+            raise ValueError("sample_weights length must match spectra n_channels")
+        w_std = [_require_finite_float(v, f"sample_weights[{i}]") for i, v in enumerate(sample_weights)]
+        if any(v < 0.0 for v in w_std):
+            raise ValueError("sample_weights must be non-negative")
+        if sum(w_std) <= 0.0:
+            raise ValueError("sample_weights must contain positive entries")
+
+    sqrt_w_std = [math.sqrt(v) for v in w_std]
+    dw_std = [
+        [sqrt_w_std[i] * d_rows_std[i][j] for j in range(k_std)] for i in range(n_chan_std)
+    ]
+    yw_std = [
+        [sqrt_w_std[i] * y_rows[m_i][i] for i in range(n_chan_std)] for m_i in range(m_spec_std)
+    ]
+
+    gram_std = [[0.0] * k_std for _ in range(k_std)]
+    col_sq_std = [sum(dw_std[i][j] ** 2 for i in range(n_chan_std)) for j in range(k_std)]
+    for j in range(k_std):
+        for k2 in range(j, k_std):
+            g_val = sum(dw_std[i][j] * dw_std[i][k2] for i in range(n_chan_std)) + (
+                l2_std[j] if j == k2 else 0.0
+            )
+            gram_std[j][k2] = g_val
+            gram_std[k2][j] = g_val
+    l_exact_std = _jacobi_symmetric_spectral_norm_stdlib(gram_std)
+
+    b_std = [
+        [sum(yw_std[m_i][i] * dw_std[i][j] for i in range(n_chan_std)) for j in range(k_std)]
+        for m_i in range(m_spec_std)
+    ]
+    act_std = [col_sq_std[j] > 1e-30 and gram_std[j][j] > 1e-30 for j in range(k_std)]
+    if equilibrate:
+        inv_s_std = [1.0 / math.sqrt(gram_std[j][j]) if act_std[j] else 0.0 for j in range(k_std)]
+        g_w_std = [
+            [gram_std[j][k2] * inv_s_std[j] * inv_s_std[k2] for k2 in range(k_std)]
+            for j in range(k_std)
+        ]
+        l_w_std = _jacobi_symmetric_spectral_norm_stdlib(g_w_std) if any(act_std) else 0.0
+        b_w_std = [[b_std[m_i][j] * inv_s_std[j] for j in range(k_std)] for m_i in range(m_spec_std)]
+        l1_w_std = [l1_std[j] * inv_s_std[j] for j in range(k_std)]
+    else:
+        inv_s_std = [1.0 if act_std[j] else 0.0 for j in range(k_std)]
+        g_w_std = gram_std
+        l_w_std = l_exact_std
+        b_w_std = b_std
+        l1_w_std = l1_std
+
+    c_std = [[0.0] * k_std for _ in range(m_spec_std)]
+    z_std = [[0.0] * k_std for _ in range(m_spec_std)]
+    t_std = [1.0] * m_spec_std
+    kkt_per_std = [0.0] * m_spec_std
+    kkt_max_std = 0.0
+    iters_std = 0
+
+    if l_w_std > 1e-30 and k_std > 0:
+        inv_lw_std = 1.0 / l_w_std
+        for it_s in range(1, max_iter + 1):
+            iters_std = it_s
+            for m_i in range(m_spec_std):
+                zm = z_std[m_i]
+                cm = c_std[m_i]
+                bm = b_w_std[m_i]
+                c_nxt_m = [0.0] * k_std
+                for j in range(k_std):
+                    if not act_std[j]:
+                        continue
+                    gj = sum(zm[k2] * g_w_std[k2][j] for k2 in range(k_std)) - bm[j]
+                    c_nxt_m[j] = max(0.0, zm[j] - inv_lw_std * (gj + l1_w_std[j]))
+                restart_m = adaptive_restart and (
+                    sum((zm[j] - c_nxt_m[j]) * (c_nxt_m[j] - cm[j]) for j in range(k_std)) > 0.0
+                )
+                if restart_m:
+                    t_nxt_m = 1.0
+                    beta_m = 0.0
+                else:
+                    t_nxt_m = 0.5 * (1.0 + math.sqrt(1.0 + 4.0 * t_std[m_i] * t_std[m_i]))
+                    beta_m = (t_std[m_i] - 1.0) / t_nxt_m
+                z_std[m_i] = [c_nxt_m[j] + beta_m * (c_nxt_m[j] - cm[j]) for j in range(k_std)]
+                c_std[m_i] = c_nxt_m
+                t_std[m_i] = t_nxt_m
+
+            if (it_s % check_every == 0) or (it_s == max_iter):
+                kkt_max_std = 0.0
+                for m_i in range(m_spec_std):
+                    cm = c_std[m_i]
+                    bm = b_w_std[m_i]
+                    v_m = 0.0
+                    for j in range(k_std):
+                        if not act_std[j]:
+                            continue
+                        gj = sum(cm[k2] * g_w_std[k2][j] for k2 in range(k_std)) - bm[j] + l1_w_std[j]
+                        vj = abs(gj) if cm[j] > 1e-13 else max(0.0, -gj)
+                        if vj > v_m:
+                            v_m = vj
+                    kkt_per_std[m_i] = v_m
+                    if v_m > kkt_max_std:
+                        kkt_max_std = v_m
+                if kkt_max_std <= tol_val:
+                    break
+
+    c_un_std = [[c_std[m_i][j] * inv_s_std[j] for j in range(k_std)] for m_i in range(m_spec_std)]
+    fitted_std: list[tuple[float, ...]] = []
+    mse_std: list[float] = []
+    obj_std: list[float] = []
+    for m_i in range(m_spec_std):
+        cw = c_un_std[m_i]
+        fit_m = tuple(
+            sum(cw[j] * d_rows_std[i][j] for j in range(k_std)) for i in range(n_chan_std)
+        )
+        fitted_std.append(fit_m)
+        w_err_m = sum(
+            w_std[i] * ((y_rows[m_i][i] - fit_m[i]) ** 2) for i in range(n_chan_std)
+        )
+        mse_std.append(w_err_m / float(n_chan_std))
+        obj_std.append(
+            0.5 * w_err_m
+            + sum(l1_std[j] * cw[j] for j in range(k_std))
+            + 0.5 * sum(l2_std[j] * (cw[j] ** 2) for j in range(k_std))
+        )
+
+    return BatchFISTAResult(
+        weights=tuple(tuple(row) for row in c_un_std),
+        fitted=tuple(fitted_std),
+        gram_matrix=tuple(tuple(row) for row in gram_std),
+        lipschitz_constant=l_exact_std,
+        mse_per_spectrum=tuple(mse_std),
+        mean_mse=sum(mse_std) / float(max(1, m_spec_std)),
+        objectives=tuple(obj_std),
+        kkt_max_violation=kkt_max_std,
+        kkt_per_spectrum=tuple(kkt_per_std),
+        iterations=iters_std,
+        converged=kkt_max_std <= max(tol_val * 100.0, 1e-6),
+        backend_used="stdlib",
     )
 
 

@@ -1,0 +1,290 @@
+{
+  "benchmark_schema": "lab-attrib-r14-squeeze/v1",
+  "round": "R14",
+  "repository": "lab-attrib",
+  "layer": "L4",
+  "hardware": {
+    "os": "Windows 11",
+    "machine": "AMD64",
+    "processor": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+    "python_version": "3.13.13",
+    "numpy_version": "2.4.6",
+    "torch_version": "2.15.0+cpu",
+    "cuda_available": false,
+    "cuda_device": null
+  },
+  "batched_fista_spectral_deconvolution": {
+    "plate384_512ch_20basis": {
+      "m_wells": 384,
+      "n_channels": 512,
+      "n_dictionary_columns": 20,
+      "lipschitz_constant_L": 131.923242,
+      "before_per_well_legacy_elastic_nnls": {
+        "plate_384_ms": 462.347,
+        "spectra_per_sec": 830.55,
+        "mean_mse": 0.0001925291,
+        "mean_objective": 0.1290007397
+      },
+      "before_per_well_fastpath_elastic_nnls": {
+        "plate_384_ms": 400.056,
+        "spectra_per_sec": 959.87
+      },
+      "before_per_well_deconvolve_spectrum": {
+        "plate_384_ms": 1996.628,
+        "spectra_per_sec": 192.32
+      },
+      "after_batched_gram_fista_numpy": {
+        "plate_384_p50_ms": 6.519,
+        "plate_384_p99_ms": 6.767,
+        "spectra_per_sec": 58902.9,
+        "speedup_vs_legacy_per_well": 70.92,
+        "speedup_vs_fast_per_well": 61.37,
+        "mean_mse": 0.0001925291,
+        "mse_leq_baseline": true,
+        "mean_objective": 0.1290007397,
+        "max_abs_objective_diff": 0.0,
+        "kkt_max_violation": 3.09e-08,
+        "iterations": 100
+      },
+      "after_whole_plate_deconvolve_spectrum_batch": {
+        "plate_384_p50_ms": 16.745,
+        "spectra_per_sec": 22931.9,
+        "speedup_vs_per_well_deconvolve_spectrum": 119.24,
+        "blame_verdict_agreement_pct": 100.0
+      },
+      "after_batched_gram_fista_torch": {
+        "available": true,
+        "cpu_float64": {
+          "plate_384_p50_ms": 11.732,
+          "spectra_per_sec": 32731.6,
+          "speedup_vs_legacy_per_well": 39.41,
+          "speedup_vs_fast_per_well": 34.1,
+          "mean_mse": 0.0001925291,
+          "mse_leq_baseline": true,
+          "iterations": 100,
+          "kkt_max_violation": 3.09e-08
+        },
+        "cpu_float32": {
+          "plate_384_p50_ms": 7.676,
+          "spectra_per_sec": 50029.3,
+          "speedup_vs_legacy_per_well": 60.24,
+          "speedup_vs_fast_per_well": 52.12,
+          "mean_mse": 0.0001925291,
+          "mse_leq_baseline": true,
+          "iterations": 60,
+          "kkt_max_violation": 6.1989e-06
+        }
+      }
+    },
+    "plate384_1024ch_28basis": {
+      "m_wells": 384,
+      "n_channels": 1024,
+      "n_dictionary_columns": 28,
+      "lipschitz_constant_L": 267.857351,
+      "before_per_well_legacy_elastic_nnls": {
+        "plate_384_ms": 873.687,
+        "spectra_per_sec": 439.52,
+        "mean_mse": 0.0001921013,
+        "mean_objective": 0.1788290081
+      },
+      "before_per_well_fastpath_elastic_nnls": {
+        "plate_384_ms": 1140.658,
+        "spectra_per_sec": 336.65
+      },
+      "before_per_well_deconvolve_spectrum": {
+        "plate_384_ms": 6045.389,
+        "spectra_per_sec": 63.52
+      },
+      "after_batched_gram_fista_numpy": {
+        "plate_384_p50_ms": 10.174,
+        "plate_384_p99_ms": 12.782,
+        "spectra_per_sec": 37743.6,
+        "speedup_vs_legacy_per_well": 85.88,
+        "speedup_vs_fast_per_well": 112.12,
+        "mean_mse": 0.0001921013,
+        "mse_leq_baseline": true,
+        "mean_objective": 0.1788290081,
+        "max_abs_objective_diff": 0.0,
+        "kkt_max_violation": 5.99e-08,
+        "iterations": 100
+      },
+      "after_whole_plate_deconvolve_spectrum_batch": {
+        "plate_384_p50_ms": 42.571,
+        "spectra_per_sec": 9020.3,
+        "speedup_vs_per_well_deconvolve_spectrum": 142.01,
+        "blame_verdict_agreement_pct": 100.0
+      },
+      "after_batched_gram_fista_torch": {
+        "available": true,
+        "cpu_float64": {
+          "plate_384_p50_ms": 19.979,
+          "spectra_per_sec": 19220.3,
+          "speedup_vs_legacy_per_well": 43.73,
+          "speedup_vs_fast_per_well": 57.09,
+          "mean_mse": 0.0001921013,
+          "mse_leq_baseline": true,
+          "iterations": 100,
+          "kkt_max_violation": 5.99e-08
+        },
+        "cpu_float32": {
+          "plate_384_p50_ms": 16.35,
+          "spectra_per_sec": 23486.5,
+          "speedup_vs_legacy_per_well": 53.44,
+          "speedup_vs_fast_per_well": 69.77,
+          "mean_mse": 0.0001921013,
+          "mse_leq_baseline": true,
+          "iterations": 80,
+          "kkt_max_violation": 1.6689e-06
+        }
+      }
+    }
+  },
+  "plate_spatial_hardware_attribution": {
+    "plate_96_8x12": {
+      "plate_shape": [
+        8,
+        12
+      ],
+      "n_plates_evaluated": 320,
+      "latency_ms": {
+        "mean_ms": 0.829,
+        "p50_ms": 0.6995,
+        "p95_ms": 1.3537,
+        "p99_ms": 1.499,
+        "plates_per_sec": 1429.5,
+        "sub_2ms_target_met": true
+      },
+      "dominant_fault_attribution": {
+        "accuracy": 0.9906,
+        "macro_f1": 0.9857,
+        "per_class": {
+          "NONE": {
+            "precision": 1.0,
+            "recall": 0.925,
+            "f1": 0.961
+          },
+          "ROW_STRIPE_CLOG_OR_GAIN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "COLUMN_DISPENSING_DRIFT": {
+            "precision": 0.9639,
+            "recall": 1.0,
+            "f1": 0.9816
+          },
+          "PERIMETER_EVAPORATION_EDGE": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          }
+        }
+      },
+      "multilabel_fault_detection": {
+        "macro_f1": 0.9418,
+        "per_fault": {
+          "ROW_STRIPE_CLOG_OR_GAIN": {
+            "precision": 0.9836,
+            "recall": 1.0,
+            "f1": 0.9917
+          },
+          "COLUMN_DISPENSING_DRIFT": {
+            "precision": 0.8955,
+            "recall": 1.0,
+            "f1": 0.9449
+          },
+          "PERIMETER_EVAPORATION_EDGE": {
+            "precision": 0.9524,
+            "recall": 0.8333,
+            "f1": 0.8889
+          }
+        }
+      },
+      "compound_biological_hit_recovery": {
+        "before_naive_raw_plate_z": {
+          "precision": 0.3702,
+          "recall": 0.8007,
+          "f1": 0.5063
+        },
+        "after_spatial_huber_deconvolution": {
+          "precision": 0.9689,
+          "recall": 0.9995,
+          "f1": 0.984
+        }
+      }
+    },
+    "plate_384_16x24": {
+      "plate_shape": [
+        16,
+        24
+      ],
+      "n_plates_evaluated": 320,
+      "latency_ms": {
+        "mean_ms": 0.9049,
+        "p50_ms": 0.8371,
+        "p95_ms": 1.3122,
+        "p99_ms": 1.5529,
+        "plates_per_sec": 1194.7,
+        "sub_2ms_target_met": true
+      },
+      "dominant_fault_attribution": {
+        "accuracy": 0.9938,
+        "macro_f1": 0.9905,
+        "per_class": {
+          "NONE": {
+            "precision": 1.0,
+            "recall": 0.95,
+            "f1": 0.9744
+          },
+          "ROW_STRIPE_CLOG_OR_GAIN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "COLUMN_DISPENSING_DRIFT": {
+            "precision": 0.9877,
+            "recall": 1.0,
+            "f1": 0.9938
+          },
+          "PERIMETER_EVAPORATION_EDGE": {
+            "precision": 0.9877,
+            "recall": 1.0,
+            "f1": 0.9938
+          }
+        }
+      },
+      "multilabel_fault_detection": {
+        "macro_f1": 0.9654,
+        "per_fault": {
+          "ROW_STRIPE_CLOG_OR_GAIN": {
+            "precision": 1.0,
+            "recall": 1.0,
+            "f1": 1.0
+          },
+          "COLUMN_DISPENSING_DRIFT": {
+            "precision": 0.8759,
+            "recall": 1.0,
+            "f1": 0.9339
+          },
+          "PERIMETER_EVAPORATION_EDGE": {
+            "precision": 0.9664,
+            "recall": 0.9583,
+            "f1": 0.9623
+          }
+        }
+      },
+      "compound_biological_hit_recovery": {
+        "before_naive_raw_plate_z": {
+          "precision": 0.4277,
+          "recall": 0.8193,
+          "f1": 0.562
+        },
+        "after_spatial_huber_deconvolution": {
+          "precision": 0.994,
+          "recall": 0.9999,
+          "f1": 0.9969
+        }
+      }
+    }
+  }
+}
