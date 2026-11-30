@@ -43,12 +43,14 @@ from lab_attrib.blame import (
     route_diagnostic_action,
 )
 from lab_attrib.deconvolution import (
+    BatchFISTAResult,
     ChimeraAnalysisResult,
     ElasticNNLSResult,
     MultiphaseAttributionResult,
     build_pseudo_voigt_spectrum,
     caglioti_fwhm,
     convolve_pseudo_voigt_broadening,
+    deconvolve_batch_fista,
     deconvolve_frontier_spectrum,
     deconvolve_multiphase_library,
     detect_msms_chimera,
@@ -102,10 +104,18 @@ from lab_attrib.orthogonal_router import (
     OrthogonalRoutingDecision,
     route_orthogonal_assay,
 )
+from lab_attrib.plate_spatial import (
+    PlateFaultAttributionResult,
+    PlateHardwareFault,
+    attribute_plate_batch,
+    attribute_plate_hardware_faults,
+    well_index_to_label,
+)
 from lab_attrib.xrd_deconvolve import (
     DeconvolutionResult,
     build_gaussian_spectrum,
     deconvolve_spectrum,
+    deconvolve_spectrum_batch,
 )
 
 __version__ = "0.1.0"
@@ -115,6 +125,7 @@ __all__ = [
     "AttributedSteppingStone",
     "AttributionOutcome",
     "AttributionReport",
+    "BatchFISTAResult",
     "CertifiedLedger",
     "CertifiedLedgerEntry",
     "ChimeraAnalysisResult",
@@ -147,6 +158,8 @@ __all__ = [
     "OrthogonalAssayReadout",
     "OrthogonalModality",
     "OrthogonalRoutingDecision",
+    "PlateFaultAttributionResult",
+    "PlateHardwareFault",
     "REFERENCE_MINERAL_PHASES",
     "RamanSpectrumRecord",
     "ReferenceMineralPhase",
@@ -155,6 +168,8 @@ __all__ = [
     "__version__",
     "admit_to_scientific_memory",
     "attribute_assay_outcome",
+    "attribute_plate_batch",
+    "attribute_plate_hardware_faults",
     "build_gaussian_spectrum",
     "build_pseudo_voigt_spectrum",
     "build_synthetic_esol_pool",
@@ -163,9 +178,11 @@ __all__ = [
     "characterization_identifiable",
     "check_attributed_frontier_update",
     "convolve_pseudo_voigt_broadening",
+    "deconvolve_batch_fista",
     "deconvolve_frontier_spectrum",
     "deconvolve_multiphase_library",
     "deconvolve_spectrum",
+    "deconvolve_spectrum_batch",
     "deconvolve_xy_diffractogram",
     "detect_msms_chimera",
     "diagnose_assay",
@@ -203,4 +220,5 @@ __all__ = [
     "run_offline_reference_panel_benchmark",
     "spectral_entropy",
     "verify_inclusion_proof",
+    "well_index_to_label",
 ]

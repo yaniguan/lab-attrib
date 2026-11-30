@@ -989,3 +989,392 @@ def deconvolve_spectrum(
         empirical_noise_rms=empirical_hf_rms,
         diagnostic_notes=tuple(notes),
     )
+
+
+def deconvolve_spectrum_batch(
+    observed_batch: Any,
+    precursor_spectra: Sequence[Sequence[float]],
+    target_spectrum: Sequence[float],
+    *,
+    min_hit_amplitude: float = 0.20,
+    noise_sigma: float = 0.025,
+    naive_cosine_threshold: float = 0.70,
+    weights: Sequence[float] | None = None,
+    two_theta_grid: Sequence[float] | None = None,
+    max_peak_shift_deg: float = 0.0,
+    allow_peak_shift_bins: int = 0,
+    max_strain_scale: float = 0.0,
+    background_poly_degree: int | None = None,
+    max_background_ratio: float = 5.0,
+    l1_alpha: float = 0.0,
+    l2_alpha: float = 0.0,
+    pseudo_voigt_fwhm_add: float = 0.0,
+    pseudo_voigt_eta: float = 0.5,
+    tol: float = 1e-7,
+    max_iter: int = 500,
+    backend: str = "auto",
+    device: str | None = None,
+) -> list[DeconvolutionResult]:
+    """Whole-plate batched spectral/XRD ghost-peak deconvolution via `deconvolve_batch_fista`.
+
+    Constructs the shared warped/broadened/background dictionary `D` (`N x K`), Gram matrix
+    `G = D^T W D`, and exact spectral Lipschitz constant `L = ||G||_2` ONCE across all `M`
+    spectra (e.g. `M = 96` or `384` microplate wells), then computes vectorized `R_wp`,
+    precursor peak-overlap shadowing, Rice high-frequency residual noise, and `AssayTelemetry`
+    certification metrics in bulk BLAS.
+    """
+    from lab_attrib.deconvolution import (
+        _fast_2d_float64_numpy,
+        convolve_pseudo_voigt_broadening,
+        deconvolve_batch_fista,
+    )
+
+    m = len(target_spectrum)
+    if m < 2:
+        raise ValueError("Spectrum must contain at least 2 channels")
+    s_target = [
+        max(0.0, _require_finite_float(v, f"target_spectrum[{i}]"))
+        for i, v in enumerate(target_spectrum)
+    ]
+    prec_cols: list[list[float]] = []
+    for idx, p_spec in enumerate(precursor_spectra):
+        if len(p_spec) != m:
+            raise ValueError(f"precursor_spectra[{idx}] length {len(p_spec)} != {m}")
+        prec_cols.append(
+            [
+                max(0.0, _require_finite_float(v, f"precursor_spectra[{idx}][{i}]"))
+                for i, v in enumerate(p_spec)
+            ]
+        )
+
+    min_hit_amp = _require_finite_float(min_hit_amplitude, "min_hit_amplitude")
+    sigma_val = _require_finite_float(noise_sigma, "noise_sigma")
+    naive_thresh = _require_finite_float(naive_cosine_threshold, "naive_cosine_threshold")
+    tol_val = _require_finite_float(tol, "tol")
+    shift_deg_val = _require_finite_float(max_peak_shift_deg, "max_peak_shift_deg")
+    strain_val = _require_finite_float(max_strain_scale, "max_strain_scale")
+    max_bg_ratio = _require_finite_float(max_background_ratio, "max_background_ratio")
+    l1_val = _require_finite_float(l1_alpha, "l1_alpha")
+    l2_val = _require_finite_float(l2_alpha, "l2_alpha")
+    pv_fwhm_val = _require_finite_float(pseudo_voigt_fwhm_add, "pseudo_voigt_fwhm_add")
+    pv_eta_val = _require_finite_float(pseudo_voigt_eta, "pseudo_voigt_eta")
+
+    if min_hit_amp <= 0.0:
+        raise ValueError("min_hit_amplitude must be positive")
+    if sigma_val <= 0.0:
+        raise ValueError("noise_sigma must be positive")
+    if tol_val <= 0.0:
+        raise ValueError("tol must be positive")
+    if isinstance(max_iter, bool) or not isinstance(max_iter, int) or max_iter < 1:
+        raise ValueError("max_iter must be a positive integer")
+    if (
+        isinstance(allow_peak_shift_bins, bool)
+        or not isinstance(allow_peak_shift_bins, int)
+        or allow_peak_shift_bins < 0
+    ):
+        raise ValueError("allow_peak_shift_bins must be a non-negative integer")
+    if shift_deg_val < 0.0 or strain_val < 0.0 or l1_val < 0.0 or l2_val < 0.0 or pv_fwhm_val < 0.0:
+        raise ValueError("shift, strain, regularization, and broadening parameters must be >= 0")
+    if not (0.0 <= pv_eta_val <= 1.0):
+        raise ValueError("pseudo_voigt_eta must lie in [0, 1]")
+    if background_poly_degree is not None:
+        if (
+            isinstance(background_poly_degree, bool)
+            or not isinstance(background_poly_degree, int)
+            or not (0 <= background_poly_degree <= 8)
+        ):
+            raise ValueError("background_poly_degree must be an integer in [0, 8]")
+
+    target_norm = math.sqrt(sum(v * v for v in s_target))
+    if target_norm <= 1e-15:
+        raise ValueError("target_spectrum must have non-zero L2 norm")
+
+    if weights is None:
+        w_profile = [1.0] * m
+    else:
+        if len(weights) != m:
+            raise ValueError("weights length must match spectrum length")
+        w_profile = [_require_finite_float(w_raw, f"weights[{i}]") for i, w_raw in enumerate(weights)]
+        if any(w < 0.0 for w in w_profile):
+            raise ValueError("weights must be non-negative")
+        if sum(w_profile) <= 0.0:
+            raise ValueError("weights must contain positive entries")
+
+    min_ref_sq = sum(w_profile[i] * ((min_hit_amp * s_target[i]) ** 2) for i in range(m))
+    if min_ref_sq <= 1e-18:
+        raise ValueError("weights must have positive support on target_spectrum")
+
+    if two_theta_grid is not None:
+        if len(two_theta_grid) != m:
+            raise ValueError("two_theta_grid length must match spectrum length")
+        grid_x = [
+            _require_finite_float(v, f"two_theta_grid[{i}]")
+            for i, v in enumerate(two_theta_grid)
+        ]
+        for i in range(m - 1):
+            if grid_x[i + 1] <= grid_x[i]:
+                raise ValueError("two_theta_grid must be strictly increasing")
+        is_angles_deg = True
+    else:
+        grid_x = [float(i) for i in range(m)]
+        is_angles_deg = False
+
+    dx_mean = (grid_x[-1] - grid_x[0]) / float(m - 1)
+    effective_shift_bound = max(shift_deg_val, float(allow_peak_shift_bins) * dx_mean)
+
+    if pv_fwhm_val > 0.0:
+        broadened_precs: list[list[float]] = []
+        for p_col in prec_cols:
+            p_max = max(p_col)
+            conv_p = convolve_pseudo_voigt_broadening(
+                p_col, grid_x, fwhm_add=pv_fwhm_val, eta=pv_eta_val
+            )
+            c_max = max(conv_p)
+            scale_p = (p_max / c_max) if (p_max > 1e-15 and c_max > 1e-15) else 1.0
+            broadened_precs.append([v * scale_p for v in conv_p])
+        prec_cols = broadened_precs
+
+        t_max = max(s_target)
+        conv_t = convolve_pseudo_voigt_broadening(
+            s_target, grid_x, fwhm_add=pv_fwhm_val, eta=pv_eta_val
+        )
+        ct_max = max(conv_t)
+        scale_t = (t_max / ct_max) if (t_max > 1e-15 and ct_max > 1e-15) else 1.0
+        s_target = [v * scale_t for v in conv_t]
+        target_norm = math.sqrt(sum(v * v for v in s_target))
+
+    s_unit_unshifted = [v / target_norm for v in s_target]
+    max_basis_cos = 0.0
+    for p_col in prec_cols:
+        p_norm = math.sqrt(sum(v * v for v in p_col))
+        if p_norm > 1e-15:
+            cos_pt = sum(p_col[i] * s_unit_unshifted[i] for i in range(m)) / p_norm
+            if cos_pt > max_basis_cos:
+                max_basis_cos = min(1.0, max(0.0, cos_pt))
+
+    if effective_shift_bound > 0.0:
+        fine_step = min(0.025 if is_angles_deg else 0.25, 0.5 * dx_mean)
+        n_half = min(20, max(2, int(math.ceil(effective_shift_bound / max(1e-9, fine_step)))))
+        shift_grid = [
+            effective_shift_bound * (k / float(n_half)) for k in range(-n_half, n_half + 1)
+        ]
+    else:
+        shift_grid = [0.0]
+
+    strain_grid = [-strain_val, 0.0, strain_val] if strain_val > 0.0 else [0.0]
+    warp_params = [(sh, st) for sh in shift_grid for st in strain_grid]
+
+    design_cols: list[list[float]] = []
+    prec_slices: list[tuple[int, int]] = []
+    for p_col in prec_cols:
+        start_idx = len(design_cols)
+        for sh, st in warp_params:
+            design_cols.append(
+                _catmull_rom_warp(p_col, grid_x, sh, st, is_angles_deg=is_angles_deg)
+            )
+        prec_slices.append((start_idx, len(design_cols)))
+
+    target_start = len(design_cols)
+    target_warped_cols: list[list[float]] = []
+    for sh, st in warp_params:
+        warped_t = _catmull_rom_warp(s_target, grid_x, sh, st, is_angles_deg=is_angles_deg)
+        design_cols.append(warped_t)
+        target_warped_cols.append(warped_t)
+    target_end = len(design_cols)
+
+    bg_start = len(design_cols)
+    bg_cols: list[list[float]] = (
+        _build_bernstein_background_columns(m, background_poly_degree)
+        if background_poly_degree is not None
+        else []
+    )
+    design_cols.extend(bg_cols)
+    bg_end = len(design_cols)
+
+    n_phase_cols = bg_start
+    n_bg_cols = bg_end - bg_start
+    l1_per_col = [l1_val] * n_phase_cols + [0.0] * n_bg_cols
+    l2_per_col = [l2_val] * n_phase_cols + [0.0] * n_bg_cols
+
+    if _np is not None and backend != "stdlib":
+        d_mat = _np.asarray(design_cols, dtype=_np.float64).T  # (N_chan, K)
+        fista_res = deconvolve_batch_fista(
+            observed_batch,
+            d_mat,
+            l1_alpha=l1_per_col,
+            l2_alpha=l2_per_col,
+            sample_weights=w_profile,
+            tol=tol_val,
+            max_iter=max_iter,
+            backend=backend,  # type: ignore[arg-type]
+            device=device,
+        )
+        y_mat = _fast_2d_float64_numpy(observed_batch, "observed_batch", clamp_nonneg=True)
+        coeff_mat = _np.asarray(fista_res.weights, dtype=_np.float64)
+        fitted_mat = _np.asarray(fista_res.fitted, dtype=_np.float64)
+        m_batch = int(y_mat.shape[0])
+
+        w_arr = _np.asarray(w_profile, dtype=_np.float64)
+        s_unit_arr = _np.asarray(s_unit_unshifted, dtype=_np.float64)
+        floor_intensity = min_hit_amp * target_norm
+        max_target_peak = max(s_target)
+
+        # Precursor, target, and background spectral reconstructions across all M wells
+        prec_w_cols: list[Any] = []
+        for s_i, e_i in prec_slices:
+            prec_w_cols.append(_np.sum(coeff_mat[:, s_i:e_i], axis=1))
+        prec_w_mat = (
+            _np.column_stack(prec_w_cols)
+            if prec_w_cols
+            else _np.zeros((m_batch, 0), dtype=_np.float64)
+        )
+        y_prec_mat = (
+            coeff_mat[:, :target_start] @ d_mat[:, :target_start].T
+            if target_start > 0
+            else _np.zeros_like(y_mat)
+        )
+        t_coeffs = coeff_mat[:, target_start:target_end]
+        beta_arr = _np.sum(t_coeffs, axis=1)
+        warp_shifts_arr = _np.asarray([wp[0] for wp in warp_params], dtype=_np.float64)
+        shift_arr = _np.where(
+            beta_arr > 1e-12, (t_coeffs @ warp_shifts_arr) / _np.maximum(beta_arr, 1e-12), 0.0
+        )
+        y_target_mat = t_coeffs @ d_mat[:, target_start:target_end].T
+        y_bg_mat = (
+            coeff_mat[:, bg_start:bg_end] @ d_mat[:, bg_start:bg_end].T
+            if n_bg_cols > 0
+            else _np.zeros_like(y_mat)
+        )
+
+        # 1. Weighted R_wp in permille
+        err_mat = y_mat - fitted_mat
+        w_err_sq = (err_mat * err_mat) @ w_arr
+        w_obs_sq = (y_mat * y_mat) @ w_arr
+        denom_sq = _np.maximum(w_obs_sq, max(min_ref_sq, 1e-18))
+        rwp_arr = _np.sqrt(w_err_sq / denom_sq)
+        rwp_permille_arr = _np.clip(_np.rint(1000.0 * rwp_arr), 0, 1000).astype(int)
+
+        # 2. Precursor peak-overlap shadowing
+        yt_norm = _np.linalg.norm(y_target_mat, axis=1)
+        s_eff_mat = _np.where(
+            (yt_norm > 1e-12)[:, None],
+            y_target_mat / _np.maximum(yt_norm[:, None], 1e-12),
+            s_unit_arr[None, :],
+        )
+        target_on_target = _np.sum(y_target_mat * s_eff_mat, axis=1)
+        prec_on_target = _np.sum(y_prec_mat * s_eff_mat, axis=1)
+        tw_mat = _np.asarray(target_warped_cols, dtype=_np.float64)  # (n_warp, N_chan)
+        tw_norms = _np.linalg.norm(tw_mat, axis=1)
+        valid_tw = tw_norms > 1e-15
+        if bool(_np.any(valid_tw)):
+            tw_unit = tw_mat[valid_tw] / tw_norms[valid_tw, None]
+            proj_all = y_prec_mat @ tw_unit.T
+            prec_on_target = _np.maximum(prec_on_target, _np.max(proj_all, axis=1))
+        overlap_ratio = prec_on_target / _np.maximum(
+            prec_on_target + _np.maximum(target_on_target, floor_intensity), 1e-18
+        )
+        overlap_permille_arr = _np.clip(_np.rint(1000.0 * overlap_ratio), 0, 1000).astype(int)
+
+        # 3. Empirical Rice HF noise & SNR
+        hf_diff = err_mat[:, 1:] - err_mat[:, :-1]
+        emp_hf_rms_arr = _np.sqrt(_np.sum(hf_diff * hf_diff, axis=1) / float(max(1, 2 * (m - 1))))
+        eff_noise_arr = _np.maximum(sigma_val, emp_hf_rms_arr)
+        eff_sig_arr = _np.maximum(target_on_target, floor_intensity)
+        snr_arr = _np.maximum(0, _np.rint(10.0 * (eff_sig_arr / eff_noise_arr)).astype(int))
+        max_bg_arr = _np.max(y_bg_mat, axis=1) if n_bg_cols > 0 else _np.zeros(m_batch)
+
+        # 4. Naive cosine similarity
+        obs_norm_arr = _np.linalg.norm(y_mat, axis=1)
+        naive_cos_arr = _np.where(
+            obs_norm_arr > 1e-12,
+            _np.clip((y_mat @ s_unit_arr) / _np.maximum(obs_norm_arr, 1e-12), 0.0, 1.0),
+            0.0,
+        )
+
+        kkt_thresh = max(tol_val * 100.0, 1e-6)
+        results: list[DeconvolutionResult] = []
+        for idx_b in range(m_batch):
+            kkt_i = float(fista_res.kkt_per_spectrum[idx_b])
+            conv_i = kkt_i <= kkt_thresh
+            notes_i: list[str] = []
+            if max_basis_cos >= 0.995:
+                notes_i.append("NEAR_COLLINEAR_BASIS")
+            if not conv_i:
+                notes_i.append("NNLS_NON_CONVERGENCE")
+            snr_i = int(snr_arr[idx_b])
+            if n_bg_cols > 0 and float(max_bg_arr[idx_b]) > max_bg_ratio * max(max_target_peak, 1e-12):
+                notes_i.append("EXCESSIVE_BACKGROUND_FLUORESCENCE")
+                snr_i = min(snr_i, 10)
+            if not conv_i:
+                snr_i = 0
+            beta_i = float(beta_arr[idx_b])
+            ncos_i = float(naive_cos_arr[idx_b])
+            obs_n_i = float(obs_norm_arr[idx_b])
+            results.append(
+                DeconvolutionResult(
+                    precursor_weights=tuple(float(v) for v in prec_w_mat[idx_b].tolist()),
+                    target_amplitude=beta_i,
+                    precursor_overlap_permille=int(overlap_permille_arr[idx_b]),
+                    spectral_residual_permille=int(rwp_permille_arr[idx_b]),
+                    snr_tenths=snr_i,
+                    target_signal_present=bool(conv_i and beta_i >= min_hit_amp),
+                    naive_peak_match_cosine=ncos_i,
+                    naive_claims_hit=bool(ncos_i >= naive_thresh and obs_n_i >= 0.5 * floor_intensity),
+                    kkt_max_violation=kkt_i,
+                    iterations=fista_res.iterations,
+                    used_numpy=True,
+                    converged=conv_i,
+                    fitted_shift_deg=float(shift_arr[idx_b]),
+                    max_basis_cosine=max_basis_cos,
+                    background_weights=tuple(
+                        float(v) for v in coeff_mat[idx_b, bg_start:bg_end].tolist()
+                    ),
+                    empirical_noise_rms=float(emp_hf_rms_arr[idx_b]),
+                    diagnostic_notes=tuple(notes_i),
+                )
+            )
+        return results
+
+    # Pure-Python stdlib fallback
+    d_rows_std = [[design_cols[j][i] for j in range(len(design_cols))] for i in range(m)]
+    fista_std = deconvolve_batch_fista(
+        observed_batch,
+        d_rows_std,
+        l1_alpha=l1_per_col,
+        l2_alpha=l2_per_col,
+        sample_weights=w_profile,
+        tol=tol_val,
+        max_iter=max_iter,
+        backend="stdlib",
+    )
+    out_std: list[DeconvolutionResult] = []
+    raw_b = list(observed_batch)
+    if raw_b and isinstance(raw_b[0], (int, float)) and not isinstance(raw_b[0], bool):
+        raw_b = [raw_b]
+    for idx_s, y_row in enumerate(raw_b):
+        out_std.append(
+            deconvolve_spectrum(
+                y_row,
+                precursor_spectra,
+                target_spectrum,
+                min_hit_amplitude=min_hit_amp,
+                noise_sigma=sigma_val,
+                naive_cosine_threshold=naive_thresh,
+                weights=w_profile,
+                two_theta_grid=two_theta_grid,
+                max_peak_shift_deg=shift_deg_val,
+                allow_peak_shift_bins=allow_peak_shift_bins,
+                max_strain_scale=strain_val,
+                background_poly_degree=background_poly_degree,
+                max_background_ratio=max_bg_ratio,
+                l1_alpha=l1_val,
+                l2_alpha=l2_val,
+                pseudo_voigt_fwhm_add=pv_fwhm_val,
+                pseudo_voigt_eta=pv_eta_val,
+                tol=tol_val,
+                max_iter=max_iter,
+                use_numpy=False,
+            )
+        )
+    _ = fista_std
+    return out_std
