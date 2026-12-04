@@ -38,10 +38,13 @@ python scripts/fetch_open_spectra.py --verify-urls
 lab-attrib benchmark --json
 lab-attrib benchmark --synthetic-fallback --check-drift benchmarks/results/lab_attrib_synthetic_fallback.json
 
-# 6. Run Python unit, real-spectra drift, wire contract & Lean parity tests
+# 6. Run Pipeline 7 autonomous synthesis execution + spectral residual attribution (AuNP + A-Lab)
+python -m lab_attrib.synthesis_log_pipeline
+
+# 7. Run Python unit, real-spectra drift, wire contract & Lean parity tests
 pytest -v
 
-# 7. Machine-check all 31 Lean 4.36.0 theorems & audit #print axioms (0 sorry, no custom axioms)
+# 8. Machine-check all 31 Lean 4.36.0 theorems & audit #print axioms (0 sorry, no custom axioms)
 cd lean && lake build && cd ..
 python scripts/check_lean_axioms.py
 ```
@@ -84,6 +87,7 @@ flowchart LR
 | `aqsoldb_solubility` | `Solubility` | `CC-BY-4.0` | Yes | `9,982` | [AqSolDB](https://huggingface.co/datasets/maomlab/AqSolDB) ([DOI 10.7910/DVN/OVHAW8](https://dataverse.harvard.edu/api/access/datafile/3407241)) — Curated aqueous $\log S$ & 2D descriptors (`load_aqsoldb_csv` -> `run_attributed_frontier_benchmark`) |
 
 - **Bundled Zero-Network Oxide/Halide/Mineral Reference Panel (`11` phases)**: Ships curated $\mathrm{Cu\,K\alpha}$ Bragg $2\theta$ peak tables paired with Raman vibrational shifts ($\mathrm{cm}^{-1}$) for `LiCl`, `MgCl2`, `Li2MgCl4`, cubic/tetragonal `ZrO2`, `Y2O3`, `TiO2` (anatase), `BaCO3` (witherite), `BaTiO3`, `Calcite` (`R050048`), and `Alpha-Quartz` (`COD-9009666`), enabling offline multiphase ghost-peak deconvolution and Raman/TEM orthogonal routing (`lab-attrib datasets --benchmark-panel`).
+- **Autonomous Synthesis Execution + Spectral Residual Attribution Pipeline (`src/lab_attrib/synthesis_log_pipeline.py`, [`docs/SYNTHESIS_LOG_ATTRIBUTION_PIPELINE.md`](docs/SYNTHESIS_LOG_ATTRIBUTION_PIPELINE.md))**: Joins physical hardware execution telemetry (`dosing_error_pct`, `thermal_overshoot_c`, `queue_stall_s`, `ambient_drift_zscore`, `spectrometer_baseline_shift`) with UV-Vis and powder XRD spectral residuals across **`119` real `CC-BY-4.0` autonomous gold nanoparticle synthesis runs** (`KIST_CSRC`, Zenodo [`10.5281/zenodo.17786205`](https://doi.org/10.5281/zenodo.17786205), bundled in `src/lab_attrib/resources/aunp_synthesis_attribution.csv` `19.7 KB`: `59 CERTIFIED_POSITIVE`, `28 CERTIFIED_NEGATIVE` `intrinsic_chemistry_infeasible`, `22 AMBIGUOUS_CHARACTERIZATION` `instrument_artifact`, and `10 EXECUTION_ARTIFACT` `transfer_delay_oxidation` runs) and **`A-Lab` / `alabos` solid-state dosing/furnace/transfer + XRD workflows** (`dosing_fault`, `thermal_fault`, `transfer_delay_oxidation`, `instrument_artifact`, `intrinsic_chemistry_infeasible`).
 - **Empirical Closed-Loop Frontier Benchmark (`Delaney ESOL`, `1,128` molecules, SHA-256 `8c06a76f0c6487d29ab0f903e6a7a7139f189ab3c1178f159c8be8964602f189` & `AqSolDB`, `9,982` molecules)**: Evaluates 6 physicochemical descriptors (`Minimum Degree`, `Molecular Weight`, `Number of H-Bond Donors`, `Number of Rings`, `Number of Rotatable Bonds`, `Polar Surface Area`) and measured aqueous log solubility ($\log S$). Partitions low-MW fragments (`Rings <= 2`, `MW <= 220 Da`, `657` molecules on ESOL) into seed training/calibration and explores `471` higher-MW and multi-ring (`Rings >= 3`, up to `8` rings) frontier candidates (`44` true soluble multi-ring hits with $\log S \ge -3.50$). Includes a committed zero-drift synthetic-fallback benchmark (`benchmarks/results/lab_attrib_synthetic_fallback.json`, `720` molecules) verified live on every CI run.
 
 ### 3. Model
@@ -162,7 +166,9 @@ lab-attrib/
 ├── benchmarks/results/                   # Measured 5-regime ESOL + zero-drift synthetic fallback JSONs
 ├── results/real_spectra_benchmark.json   # 72-asset SHA-256-pinned real vs. synthetic spectroscopy JSON
 ├── community_extensions/                 # Hub parity entrypoint (`run_benchmark()`)
-├── docs/ARCHITECTURE_AND_HISTORY.md      # Full 6-section Auto-Lab architectural specification
+├── docs/
+│   ├── ARCHITECTURE_AND_HISTORY.md       # Full 6-section Auto-Lab architectural specification
+│   └── SYNTHESIS_LOG_ATTRIBUTION_PIPELINE.md # Pipeline 7: execution-to-spectrum blame attribution
 ├── lean/
 │   ├── LabAttribLean.lean                # 31 formal theorems + 17 #guard checks (0 sorry, no custom axioms)
 │   ├── CheckAxioms.lean                  # Kernel `#print axioms` audit across all 31 theorems
@@ -174,7 +180,8 @@ lab-attrib/
 ├── scripts/
 │   ├── benchmark_real_spectra.py         # Real A-Lab GPSS / RRUFF / ROD Raman / MassSpecGym benchmark
 │   ├── check_lean_axioms.py              # CI verifier for `#print axioms` & `no custom axioms`
-│   └── fetch_open_spectra.py             # On-demand spectral/solubility downloader & live URL verifier
+│   ├── fetch_open_spectra.py             # On-demand spectral/solubility downloader & live URL verifier
+│   └── fetch_synthesis_logs.py           # SHA-256 Zenodo AuNP & A-Lab synthesis log fetcher + CC-BY-4.0 exporter
 ├── src/lab_attrib/
 │   ├── blame.py                          # Exact Python mirror of 4-way blame & fit-calibrated Rwp gates
 │   ├── deconvolution.py                  # Pseudo-Voigt L1-NNLS (`elastic_nnls`), Golden-Section shift & MS/MS entropy
@@ -183,6 +190,7 @@ lab-attrib/
 │   ├── ledger.py                         # SHA-256 + Merkle + HMAC/Ed25519 CertifiedLedger & WAL
 │   ├── attributed_frontier.py            # 5-regime closed-loop Chem-RRT campaign & imperfect-sensor sweep
 │   ├── open_datasets.py                  # 9-dataset open registry, CIF/DIF/ROD/JCAMP parsers & A-Lab Rwp split
+│   ├── synthesis_log_pipeline.py         # Pipeline 7: autonomous synthesis execution + spectral attribution
 │   └── cli.py                            # `lab-attrib` CLI (`demo`, `attribute`, `benchmark`, `datasets`)
 └── tests/                                # Unit, frontier deconvolution, README drift, wire & Lean parity tests
 ```

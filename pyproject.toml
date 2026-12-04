@@ -29,6 +29,9 @@ lab-attrib = "lab_attrib.cli:main"
 [tool.setuptools.packages.find]
 where = ["src"]
 
+[tool.setuptools.package-data]
+lab_attrib = ["resources/*.csv", "resources/*.jsonl"]
+
 [tool.pytest.ini_options]
 testpaths = ["tests"]
 pythonpath = [".", "src"]
