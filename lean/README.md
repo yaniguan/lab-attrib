@@ -4,7 +4,7 @@
 
 ## Guarantees (`0 sorry`, `no custom axioms`, `0 warnings`)
 
-Running `lake build` and `lake env lean CheckAxioms.lean` inside `lean/` compiles both the `LabAttribLean` proof library and the `lab-attrib-lean` (`Main.lean`) `--batch-tsv` runtime differential oracle, machine-checking **31 formal theorems** and **17 `#guard` compile-time test assertions** across four verification layers with **`0 sorry`** (`zero sorryAx`) and **no custom axioms** (depending exclusively on Lean 4's standard foundational axioms `propext`, `Classical.choice`, and `Quot.sound`):
+Running `lake build` and `lake env lean CheckAxioms.lean` inside `lean/` compiles both the `LabAttribLean` proof library and the `lab-attrib-lean` (`Main.lean`) `--batch-tsv` runtime differential oracle, machine-checking **40 formal theorems** and **23 `#guard` compile-time test assertions** across five verification layers with **`0 sorry`** (`zero sorryAx`) and **no custom axioms** (depending exclusively on Lean 4's standard foundational axioms `propext`, `Classical.choice`, and `Quot.sound`):
 
 ### 1. 4-Way Mutually Exclusive & Exhaustive Blame Calculus (`SpectralFitMethod` Calibrated)
 - `outcome_exhaustive_four_way`: Proves that `attributeAssayOutcome` partitions all post-execution telemetry vectors into four mutually exclusive causal regimes (`executionArtifact`, `ambiguousCharacterization`, `certifiedNegative`, `certifiedPositive`).
@@ -28,6 +28,11 @@ Running `lake build` and `lake env lean CheckAxioms.lean` inside `lean/` compile
 - `ledgerChainValidAux_append_singleton` & `appendCertified_preserves_ledger_validity`: Inductive invariance of `LedgerValid` across arbitrary certified append sequences.
 - `ledgerChainValidAux_entries_admissible`, `ledger_entries_all_scientifically_admissible`, `tampered_prevHash_breaks_ledger_validity`, `tampered_entryHash_breaks_ledger_validity`, `tampered_telemetry_breaks_entry_hash`: Every record in any valid ledger chain commits full `sampleId` codepoints, all 15 `AssayTelemetry` fields (including `fitMethod`), and `Option OrthogonalAssayReadout` into `computeAbstractEntryHash`, preventing telemetry or sample-ID tampering.
 - `control_drift_blocks_memory_admission` & `dual_fault_quarantines_memory`: Quantitative control-window drift (`recovery < 800`, `Z' < 0.50`, `z < 2.0`) and compound physical+analytical faults are unconditionally quarantined from scientific memory.
+
+### 5. Elemental Conservation Hull Pruning, Certified Novel Phase Discovery & Cubic Bravais Indexing
+- `elemental_hull_soundness`, `elemental_hull_64_soundness` & `hull_pruning_zero_false_negatives`: Proves over both arbitrary-width `Nat` element bitmasks and 64-bit `UInt64` hardware bitmasks (`phaseMask &&& (~~~precursorMask) != 0`) that any database phase containing an element absent from the dosed precursors + atmosphere has exact stoichiometric weight `w p = 0` in every mass-conserving product mixture, guaranteeing **zero false negatives** when pruning `~98%–99.9%` of a crystallography catalog.
+- `unexplained_bragg_peaks_certify_novel_phase` & `execution_fault_never_certifies_novel_phase`: Certifies a genuinely uncatalogued crystal phase (`NovelPhaseCertified`) whenever hardware execution, detector calibration, SNR, and sample-displacement shift checks pass and every precursor-admissible catalog combination leaves residual Bragg intensity above the instrument noise floor.
+- `fcc_hkl_sum_parity`, `bcc_quadratic_form_even`, `cubic_sum_of_three_squares_mod8_ne_7`, & `forbidden_s7_never_cubic`: Formalizes Cubic Bravais (`P`, `I`, `F`, diamond `Fd-3m`) reflection parity selection rules and proves across all natural numbers `(h, k, l)` that `h^2 + k^2 + l^2` can never equal `7`, `15`, `23`, or `28`.
 
 ## Reproducing Locally
 

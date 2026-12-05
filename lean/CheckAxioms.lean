@@ -40,3 +40,12 @@ and zero custom axioms.
 #print axioms LabAttribLean.tampered_prevHash_breaks_ledger_validity
 #print axioms LabAttribLean.tampered_entryHash_breaks_ledger_validity
 #print axioms LabAttribLean.tampered_telemetry_breaks_entry_hash
+#print axioms LabAttribLean.elemental_hull_soundness
+#print axioms LabAttribLean.elemental_hull_64_soundness
+#print axioms LabAttribLean.hull_pruning_zero_false_negatives
+#print axioms LabAttribLean.unexplained_bragg_peaks_certify_novel_phase
+#print axioms LabAttribLean.execution_fault_never_certifies_novel_phase
+#print axioms LabAttribLean.fcc_hkl_sum_parity
+#print axioms LabAttribLean.bcc_quadratic_form_even
+#print axioms LabAttribLean.cubic_sum_of_three_squares_mod8_ne_7
+#print axioms LabAttribLean.forbidden_s7_never_cubic
