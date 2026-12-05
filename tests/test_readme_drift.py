@@ -216,7 +216,7 @@ def test_closed_loop_live_reproduction_dataset_registry_and_lean_axiom_docs_pari
     axiom_mod = _load_script_module("check_lean_axioms_drift_mod", "scripts/check_lean_axioms.py")
     theorems = axiom_mod.extract_theorems()
     n_thms = len(theorems)
-    assert n_thms == 31
+    assert n_thms == 40
 
     # 1. Live zero-drift check on committed synthetic-fallback JSON
     fallback_path = REPO_ROOT / "benchmarks" / "results" / "lab_attrib_synthetic_fallback.json"
@@ -265,6 +265,10 @@ def test_closed_loop_live_reproduction_dataset_registry_and_lean_axiom_docs_pari
     ):
         assert "no custom axioms" in doc_text.lower(), f"Missing 'no custom axioms' in {doc_name}"
         assert "0 axiom" not in doc_text.lower(), f"Stale '0 axiom' claim in {doc_name}"
+    for doc_name, doc_text in (
+        ("docs/ARCHITECTURE_AND_HISTORY.md", arch_text),
+        ("lean/README.md", lean_readme),
+    ):
         assert f"{n_thms}" in doc_text, f"Theorem count {n_thms} missing in {doc_name}"
 
     expected_hits = f"{full_loop['mean_verified_multi_ring_hits']:.2f}"
