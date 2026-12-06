@@ -557,7 +557,7 @@ def main(argv: Sequence[str] | None = None) -> int:
         print(json.dumps(summary, indent=2))
     else:
         print(
-            f"[unknown_phase_100x_bench] Catalog={summary['catalog_size']:,} phases | "
+            f"[unknown_phase_discovery_bench] Catalog={summary['catalog_size']:,} phases | "
             f"Cases={summary['n_novel_phase_cases']} (+2 fault controls) | "
             f"Stage-1 Hull={summary['median_stage1_hull_filter_us']:.2f} us | "
             f"Formal={summary['formal_total_wall_ms']:.2f} ms vs "

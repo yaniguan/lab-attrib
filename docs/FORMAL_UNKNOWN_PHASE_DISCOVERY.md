@@ -2,7 +2,7 @@
 
 > **Module**: `src/lab_attrib/formal_phase_discovery.py` (`python -m lab_attrib.formal_phase_discovery`)  
 > **Lean 4.36.0 Proofs**: Section 7 of `lean/LabAttribLean.lean` (**40 total theorems**, `0 sorry`, `no custom axioms`, `0 warnings`)  
-> **Benchmark**: `benchmarks/unknown_phase_100x_bench.py` (**`302.87x` wall-clock speedup**, **`100.0%` Bravais & lattice recovery** on a `50,000`-phase catalog)
+> **Benchmark**: `benchmarks/unknown_phase_discovery_bench.py` (**`302.87x` wall-clock speedup**, **`100.0%` Bravais & lattice recovery** on a `50,000`-phase catalog)
 
 ---
 
@@ -62,7 +62,7 @@ flowchart LR
 
 ---
 
-## 4. Measured `50,000`-Phase Benchmark (`benchmarks/unknown_phase_100x_bench.py`)
+## 4. Measured `50,000`-Phase Benchmark (`benchmarks/unknown_phase_discovery_bench.py`)
 
 Evaluated across `12` novel ternary/quaternary crystal phases embedded in multi-phase precursor mixtures (`cubic_P`, `cubic_I`, `cubic_F`, `cubic_Fd-3m`, `tetragonal_P`, `tetragonal_I`, `hexagonal_P`) plus `2` fault-quarantine controls (`dosing_fault`, `instrument_shift`) against a `50,000`-phase multi-element catalog:
 
@@ -83,5 +83,5 @@ python -m lab_attrib.formal_phase_discovery
 python -m lab_attrib.formal_phase_discovery --pure-python --json
 
 # Run 50,000-phase 12-case benchmark + fault quarantine audit
-python benchmarks/unknown_phase_100x_bench.py
+python benchmarks/unknown_phase_discovery_bench.py
 ```

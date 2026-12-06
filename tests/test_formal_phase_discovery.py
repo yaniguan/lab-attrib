@@ -208,7 +208,7 @@ def test_stage3_all_seven_symmetry_classes_and_numpy_stdlib_parity(
 def test_50k_catalog_benchmark_exceeds_180x_speedup_with_100pct_recovery(
     capsys: pytest.CaptureFixture[str],
 ) -> None:
-    from benchmarks.unknown_phase_100x_bench import run_unknown_phase_benchmark
+    from benchmarks.unknown_phase_discovery_bench import run_unknown_phase_benchmark
 
     summary = run_unknown_phase_benchmark(catalog_size=50_000)
     assert summary["catalog_size"] == 50_000
