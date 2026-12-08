@@ -1681,8 +1681,18 @@ def run_rruff_raman_and_perturbed_suites(
 # ---------------------------------------------------------------------------
 
 
-def run_massspecgym_suite(data_dir: Path) -> dict[str, Any]:
-    """Evaluate cosine vs Spectral Entropy + held-out chimera gate aligned with `fold` (`train`/`val`)."""
+def run_massspecgym_suite(
+    data_dir: Path, *, case_log: list[dict[str, Any]] | None = None
+) -> dict[str, Any]:
+    """Evaluate cosine vs Spectral Entropy + held-out chimera gate aligned with `fold` (`train`/`val`).
+
+    When ``case_log`` is given, one record per evaluated case of the primary
+    gate (``weighted_entropy_heldout_chimera``) is appended: the score that is
+    compared against the confirmation threshold, whether the top-1 identity
+    is correct, and whether the chimera check fires. The chimera check is run
+    for every case (it does not depend on the threshold), so the records
+    support threshold sweeps.
+    """
     raw_bytes = (data_dir / "massspecgym" / "MassSpecGym_2MB.tsv").read_bytes()
     trimmed_text = raw_bytes[: raw_bytes.rfind(b"\n") + 1].decode("utf-8")
     all_spectra = load_massspecgym_spectra(trimmed_text)
@@ -1840,6 +1850,28 @@ def run_massspecgym_suite(data_dir: Path) -> dict[str, Any]:
             if best_cand.inchikey[:14] == true_ik14:
                 top1_correct += 1
 
+            log_primary = case_log is not None and mode == "weighted_entropy_heldout_chimera"
+            if log_primary:
+                lq_pool = [c for c in reference_library if c.inchikey[:14] != best_cand.inchikey[:14]]
+                lq_chk = detect_msms_chimera(
+                    q_spec,
+                    best_cand,
+                    candidate_pool=lq_pool,
+                    mz_tolerance_da=0.02,
+                    isolation_window_da=1.0,
+                    weighted=True,
+                    enable_residual_precursor_check=True,
+                )
+                case_log.append(
+                    {
+                        "case_id": q_spec.identifier,
+                        "kind": "single_compound",
+                        "score": float(best_sc),
+                        "top1_correct": bool(best_cand.inchikey[:14] == true_ik14),
+                        "chimera_flag": bool(lq_chk.is_chimera),
+                    }
+                )
+
             # Apply identical confirmation rule (including chimera check when enabled!) on pure queries too!
             if best_sc >= calibrated_msms_threshold:
                 if mode in ("weighted_entropy_heldout_chimera", "weighted_entropy_full_pool_chimera"):
@@ -1913,6 +1945,16 @@ def run_massspecgym_suite(data_dir: Path) -> dict[str, Any]:
                     weighted=True,
                     enable_residual_precursor_check=True,
                 )
+                if case_log is not None and mode == "weighted_entropy_heldout_chimera":
+                    case_log.append(
+                        {
+                            "case_id": chim_spec.identifier,
+                            "kind": "chimera",
+                            "score": float(chk_heldout.target_entropy_similarity),
+                            "top1_correct": False,
+                            "chimera_flag": bool(chk_heldout.is_chimera),
+                        }
+                    )
                 if chk_heldout.is_chimera or chk_heldout.target_entropy_similarity < calibrated_msms_threshold:
                     chimera_quarantined_2 = True
                 else:

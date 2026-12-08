@@ -1,0 +1,332 @@
+{
+  "issue": 23,
+  "delta": 0.1,
+  "massspecgym": {
+    "n_cases": 110,
+    "n_single_compound": 86,
+    "n_chimera": 24,
+    "train_calibrated_threshold": 0.45,
+    "reproduces_committed_counts": {
+      "tp": true,
+      "fp": true,
+      "fn": true
+    },
+    "full_set_by_threshold": {
+      "0.95": {
+        "tp": 5,
+        "fp": 1,
+        "fn": 81,
+        "calls": 6,
+        "fdr": 0.1667,
+        "recall_repo_definition": 0.0581,
+        "recall_over_single_compound": 0.0581
+      },
+      "0.9": {
+        "tp": 7,
+        "fp": 2,
+        "fn": 79,
+        "calls": 9,
+        "fdr": 0.2222,
+        "recall_repo_definition": 0.0814,
+        "recall_over_single_compound": 0.0814
+      },
+      "0.85": {
+        "tp": 8,
+        "fp": 3,
+        "fn": 78,
+        "calls": 11,
+        "fdr": 0.2727,
+        "recall_repo_definition": 0.093,
+        "recall_over_single_compound": 0.093
+      },
+      "0.8": {
+        "tp": 10,
+        "fp": 3,
+        "fn": 76,
+        "calls": 13,
+        "fdr": 0.2308,
+        "recall_repo_definition": 0.1163,
+        "recall_over_single_compound": 0.1163
+      },
+      "0.75": {
+        "tp": 15,
+        "fp": 5,
+        "fn": 70,
+        "calls": 20,
+        "fdr": 0.25,
+        "recall_repo_definition": 0.1765,
+        "recall_over_single_compound": 0.1744
+      },
+      "0.7": {
+        "tp": 17,
+        "fp": 8,
+        "fn": 66,
+        "calls": 25,
+        "fdr": 0.32,
+        "recall_repo_definition": 0.2048,
+        "recall_over_single_compound": 0.1977
+      },
+      "0.65": {
+        "tp": 21,
+        "fp": 11,
+        "fn": 60,
+        "calls": 32,
+        "fdr": 0.3438,
+        "recall_repo_definition": 0.2593,
+        "recall_over_single_compound": 0.2442
+      },
+      "0.6": {
+        "tp": 24,
+        "fp": 13,
+        "fn": 55,
+        "calls": 37,
+        "fdr": 0.3514,
+        "recall_repo_definition": 0.3038,
+        "recall_over_single_compound": 0.2791
+      },
+      "0.55": {
+        "tp": 30,
+        "fp": 16,
+        "fn": 46,
+        "calls": 46,
+        "fdr": 0.3478,
+        "recall_repo_definition": 0.3947,
+        "recall_over_single_compound": 0.3488
+      },
+      "0.5": {
+        "tp": 31,
+        "fp": 17,
+        "fn": 44,
+        "calls": 48,
+        "fdr": 0.3542,
+        "recall_repo_definition": 0.4133,
+        "recall_over_single_compound": 0.3605
+      },
+      "0.45": {
+        "tp": 31,
+        "fp": 18,
+        "fn": 43,
+        "calls": 49,
+        "fdr": 0.3673,
+        "recall_repo_definition": 0.4189,
+        "recall_over_single_compound": 0.3605
+      },
+      "0.4": {
+        "tp": 32,
+        "fp": 19,
+        "fn": 41,
+        "calls": 51,
+        "fdr": 0.3725,
+        "recall_repo_definition": 0.4384,
+        "recall_over_single_compound": 0.3721
+      },
+      "0.35": {
+        "tp": 33,
+        "fp": 19,
+        "fn": 40,
+        "calls": 52,
+        "fdr": 0.3654,
+        "recall_repo_definition": 0.4521,
+        "recall_over_single_compound": 0.3837
+      },
+      "0.3": {
+        "tp": 35,
+        "fp": 20,
+        "fn": 37,
+        "calls": 55,
+        "fdr": 0.3636,
+        "recall_repo_definition": 0.4861,
+        "recall_over_single_compound": 0.407
+      }
+    },
+    "by_alpha": {
+      "0.1": {
+        "n_splits": 200,
+        "delta": 0.1,
+        "fraction_no_config_certified": 1.0,
+        "fraction_test_fdr_le_alpha": 1.0,
+        "fraction_test_fdr_le_alpha_among_certified": null,
+        "mean_test_fdr_certified": null,
+        "mean_test_recall_repo_definition_certified": null,
+        "mean_test_recall_over_single_compound_all_splits": 0.0,
+        "mean_test_calls_certified": null,
+        "threshold_counts": {},
+        "baseline_threshold_mean_test_fdr": 0.3665
+      },
+      "0.2": {
+        "n_splits": 200,
+        "delta": 0.1,
+        "fraction_no_config_certified": 1.0,
+        "fraction_test_fdr_le_alpha": 1.0,
+        "fraction_test_fdr_le_alpha_among_certified": null,
+        "mean_test_fdr_certified": null,
+        "mean_test_recall_repo_definition_certified": null,
+        "mean_test_recall_over_single_compound_all_splits": 0.0,
+        "mean_test_calls_certified": null,
+        "threshold_counts": {},
+        "baseline_threshold_mean_test_fdr": 0.3665
+      }
+    },
+    "by_alpha_loose_to_strict": {
+      "0.1": {
+        "n_splits": 200,
+        "delta": 0.1,
+        "fraction_no_config_certified": 1.0,
+        "fraction_test_fdr_le_alpha": 1.0,
+        "fraction_test_fdr_le_alpha_among_certified": null,
+        "mean_test_fdr_certified": null,
+        "mean_test_recall_repo_definition_certified": null,
+        "mean_test_recall_over_single_compound_all_splits": 0.0,
+        "mean_test_calls_certified": null,
+        "threshold_counts": {},
+        "baseline_threshold_mean_test_fdr": 0.3665
+      },
+      "0.2": {
+        "n_splits": 200,
+        "delta": 0.1,
+        "fraction_no_config_certified": 1.0,
+        "fraction_test_fdr_le_alpha": 1.0,
+        "fraction_test_fdr_le_alpha_among_certified": null,
+        "mean_test_fdr_certified": null,
+        "mean_test_recall_repo_definition_certified": null,
+        "mean_test_recall_over_single_compound_all_splits": 0.0,
+        "mean_test_calls_certified": null,
+        "threshold_counts": {},
+        "baseline_threshold_mean_test_fdr": 0.3665
+      }
+    },
+    "decision_alpha_0_2": {
+      "fraction_splits_certified": 0.0,
+      "success_fdr_holds_ge_90pct_and_certified": false,
+      "success_recall_ge_25pct": false,
+      "kill_no_config_in_more_than_half": true,
+      "kill_no_config_in_more_than_half_loose_to_strict": true
+    }
+  },
+  "alab_gpss_rwp": {
+    "n_runs": 352,
+    "n_positive": 318,
+    "n_negative": 34,
+    "label_source": "target_weight_fraction >= 0.50 from the same Rietveld refinement the gate reads",
+    "note": "The gate's positive/negative call is the same Rietveld weight-fraction threshold used as the label, so neither route can make an error on these records; the certificates below are limited only by how many runs each route certifies.",
+    "risks": {
+      "fdr_certified_positive__strict_to_loose": {
+        "0.05": {
+          "fraction_splits_certified": 0.0,
+          "fraction_test_risk_le_alpha_among_certified": null,
+          "median_chosen_rwp_permille": null,
+          "median_certified_decisions_calibration_half": null
+        },
+        "0.1": {
+          "fraction_splits_certified": 0.0,
+          "fraction_test_risk_le_alpha_among_certified": null,
+          "median_chosen_rwp_permille": null,
+          "median_certified_decisions_calibration_half": null
+        },
+        "0.2": {
+          "fraction_splits_certified": 0.0,
+          "fraction_test_risk_le_alpha_among_certified": null,
+          "median_chosen_rwp_permille": null,
+          "median_certified_decisions_calibration_half": null
+        },
+        "smallest_certifiable_alpha_zero_errors": {
+          "50": 0.045,
+          "100": 0.0228,
+          "120": 0.019
+        }
+      },
+      "fdr_certified_positive__loose_to_strict": {
+        "0.05": {
+          "fraction_splits_certified": 1.0,
+          "fraction_test_risk_le_alpha_among_certified": 1.0,
+          "median_chosen_rwp_permille": 300.0,
+          "median_certified_decisions_calibration_half": 126.0
+        },
+        "0.1": {
+          "fraction_splits_certified": 1.0,
+          "fraction_test_risk_le_alpha_among_certified": 1.0,
+          "median_chosen_rwp_permille": 300.0,
+          "median_certified_decisions_calibration_half": 126.0
+        },
+        "0.2": {
+          "fraction_splits_certified": 1.0,
+          "fraction_test_risk_le_alpha_among_certified": 1.0,
+          "median_chosen_rwp_permille": 300.0,
+          "median_certified_decisions_calibration_half": 126.0
+        },
+        "smallest_certifiable_alpha_zero_errors": {
+          "50": 0.045,
+          "100": 0.0228,
+          "120": 0.019
+        }
+      },
+      "for_certified_negative__strict_to_loose": {
+        "0.05": {
+          "fraction_splits_certified": 0.0,
+          "fraction_test_risk_le_alpha_among_certified": null,
+          "median_chosen_rwp_permille": null,
+          "median_certified_decisions_calibration_half": null
+        },
+        "0.1": {
+          "fraction_splits_certified": 0.0,
+          "fraction_test_risk_le_alpha_among_certified": null,
+          "median_chosen_rwp_permille": null,
+          "median_certified_decisions_calibration_half": null
+        },
+        "0.2": {
+          "fraction_splits_certified": 0.0,
+          "fraction_test_risk_le_alpha_among_certified": null,
+          "median_chosen_rwp_permille": null,
+          "median_certified_decisions_calibration_half": null
+        },
+        "smallest_certifiable_alpha_zero_errors": {
+          "5": 0.369,
+          "8": 0.2501,
+          "10": 0.2057,
+          "17": 0.1267
+        }
+      },
+      "for_certified_negative__loose_to_strict": {
+        "0.05": {
+          "fraction_splits_certified": 0.0,
+          "fraction_test_risk_le_alpha_among_certified": null,
+          "median_chosen_rwp_permille": null,
+          "median_certified_decisions_calibration_half": null
+        },
+        "0.1": {
+          "fraction_splits_certified": 0.0,
+          "fraction_test_risk_le_alpha_among_certified": null,
+          "median_chosen_rwp_permille": null,
+          "median_certified_decisions_calibration_half": null
+        },
+        "0.2": {
+          "fraction_splits_certified": 0.04,
+          "fraction_test_risk_le_alpha_among_certified": 1.0,
+          "median_chosen_rwp_permille": 300.0,
+          "median_certified_decisions_calibration_half": 11.0
+        },
+        "smallest_certifiable_alpha_zero_errors": {
+          "5": 0.369,
+          "8": 0.2501,
+          "10": 0.2057,
+          "17": 0.1267
+        }
+      }
+    },
+    "negatives_total": 34,
+    "smallest_certifiable_alpha_with_17_negatives": 0.1267,
+    "hb_pvalue_17_negatives_alpha_0_05": 0.4181
+  },
+  "decision": {
+    "fraction_splits_certified": 0.0,
+    "success_fdr_holds_ge_90pct_and_certified": false,
+    "success_recall_ge_25pct": false,
+    "kill_no_config_in_more_than_half": true,
+    "kill_no_config_in_more_than_half_loose_to_strict": true,
+    "alab_positive_certificate_at_alpha_0_05_fraction_splits": {
+      "strict_to_loose": 0.0,
+      "loose_to_strict": 1.0
+    }
+  },
+  "elapsed_seconds": 10.3
+}
