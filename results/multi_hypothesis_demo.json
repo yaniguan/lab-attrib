@@ -1,0 +1,216 @@
+{
+  "benchmark": "multi_hypothesis_phase_search_demo",
+  "data_source": "synthetic_gaussian_panel",
+  "n_points": 350,
+  "min_hypothesis_margin_permille": 20,
+  "cases": [
+    {
+      "case": "identifiable_two_phase",
+      "true_phases": [
+        2,
+        3
+      ],
+      "result": {
+        "hypothesis_margin_permille": 1000,
+        "n_evaluated": 10,
+        "n_points": 350,
+        "hypotheses": [
+          {
+            "phases": [
+              2,
+              3
+            ],
+            "weights": [
+              0.99498347,
+              0.99327474
+            ],
+            "sse": 0.081683042302,
+            "bic": -2915.27883849,
+            "n_params": 2
+          },
+          {
+            "phases": [
+              2
+            ],
+            "weights": [
+              0.99498347
+            ],
+            "sse": 10.54386689715,
+            "bic": -1219.97814697,
+            "n_params": 1
+          },
+          {
+            "phases": [
+              3
+            ],
+            "weights": [
+              0.99327474
+            ],
+            "sse": 10.579894028776,
+            "bic": -1218.78427735,
+            "n_params": 1
+          },
+          {
+            "phases": [
+              0,
+              2
+            ],
+            "weights": [
+              0.00913527,
+              0.99498347
+            ],
+            "sse": 10.542981931266,
+            "bic": -1214.14959119,
+            "n_params": 2
+          },
+          {
+            "phases": [
+              1,
+              2
+            ],
+            "weights": [
+              0.00560581,
+              0.99498347
+            ],
+            "sse": 10.543533654505,
+            "bic": -1214.13127587,
+            "n_params": 2
+          }
+        ]
+      },
+      "gate_outcome": "CERTIFIED_POSITIVE"
+    },
+    {
+      "case": "degenerate_duplicate_phase",
+      "true_phases": "ambiguous {0,2} vs {1,2}",
+      "result": {
+        "hypothesis_margin_permille": 0,
+        "n_evaluated": 10,
+        "n_points": 350,
+        "hypotheses": [
+          {
+            "phases": [
+              0,
+              2
+            ],
+            "weights": [
+              1.01887846,
+              1.00084263
+            ],
+            "sse": 0.479723821736,
+            "bic": -2295.65138698,
+            "n_params": 2
+          },
+          {
+            "phases": [
+              1,
+              2
+            ],
+            "weights": [
+              1.01887846,
+              1.00084263
+            ],
+            "sse": 0.479723821736,
+            "bic": -2295.65138698,
+            "n_params": 2
+          },
+          {
+            "phases": [
+              0
+            ],
+            "weights": [
+              1.01887846
+            ],
+            "sse": 11.101940697009,
+            "bic": -1201.9266952,
+            "n_params": 1
+          },
+          {
+            "phases": [
+              1
+            ],
+            "weights": [
+              1.01887846
+            ],
+            "sse": 11.101940697009,
+            "bic": -1201.9266952,
+            "n_params": 1
+          },
+          {
+            "phases": [
+              0,
+              3
+            ],
+            "weights": [
+              1.01887846,
+              0.03027336
+            ],
+            "sse": 11.092222069487,
+            "bic": -1196.37528588,
+            "n_params": 2
+          }
+        ]
+      },
+      "gate_outcome": "AMBIGUOUS_CHARACTERIZATION"
+    },
+    {
+      "case": "single_phase",
+      "true_phases": [
+        2
+      ],
+      "result": {
+        "hypothesis_margin_permille": 1000,
+        "n_evaluated": 4,
+        "n_points": 350,
+        "hypotheses": [
+          {
+            "phases": [
+              2
+            ],
+            "weights": [
+              1.0
+            ],
+            "sse": 0.0,
+            "bic": -17377.14778366,
+            "n_params": 1
+          },
+          {
+            "phases": [
+              1
+            ],
+            "weights": [
+              3e-08
+            ],
+            "sse": 10.604338182275,
+            "bic": -1217.97655796,
+            "n_params": 1
+          },
+          {
+            "phases": [
+              0
+            ],
+            "weights": [
+              0.0
+            ],
+            "sse": 10.604338182275,
+            "bic": -1217.97655796,
+            "n_params": 1
+          },
+          {
+            "phases": [
+              3
+            ],
+            "weights": [
+              0.0
+            ],
+            "sse": 10.604338182275,
+            "bic": -1217.97655796,
+            "n_params": 1
+          }
+        ]
+      },
+      "gate_outcome": "CERTIFIED_POSITIVE"
+    }
+  ],
+  "note": "Synthetic pipeline check. The A-Lab GPSS XRDML and MassSpecGym 110-case primary metrics need the pinned raw-pattern fetch; see PR What remains."
+}

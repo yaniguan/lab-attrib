@@ -72,6 +72,11 @@ def minZPrimeTenths : Int := 50
 /-- Minimum tolerated positive-control separation z-score in tenths (20 = 2.0 sigma). -/
 def minPosControlZscoreTenths : Int := 20
 
+/-- Minimum multi-hypothesis phase-search margin in permille required to certify an identifiable
+    characterization (20 = 0.02). A smaller top-1 vs top-2 BIC margin means two phase sets explain
+    the pattern comparably, so the spectrum is not uniquely identifiable. -/
+def minHypothesisMarginPermille : Nat := 20
+
 /-! ## 2. 4-Way Post-Execution Blame Calculus -/
 
 /-- Post-execution robotic, environmental, control-well, and deconvolved spectral telemetry. -/
@@ -91,6 +96,7 @@ structure AssayTelemetry where
   plateZPrimeTenths               : Int := 70
   positiveControlZscoreTenths     : Int := 50
   fitMethod                       : SpectralFitMethod := .rietveld
+  hypothesisMarginPermille        : Nat := 1000
   deriving DecidableEq, Repr
 
 /-- Exhaustive 4-way causal attribution verdict after wet-lab execution. -/
@@ -126,7 +132,8 @@ def characterizationIdentifiable (t : AssayTelemetry) : Bool :=
   t.detectorCalibrated &&
   decide (t.precursorOverlapPermille ≤ maxPrecursorOverlapPermille) &&
   decide (t.spectralResidualPermille ≤ maxResidualForFitMethod t.fitMethod) &&
-  decide (minResolvableSnrTenths ≤ t.snrTenths)
+  decide (minResolvableSnrTenths ≤ t.snrTenths) &&
+  decide (minHypothesisMarginPermille ≤ t.hypothesisMarginPermille)
 
 /-- Compound physical + analytical fault indicator (`dual_fault_detected`). -/
 def dualFaultDetected (t : AssayTelemetry) : Bool :=
@@ -248,13 +255,14 @@ theorem unidentifiable_spectrum_never_certified (t : AssayTelemetry)
       t.detectorCalibrated = false ∨
       maxPrecursorOverlapPermille < t.precursorOverlapPermille ∨
       maxResidualForFitMethod t.fitMethod < t.spectralResidualPermille ∨
-      t.snrTenths < minResolvableSnrTenths) :
+      t.snrTenths < minResolvableSnrTenths ∨
+      t.hypothesisMarginPermille < minHypothesisMarginPermille) :
     attributeAssayOutcome t ≠ .certifiedPositive ∧
     attributeAssayOutcome t ≠ .certifiedNegative ∧
     admitToScientificMemory (attributeAssayOutcome t) = false := by
   have hIdentFalse : characterizationIdentifiable t = false := by
     unfold characterizationIdentifiable
-    rcases hAmb with hDet | hPrec | hRwp | hSnr
+    rcases hAmb with hDet | hPrec | hRwp | hSnr | hMargin
     · simp [hDet]
     · have hNotLe : ¬ (t.precursorOverlapPermille ≤ maxPrecursorOverlapPermille) :=
         Nat.not_le.mpr hPrec
@@ -264,6 +272,9 @@ theorem unidentifiable_spectrum_never_certified (t : AssayTelemetry)
       simp [hNotLe]
     · have hNotLe : ¬ (minResolvableSnrTenths ≤ t.snrTenths) :=
         Nat.not_le.mpr hSnr
+      simp [hNotLe]
+    · have hNotLe : ¬ (minHypothesisMarginPermille ≤ t.hypothesisMarginPermille) :=
+        Nat.not_le.mpr hMargin
       simp [hNotLe]
   unfold attributeAssayOutcome
   cases executionClean t <;> simp [hIdentFalse, admitToScientificMemory]
@@ -303,6 +314,7 @@ theorem stick_nnls_calibrated_rwp_sound (t : AssayTelemetry)
     (hDet : t.detectorCalibrated = true)
     (hPrec : t.precursorOverlapPermille ≤ maxPrecursorOverlapPermille)
     (hSnr : minResolvableSnrTenths ≤ t.snrTenths)
+    (hMargin : minHypothesisMarginPermille ≤ t.hypothesisMarginPermille)
     (hAboveRietveld : maxSpectralResidualPermille < t.spectralResidualPermille)
     (hWithinStick : t.spectralResidualPermille ≤ maxStickNnlsResidualPermille) :
     attributeAssayOutcome { t with fitMethod := .rietveld } = .ambiguousCharacterization ∧
@@ -314,7 +326,7 @@ theorem stick_nnls_calibrated_rwp_sound (t : AssayTelemetry)
   have hIdentR : characterizationIdentifiable { t with fitMethod := .rietveld } = false := by
     simp [characterizationIdentifiable, maxResidualForFitMethod, hDet, hNotLeR]
   have hIdentS : characterizationIdentifiable { t with fitMethod := .stickNnls } = true := by
-    simp [characterizationIdentifiable, maxResidualForFitMethod, hDet, hPrec, hWithinStick, hSnr]
+    simp [characterizationIdentifiable, maxResidualForFitMethod, hDet, hPrec, hWithinStick, hSnr, hMargin]
   constructor
   · simp [attributeAssayOutcome, hExecR, hIdentR]
   · rw [admit_iff_exec_clean_and_identifiable]
