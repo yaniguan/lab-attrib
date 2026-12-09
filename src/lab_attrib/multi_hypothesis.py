@@ -19,7 +19,10 @@ import math
 from dataclasses import dataclass
 from typing import Any, Sequence
 
-import numpy as np
+try:
+    import numpy as np
+except ImportError:  # pragma: no cover - keeps the gate import numpy-free
+    np = None  # type: ignore[assignment]  # runtime search raises below if used
 
 from .blame import AssayTelemetry, SpectralFitMethod
 from .deconvolution import deconvolve_batch_fista
@@ -122,6 +125,10 @@ def multi_hypothesis_phase_search(
     margin_scale: BIC-gap scale for the permille squash; defaults to ``ln(N)`` (one extra-parameter
         penalty maps to ~632 permille).
     """
+    if np is None:  # pragma: no cover - exercised only in numpy-free installs
+        raise RuntimeError(
+            "multi_hypothesis_phase_search needs numpy; install the 'accel' extra"
+        )
     y = np.asarray(pattern, dtype=np.float64)
     if y.ndim != 1:
         raise ValueError("pattern must be 1D")
