@@ -25,6 +25,9 @@ MAX_EXPANSION_ETA_PERMILLE: int = 500
 MIN_POS_CONTROL_RECOVERY_PERMILLE: int = 800
 MIN_Z_PRIME_TENTHS: int = 50
 MIN_POS_CONTROL_ZSCORE_TENTHS: int = 20
+# Minimum multi-hypothesis phase-search margin (top-1 vs top-2 BIC) in permille to certify
+# an identifiable characterization (20 = 0.02). Mirror of LabAttribLean.minHypothesisMarginPermille.
+MIN_HYPOTHESIS_MARGIN_PERMILLE: int = 20
 
 _PLATE_CONTROL_FAULT_CODES: frozenset[str] = frozenset(
     {
@@ -102,6 +105,7 @@ class AssayTelemetry:
     plate_z_prime_tenths: int = 70
     positive_control_zscore_tenths: int = 50
     fit_method: SpectralFitMethod = SpectralFitMethod.RIETVELD
+    hypothesis_margin_permille: int = 1000
 
     def __post_init__(self) -> None:
         if not isinstance(self.fit_method, SpectralFitMethod):
@@ -116,6 +120,7 @@ class AssayTelemetry:
             "spectral_residual_permille",
             "snr_tenths",
             "positive_control_recovery_permille",
+            "hypothesis_margin_permille",
         ):
             val = getattr(self, name)
             if isinstance(val, bool) or not isinstance(val, int) or val < 0:
@@ -171,6 +176,8 @@ class AssayTelemetry:
             faults.append("HIGH_SPECTRAL_RWP_RESIDUAL")
         if self.snr_tenths < MIN_RESOLVABLE_SNR_TENTHS:
             faults.append("LOW_ASSAY_SNR")
+        if self.hypothesis_margin_permille < MIN_HYPOTHESIS_MARGIN_PERMILLE:
+            faults.append("AMBIGUOUS_MULTI_HYPOTHESIS_PHASE_SET")
         return faults
 
     def to_dict(self) -> dict[str, Any]:
@@ -216,6 +223,9 @@ class AssayTelemetry:
                 "positive_control_zscore_tenths", 50, has_default=True
             ),
             fit_method=SpectralFitMethod(raw_fit),
+            hypothesis_margin_permille=_req_int(
+                "hypothesis_margin_permille", 1000, has_default=True
+            ),
         )
 
 
@@ -338,6 +348,7 @@ def characterization_identifiable(telemetry: AssayTelemetry) -> bool:
         and telemetry.spectral_residual_permille
         <= max_residual_for_fit_method(telemetry.fit_method)
         and telemetry.snr_tenths >= MIN_RESOLVABLE_SNR_TENTHS
+        and telemetry.hypothesis_margin_permille >= MIN_HYPOTHESIS_MARGIN_PERMILLE
     )
 
 

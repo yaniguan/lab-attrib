@@ -17,6 +17,7 @@ from lab_attrib.blame import (
     MAX_STICK_NNLS_RESIDUAL_PERMILLE,
     MIN_POS_CONTROL_RECOVERY_PERMILLE,
     MIN_POS_CONTROL_ZSCORE_TENTHS,
+    MIN_HYPOTHESIS_MARGIN_PERMILLE,
     MIN_RESOLVABLE_SNR_TENTHS,
     MIN_Z_PRIME_TENTHS,
     AssayTelemetry,
@@ -97,6 +98,14 @@ from lab_attrib.open_datasets import (
     render_reference_xrd_spectrum,
     run_offline_reference_panel_benchmark,
 )
+from lab_attrib.multi_hypothesis import (
+    MultiHypothesisResult,
+    PhaseHypothesis,
+    bic_score,
+    multi_hypothesis_phase_search,
+    resolve_multi_hypothesis,
+    telemetry_with_margin,
+)
 from lab_attrib.orthogonal_router import (
     DEFAULT_MODALITY_SPECS,
     ModalityEvaluation,
@@ -169,6 +178,7 @@ __all__ = [
     "MAX_STICK_NNLS_RESIDUAL_PERMILLE",
     "MIN_POS_CONTROL_RECOVERY_PERMILLE",
     "MIN_POS_CONTROL_ZSCORE_TENTHS",
+    "MIN_HYPOTHESIS_MARGIN_PERMILLE",
     "MIN_RESOLVABLE_SNR_TENTHS",
     "MIN_Z_PRIME_TENTHS",
     "MassSpecRecord",
@@ -210,6 +220,12 @@ __all__ = [
     "check_attributed_frontier_update",
     "convolve_pseudo_voigt_broadening",
     "deconvolve_batch_fista",
+    "MultiHypothesisResult",
+    "PhaseHypothesis",
+    "bic_score",
+    "multi_hypothesis_phase_search",
+    "resolve_multi_hypothesis",
+    "telemetry_with_margin",
     "deconvolve_frontier_spectrum",
     "deconvolve_multiphase_library",
     "deconvolve_spectrum",
