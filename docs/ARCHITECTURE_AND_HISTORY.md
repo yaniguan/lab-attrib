@@ -13,11 +13,12 @@ Existing autonomous and self-driving laboratory (`SDL`) verifiers terminate at *
 2. **Negative-Result Epistemic Conflation (`Sakana AI Scientist-v2` debate & `La Agente Optima` sensor faults)**: Robotic dispense slip, acoustic cavitation, tip clogs, missed incubation windows, or unsealed plate evaporation yield zero target signal. Naive pipelines write these corrupted runs directly into scientific memory (`assayfold`, Bayesian optimization surrogates, RLVR reward tables) as "true biochemical negative results", poisoning downstream active learning.
 3. **Uncertified Stepping-Stone Conformal Drift**: Expanding an out-of-distribution conformal trust radius via annular `Chem-RRT` stepping-stone micro-probes ($\tau_t < d(x) \le (1 + \eta)\tau_t$) collapses if stepping-stone readouts themselves are physically corrupted or spectrally ambiguous.
 
-`lab-attrib` defines the **fail-closed post-execution causal diagnostic gate and proof-carrying scientific ledger** across four tightly coupled components:
-1. **4-Way Causal Blame Calculus & Fit-Method-Calibrated $R_{\mathrm{wp}}$ Gate** (`src/lab_attrib/blame.py` + `lean/LabAttribLean.lean`, **31 theorems**, **17 `#guard` checks**, `0 sorry`, `no custom axioms`),
+`lab-attrib` defines the **fail-closed post-execution causal diagnostic gate and proof-carrying scientific ledger** across five tightly coupled components:
+1. **4-Way Causal Blame Calculus & Fit-Method-Calibrated $R_{\mathrm{wp}}$ Gate** (`src/lab_attrib/blame.py` + `lean/LabAttribLean.lean`, **40 theorems**, **23 `#guard` checks**, `0 sorry`, `no custom axioms`),
 2. **Shift-Tolerant Pseudo-Voigt `L1-NNLS` Precursor Peak-Overlap Deconvolver & MS/MS Spectral Entropy + Residual Chimera Engine** (`src/lab_attrib/deconvolution.py`, `src/lab_attrib/xrd_deconvolve.py`),
-3. **Expected Value of Information (`EVOI`) Orthogonal Assay Router** (`src/lab_attrib/orthogonal_router.py`), and
-4. **SHA-256 Hash-Chained Proof-Carrying Ledger & Attributed `Chem-RRT` Frontier Gate** (`src/lab_attrib/ledger.py`, `src/lab_attrib/attributed_frontier.py`).
+3. **Expected Value of Information (`EVOI`) Orthogonal Assay Router** (`src/lab_attrib/orthogonal_router.py`),
+4. **SHA-256 Hash-Chained Proof-Carrying Ledger & Attributed `Chem-RRT` Frontier Gate** (`src/lab_attrib/ledger.py`, `src/lab_attrib/attributed_frontier.py`), and
+5. **Formal Unknown Crystal Phase Discovery & Analytical Bravais Ratio Indexer** (`src/lab_attrib/formal_phase_discovery.py`, `docs/FORMAL_UNKNOWN_PHASE_DISCOVERY.md`).
 
 ### Role in the Auto-Lab `L0`–`L6` Hierarchy
 Within the [Auto-Lab](https://github.com/yaniguan/auto-lab) Brain/Body architecture (`L0`–`L6`), `lab-attrib` resides in **`L4 · Digital-Twin Rehearsal, Pre/Post-Execution Verification & Causal Attribution`**:
