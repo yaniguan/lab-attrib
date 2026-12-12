@@ -18,6 +18,7 @@ from lab_attrib.blame import (
     MAX_STICK_NNLS_RESIDUAL_PERMILLE,
     MIN_POS_CONTROL_RECOVERY_PERMILLE,
     MIN_POS_CONTROL_ZSCORE_TENTHS,
+    MIN_HYPOTHESIS_MARGIN_PERMILLE,
     MIN_RESOLVABLE_SNR_TENTHS,
     MIN_Z_PRIME_TENTHS,
     AssayTelemetry,
@@ -412,6 +413,30 @@ def test_issue8_compiled_lean_batch_tsv_differential_parity(tmp_path: Path) -> N
                 vectors.append((f"FIT-{idx:04d}", t_fit, None, probe_fit))
                 idx += 1
 
+    # Add Issue #22 hypothesis-margin boundary vectors (0, 19, 20, 21, 1000) across fit methods,
+    # signal, and an otherwise-failing residual so the margin conjunct is compared against Lean.
+    for fit_m, margin_v, sig_v, rwp_v in itertools.product(
+        (SpectralFitMethod.RIETVELD, SpectralFitMethod.STICK_NNLS),
+        (
+            0,
+            MIN_HYPOTHESIS_MARGIN_PERMILLE - 1,
+            MIN_HYPOTHESIS_MARGIN_PERMILLE,
+            MIN_HYPOTHESIS_MARGIN_PERMILLE + 1,
+            1000,
+        ),
+        (True, False),
+        (35, MAX_STICK_NNLS_RESIDUAL_PERMILLE + 1),
+    ):
+        t_mh = _clean_telemetry(
+            spectral_residual_permille=rwp_v,
+            target_signal_present=sig_v,
+            fit_method=fit_m,
+            hypothesis_margin_permille=margin_v,
+        )
+        probe_mh = AttributedSteppingStone(300, 250, 350, 350, 8, True, True, t_mh)
+        vectors.append((f"MARGIN-{idx:04d}", t_mh, None, probe_mh))
+        idx += 1
+
     # Add explicit Issue #8 telemetry-tampering & same-length sampleId collision vectors
     t_neg_base = _clean_telemetry(dispense_error_permille=12, snr_tenths=65, target_signal_present=False)
     t_neg_mut = _clean_telemetry(dispense_error_permille=50, snr_tenths=30, target_signal_present=False)
@@ -424,7 +449,9 @@ def test_issue8_compiled_lean_batch_tsv_differential_parity(tmp_path: Path) -> N
     assert len(vectors) >= 2300
 
     tsv_lines: list[str] = []
-    for row_id, t, orth, p in vectors:
+    n_margin_below_min = 0
+    n_legacy_rows = 0
+    for row_num, (row_id, t, orth, p) in enumerate(vectors):
         has_orth = "1" if orth is not None else "0"
         orth_mod = orth.modality.value if orth is not None else "NONE"
         orth_cal = ("1" if orth.instrument_calibrated else "0") if orth is not None else "0"
@@ -461,8 +488,20 @@ def test_issue8_compiled_lean_batch_tsv_differential_parity(tmp_path: Path) -> N
             "1" if p.uses_only_stock_reagents else "0",
             "1" if p.within_hazard_envelope else "0",
             t.fit_method.value,
+            str(t.hypothesis_margin_permille),
         ]
+        if t.hypothesis_margin_permille < MIN_HYPOTHESIS_MARGIN_PERMILLE:
+            n_margin_below_min += 1
+        # Keep the legacy 29-column (no margin) and 28-column (no fit method) formats covered on
+        # rows whose dropped fields equal the Lean defaults (margin 1000, fit method rietveld).
+        if t.hypothesis_margin_permille == 1000 and row_num % 3 == 0:
+            cols.pop()
+            n_legacy_rows += 1
+            if t.fit_method is SpectralFitMethod.RIETVELD and row_num % 2 == 0:
+                cols.pop()
         tsv_lines.append("\t".join(cols))
+    assert n_margin_below_min >= 8
+    assert n_legacy_rows > 0
 
     tsv_path = tmp_path / "lean_parity_batch.tsv"
     tsv_path.write_text("\n".join(tsv_lines) + "\n", encoding="utf-8")
