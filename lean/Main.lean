@@ -74,24 +74,31 @@ private def formatAction (a : DiagnosticAction) : String :=
   | .commitCertifiedNeg => "COMMIT_CERTIFIED_NEGATIVE"
   | .commitCertifiedHit => "COMMIT_CERTIFIED_HIT"
 
-/-- Evaluate one 28- or 29-column TSV row and emit deterministic 12-column TSV output. -/
+/-- Evaluate one 28-, 29- or 30-column TSV row and emit deterministic 12-column TSV output.
+Column 29 (optional) is the fit method; column 30 (optional) is `hypothesisMarginPermille`. -/
 private def evaluateTsvRow (cols : List String) : Except String String := do
-  let (coreCols, fitMethodRaw) ←
+  let (coreCols, fitMethodRaw, marginRaw?) ←
     match cols with
     | [rowId, dispS, aspS, incS, sealS, posS, blankS, detS, precS, rwpS, snrS, sigS,
        posRecS, zPrimeS, posZsS, hasOrthS, orthModS, orthCalS, orthSnrS, orthSelS, orthConfS,
        tauS, etaS, distS, propTauS, volS, stockS, hazS] =>
         pure ([rowId, dispS, aspS, incS, sealS, posS, blankS, detS, precS, rwpS, snrS, sigS,
                posRecS, zPrimeS, posZsS, hasOrthS, orthModS, orthCalS, orthSnrS, orthSelS, orthConfS,
-               tauS, etaS, distS, propTauS, volS, stockS, hazS], "rietveld")
+               tauS, etaS, distS, propTauS, volS, stockS, hazS], "rietveld", (none : Option String))
     | [rowId, dispS, aspS, incS, sealS, posS, blankS, detS, precS, rwpS, snrS, sigS,
        posRecS, zPrimeS, posZsS, hasOrthS, orthModS, orthCalS, orthSnrS, orthSelS, orthConfS,
        tauS, etaS, distS, propTauS, volS, stockS, hazS, fitMethodS] =>
         pure ([rowId, dispS, aspS, incS, sealS, posS, blankS, detS, precS, rwpS, snrS, sigS,
                posRecS, zPrimeS, posZsS, hasOrthS, orthModS, orthCalS, orthSnrS, orthSelS, orthConfS,
-               tauS, etaS, distS, propTauS, volS, stockS, hazS], fitMethodS)
+               tauS, etaS, distS, propTauS, volS, stockS, hazS], fitMethodS, (none : Option String))
+    | [rowId, dispS, aspS, incS, sealS, posS, blankS, detS, precS, rwpS, snrS, sigS,
+       posRecS, zPrimeS, posZsS, hasOrthS, orthModS, orthCalS, orthSnrS, orthSelS, orthConfS,
+       tauS, etaS, distS, propTauS, volS, stockS, hazS, fitMethodS, marginS] =>
+        pure ([rowId, dispS, aspS, incS, sealS, posS, blankS, detS, precS, rwpS, snrS, sigS,
+               posRecS, zPrimeS, posZsS, hasOrthS, orthModS, orthCalS, orthSnrS, orthSelS, orthConfS,
+               tauS, etaS, distS, propTauS, volS, stockS, hazS], fitMethodS, some marginS)
     | _ =>
-        .error s!"Expected 28 or 29 tab-separated columns, got {cols.length}"
+        .error s!"Expected 28, 29 or 30 tab-separated columns, got {cols.length}"
 
   match coreCols with
   | [rowId, dispS, aspS, incS, sealS, posS, blankS, detS, precS, rwpS, snrS, sigS,
@@ -113,6 +120,9 @@ private def evaluateTsvRow (cols : List String) : Except String String := do
       let posZs   ← parseIntField posZsS
       let hasOrth ← parseBoolField hasOrthS
       let fitM    ← parseFitMethod fitMethodRaw
+      let margin  ← match marginRaw? with
+        | some marginS => parseNatField marginS
+        | none         => pure 1000  -- `AssayTelemetry.hypothesisMarginPermille` default
 
       let telemetry : AssayTelemetry := {
         dispenseErrorPermille           := disp
@@ -130,6 +140,7 @@ private def evaluateTsvRow (cols : List String) : Except String String := do
         plateZPrimeTenths               := zPrime
         positiveControlZscoreTenths     := posZs
         fitMethod                       := fitM
+        hypothesisMarginPermille        := margin
       }
 
       let orthOpt : Option OrthogonalAssayReadout ←

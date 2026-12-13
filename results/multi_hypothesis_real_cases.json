@@ -1,0 +1,1375 @@
+{
+  "issue": 22,
+  "benchmark": "multi_hypothesis_real_cases",
+  "min_hypothesis_margin_permille": 20,
+  "search_config": {
+    "xrdml": {
+      "max_phases": 3,
+      "beam_width": 6,
+      "top_k": 5
+    },
+    "massspecgym": {
+      "max_phases": 2,
+      "beam_width": 6,
+      "top_k": 5,
+      "n_candidates": 6,
+      "bin_tolerance_da": 0.02
+    }
+  },
+  "baseline": {
+    "source": "results/real_spectra_benchmark.json",
+    "xrdml": {
+      "method": "shift_voigt_l1_nnls",
+      "decision_rule": "diagnose_assay(fit_method='stick_nnls') == CERTIFIED_POSITIVE (equal across NNLS methods)",
+      "n_scans": 8,
+      "tp": 3,
+      "fp": 0,
+      "fn": 1,
+      "fdr_pct": 0.0,
+      "recall_pct": 75.0,
+      "ambiguous_scans": [
+        "006_Li2Co0.5Mn0.5Cl4",
+        "010_Li2Zn0.5Mn0.5Cl4",
+        "071_Li2NiCl4",
+        "099_Li1.34Fe0.78Ta0.22Cl4",
+        "271_Li1.5Ni0.5Y0.25In0.25Cl4"
+      ]
+    },
+    "massspecgym": {
+      "method": "weighted_spectral_entropy_chimera_gate",
+      "n_cases": 110,
+      "n_single_compound": 86,
+      "n_chimera": 24,
+      "tp": 31,
+      "fp": 18,
+      "fn": 43,
+      "fdr_pct": 36.73,
+      "recall_pct": 41.89,
+      "train_calibrated_confirm_threshold": 0.45
+    }
+  },
+  "structural_bound": {
+    "margin_is_conjunct_only": true,
+    "max_ambiguous_runs_resolvable": 0,
+    "max_new_false_positives": 0,
+    "note": "hypothesis_margin_permille enters characterization_identifiable (and LabAttribLean.characterizationIdentifiable) only as an extra conjunct, and the search overwrites only that field of the existing telemetry. A conjunct can turn an identifiable run into AMBIGUOUS_CHARACTERIZATION but never the reverse, so on any data this wiring resolves 0 ambiguous runs and adds 0 false positives; it can only demote certified calls."
+  },
+  "status": "evaluated",
+  "suites_measured": [
+    "xrdml",
+    "massspecgym"
+  ],
+  "assets": {
+    "data_dir": "data/open_datasets/real_benchmark",
+    "xrdml": {
+      "verified": true,
+      "detail": "20 pinned asset(s) SHA-256 verified"
+    },
+    "massspecgym": {
+      "verified": true,
+      "detail": "1 pinned asset(s) SHA-256 verified"
+    }
+  },
+  "after": {
+    "xrdml": {
+      "before": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "fdr_pct": 0.0,
+        "recall_pct": 75.0
+      },
+      "after": {
+        "tp": 3,
+        "fp": 0,
+        "fn": 1,
+        "fdr_pct": 0.0,
+        "recall_pct": 75.0
+      },
+      "transitions": {
+        "n_cases": 8,
+        "ambiguous_before": 5,
+        "ambiguous_after": 5,
+        "ambiguous_runs_resolved": 0,
+        "new_false_positives": 0,
+        "certified_runs_demoted_to_ambiguous": 0
+      },
+      "search_seconds_max": 0.0112,
+      "search_seconds_mean": 0.0047,
+      "cases": [
+        {
+          "case_id": "000_Li2MgCl4",
+          "truth_positive": true,
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "before_matches_committed": true,
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 805,
+          "top1_phases": [
+            "target_spinel",
+            "LiCl_225"
+          ],
+          "top1_contains_target": true
+        },
+        {
+          "case_id": "003_Li2Mn0.5Fe0.5Cl4",
+          "truth_positive": true,
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "before_matches_committed": true,
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 138,
+          "top1_phases": [
+            "LiCl_225",
+            "MnCl2_166"
+          ],
+          "top1_contains_target": false
+        },
+        {
+          "case_id": "006_Li2Co0.5Mn0.5Cl4",
+          "truth_positive": true,
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "before_matches_committed": true,
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 1000,
+          "top1_phases": [
+            "target_spinel",
+            "LiCl_225",
+            "MnCl2_166"
+          ],
+          "top1_contains_target": true
+        },
+        {
+          "case_id": "007_Li2Mg0.5Mn0.5Cl4",
+          "truth_positive": true,
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "before_matches_committed": true,
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 1000,
+          "top1_phases": [
+            "target_spinel",
+            "LiCl_225",
+            "MnCl2_166"
+          ],
+          "top1_contains_target": true
+        },
+        {
+          "case_id": "010_Li2Zn0.5Mn0.5Cl4",
+          "truth_positive": false,
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "before_matches_committed": true,
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 164,
+          "top1_phases": [
+            "target_spinel",
+            "LiCl_225",
+            "MnCl2_166"
+          ],
+          "top1_contains_target": true
+        },
+        {
+          "case_id": "071_Li2NiCl4",
+          "truth_positive": false,
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "before_matches_committed": true,
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 43,
+          "top1_phases": [
+            "LiCl_225",
+            "NiCl2_166"
+          ],
+          "top1_contains_target": false
+        },
+        {
+          "case_id": "099_Li1.34Fe0.78Ta0.22Cl4",
+          "truth_positive": false,
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "before_matches_committed": true,
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 1000,
+          "top1_phases": [
+            "Li6FeCl8_225",
+            "LiCl_225",
+            "TaCl5"
+          ],
+          "top1_contains_target": false
+        },
+        {
+          "case_id": "271_Li1.5Ni0.5Y0.25In0.25Cl4",
+          "truth_positive": false,
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "before_matches_committed": true,
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 993,
+          "top1_phases": [
+            "LiCl_225",
+            "NiCl2_166",
+            "YCl3"
+          ],
+          "top1_contains_target": false
+        }
+      ]
+    },
+    "massspecgym": {
+      "before": {
+        "tp": 31,
+        "fp": 18,
+        "fn": 43,
+        "fdr_pct": 36.73,
+        "recall_pct": 41.89
+      },
+      "after": {
+        "tp": 12,
+        "fp": 6,
+        "fn": 69,
+        "fdr_pct": 33.33,
+        "recall_pct": 14.81
+      },
+      "transitions": {
+        "n_cases": 110,
+        "ambiguous_before": 61,
+        "ambiguous_after": 92,
+        "ambiguous_runs_resolved": 0,
+        "new_false_positives": 0,
+        "certified_runs_demoted_to_ambiguous": 31
+      },
+      "search_seconds_max": 0.0265,
+      "search_seconds_mean": 0.0142,
+      "cases": [
+        {
+          "case_id": "MassSpecGymID0001334",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001340",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 8,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001337",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000214",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000221",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000219",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000238",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 52,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0000593",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 101,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000591",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 608,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001469",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 57,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0001464",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 443,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000781",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 168,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0000785",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 600,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001412",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001411",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000416",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000421",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 980,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0000408",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000411",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0002111",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0002115",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001909",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001907",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000834",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 18,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0000835",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 668,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0000829",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 990,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0001672",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001673",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001018",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 517,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0001019",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 309,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0001479",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001477",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 29,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000477",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000481",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 8,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000476",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0000478",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000537",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 263,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0000538",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 629,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000273",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000287",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000278",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000281",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 145,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000852",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 630,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000581",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0002282",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0002313",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 460,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0002354",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0002335",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001583",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001585",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000529",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 327,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000531",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 322,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000518",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 549,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000520",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 885,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0000862",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000861",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 443,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0002102",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 227,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0002104",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000155",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 533,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000154",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 204,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001929",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 173,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0001927",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 463,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0001611",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001618",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 268,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000459",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 948,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0000467",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 624,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000461",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 809,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0000462",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001053",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 153,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001058",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 537,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001052",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001055",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000374",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000392",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000382",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0000381",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0002820",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 624,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0002827",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 19,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001077",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 452,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001076",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 270,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001113",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 203,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0001118",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "MassSpecGymID0001629",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 994,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0000176",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 992,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0001624",
+          "kind": "single_compound",
+          "call_correct": true,
+          "counts_as_fn": true,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 556,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "MassSpecGymID0001631",
+          "kind": "single_compound",
+          "call_correct": false,
+          "counts_as_fn": true,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 296,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0002269_MassSpecGymID0002489",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0000756_MassSpecGymID0002542",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0001574_MassSpecGymID0000393",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 625,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0001574_MassSpecGymID0002138",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0000393_MassSpecGymID0002138",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0000128_MassSpecGymID0000617",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0002870_MassSpecGymID0000896",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 136,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0001643_MassSpecGymID0000079",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0000813_MassSpecGymID0001345",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0000813_MassSpecGymID0001311",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 961,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0001345_MassSpecGymID0001311",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 805,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0001654_MassSpecGymID0001768",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "CERTIFIED_POSITIVE",
+          "hypothesis_margin_permille": 941,
+          "top1_n_compounds": 2
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0001514_MassSpecGymID0001560",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0001514_MassSpecGymID0000860",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0001560_MassSpecGymID0000860",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0002706_MassSpecGymID0000160",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 451,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0001067_MassSpecGymID0001251",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0000914_MassSpecGymID0001364",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0001271_MassSpecGymID0000323",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 559,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0000869_MassSpecGymID0001736",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0000970_MassSpecGymID0000724",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "CERTIFIED_POSITIVE",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0000970_MassSpecGymID0001915",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0000724_MassSpecGymID0001915",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 0,
+          "top1_n_compounds": 1
+        },
+        {
+          "case_id": "CHIM_MassSpecGymID0001915_MassSpecGymID0000349",
+          "kind": "chimera",
+          "call_correct": false,
+          "counts_as_fn": false,
+          "before": "AMBIGUOUS_CHARACTERIZATION",
+          "after": "AMBIGUOUS_CHARACTERIZATION",
+          "hypothesis_margin_permille": 963,
+          "top1_n_compounds": 2
+        }
+      ],
+      "train_calibrated_confirm_threshold": 0.45,
+      "threshold_matches_committed": true,
+      "before_matches_committed": true,
+      "single_compound_top1_singleton_correct": 32
+    }
+  },
+  "ambiguous_runs_resolved": 0,
+  "new_false_positives": 0,
+  "kill_criterion": {
+    "rule": "kill if ambiguous_runs_resolved < 5 or new_false_positives > 0",
+    "measured": true,
+    "killed": true,
+    "fewer_than_min_resolved": true,
+    "any_new_false_positive": false,
+    "measured_on": [
+      "xrdml",
+      "massspecgym"
+    ],
+    "structural_read": "killed: the conjunct-only wiring cannot resolve any ambiguous run (0 < 5)"
+  },
+  "elapsed_seconds": 12.2
+}
