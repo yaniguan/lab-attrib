@@ -143,3 +143,20 @@ def test_committed_demo_receipt():
     assert by_case["degenerate_duplicate_phase"]["gate_outcome"] == "AMBIGUOUS_CHARACTERIZATION"
     assert by_case["identifiable_two_phase"]["gate_outcome"] == "CERTIFIED_POSITIVE"
     assert d["min_hypothesis_margin_permille"] == MIN_HYPOTHESIS_MARGIN_PERMILLE
+
+
+def test_zero_weight_superset_does_not_collapse_margin():
+    """Issue #26: superset with zero-weight extra phase must not zero out hypothesis margin."""
+    import numpy as np
+    from lab_attrib.multi_hypothesis import multi_hypothesis_phase_search
+
+    n = 60
+    d = np.zeros((n, 3))
+    d[5:10, 0] = 1.0
+    d[25:30, 1] = 1.0
+    d[45:50, 2] = 1.0
+    y = d[:, 0].copy()
+    y[35:40] += 0.05
+    res = multi_hypothesis_phase_search(y, d, max_phases=2)
+    assert res.hypotheses[0].phases == (0,)
+    assert res.hypothesis_margin_permille > 500
