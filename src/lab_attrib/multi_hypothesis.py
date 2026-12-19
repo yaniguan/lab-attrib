@@ -185,7 +185,14 @@ def multi_hypothesis_phase_search(
         children.sort(key=lambda h: h.bic)
         beam = children[:beam_width]
 
-    ranked = sorted(evaluated.values(), key=lambda h: (h.bic, h.phases))
+    raw_ranked = sorted(evaluated.values(), key=lambda h: (h.bic, len(h.phases), h.phases))
+    ranked: list[PhaseHypothesis] = []
+    seen_active: set[tuple[int, ...]] = set()
+    for hyp in raw_ranked:
+        active_key = tuple(p_idx for p_idx, w in zip(hyp.phases, hyp.weights) if w > 1e-9)
+        if active_key not in seen_active:
+            seen_active.add(active_key)
+            ranked.append(hyp)
     top = tuple(ranked[:top_k])
 
     scale = margin_scale if margin_scale is not None else math.log(n_points)
