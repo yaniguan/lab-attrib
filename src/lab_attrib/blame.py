@@ -554,3 +554,34 @@ def check_attributed_frontier_update(probe: AttributedSteppingStone) -> bool:
         and admit_to_scientific_memory(outcome)
         and probe.tau_permille < probe.proposed_new_tau_permille <= probe.dist_permille
     )
+
+
+def to_protoir_v1_oracle_certificate(
+    telemetry: AssayTelemetry,
+    orthogonal_readout: OrthogonalAssayReadout | None = None,
+    *,
+    claim_id: str = "",
+) -> dict[str, Any]:
+    """Emit a ProtoIR v1 Stratum 3 empirical-oracle certificate summary for an attribution verdict."""
+    outcome = effective_attribution(telemetry, orthogonal_readout)
+    admitted = admit_to_scientific_memory(outcome)
+    if outcome is AttributionOutcome.EXECUTION_ARTIFACT:
+        action = DiagnosticAction.RETRY_ROBOT
+    elif outcome is AttributionOutcome.AMBIGUOUS_CHARACTERIZATION:
+        action = DiagnosticAction.RUN_ORTHOGONAL_ASSAY
+    elif outcome is AttributionOutcome.CERTIFIED_NEGATIVE:
+        action = DiagnosticAction.COMMIT_CERTIFIED_NEGATIVE
+    else:
+        action = DiagnosticAction.COMMIT_CERTIFIED_HIT
+    return {
+        "schema": "protoir-v1-empirical-oracle/v1",
+        "stratum": "STRATUM_3_EMPIRICAL_ORACLE_BOUNDARY",
+        "provenance_kind": "EMPIRICAL_ORACLE",
+        "claim_id": claim_id,
+        "attribution_outcome": outcome.value,
+        "diagnostic_action": action.value,
+        "admitted_to_memory": admitted,
+        "resolved_via_orthogonal": orthogonal_readout is not None,
+        "violated_execution_clauses": telemetry.violated_execution_clauses(),
+        "violated_characterization_clauses": telemetry.violated_characterization_clauses(),
+    }
