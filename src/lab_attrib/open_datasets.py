@@ -2262,8 +2262,14 @@ def calibrate_alab_rwp_thresholds(
 
     Splits records deterministically by `sample_index % 2 == 0` (`train`) vs `sample_index % 2 == 1`
     (`held_out`), selects the 95th-percentile Rietveld `Rwp` ceiling on clean low-impurity train
-    syntheses (rounded to nearest 5 permille), and reports held-out precision, recall, FDR, and
-    352-run outcome counts (`CERTIFIED_POSITIVE`, `CERTIFIED_NEGATIVE`, `AMBIGUOUS_CHARACTERIZATION`).
+    syntheses (rounded to nearest 10 permille), and reports per-split coverage (admitted fraction,
+    positive recall, negative certification rate) and 352-run outcome counts (`CERTIFIED_POSITIVE`,
+    `CERTIFIED_NEGATIVE`, `AMBIGUOUS_CHARACTERIZATION`).
+
+    The Rietveld splits do not report precision or FDR: the gate input `target_signal_present`
+    and the label are the same `target_weight_fraction >= 0.50`, so no admitted run can be a false
+    call (`label_independent_of_gate` is `False`). Only `stick_nnls_calibration`, where the call
+    comes from the repo's deconvolver, measures precision independently of the label.
     """
     records = load_alab_gpss_summary(source, fit_method=SpectralFitMethod.RIETVELD)
     train_recs = [r for r in records if int(r["sample_index"]) % 2 == 0]
@@ -2284,7 +2290,11 @@ def calibrate_alab_rwp_thresholds(
         calibrated_rietveld_permille = MAX_SPECTRAL_RESIDUAL_PERMILLE
 
     def _eval_split(split_recs: Sequence[dict[str, Any]], rwp_limit: int) -> dict[str, Any]:
-        tp = fp = tn = fn = amb = 0
+        # The gate input `target_signal_present` is `target_weight_fraction >= 0.50`, the same
+        # quantity used as the label here, so an admitted run can never be a false call. Only
+        # coverage (how many runs the Rwp/overlap filter admits) is measured; precision and FDR
+        # are not reported because they are fixed at 100% / 0% by construction.
+        pos_admitted = neg_admitted = amb = 0
         for rec in split_recs:
             gt_pos = float(rec["target_weight_fraction"]) >= 0.50
             ident_ok = (
@@ -2293,32 +2303,29 @@ def calibrate_alab_rwp_thresholds(
             )
             if not ident_ok:
                 amb += 1
-                continue
-            if gt_pos:
-                tp += 1
+            elif gt_pos:
+                pos_admitted += 1
             else:
-                tn += 1
-        # Note: any gt_pos sent to amb is not certified on primary pass; recall is over all gt_pos
+                neg_admitted += 1
         total_pos = sum(1 for r in split_recs if float(r["target_weight_fraction"]) >= 0.50)
         total_neg = len(split_recs) - total_pos
-        fn = total_pos - tp
-        prec = (100.0 * tp / float(tp + fp)) if (tp + fp) > 0 else 100.0
-        rec_pos = (100.0 * tp / float(total_pos)) if total_pos > 0 else 0.0
-        rec_neg = (100.0 * tn / float(total_neg)) if total_neg > 0 else 0.0
-        fdr = (100.0 * fp / float(tp + fp)) if (tp + fp) > 0 else 0.0
+        n_runs = len(split_recs)
+        admitted = pos_admitted + neg_admitted
         return {
-            "n_runs": len(split_recs),
+            "n_runs": n_runs,
             "n_ground_truth_positive": total_pos,
             "n_ground_truth_negative": total_neg,
-            "certified_positive": tp,
-            "certified_negative": tn,
+            "certified_positive": pos_admitted,
+            "certified_negative": neg_admitted,
             "ambiguous_characterization": amb,
-            "false_positive": fp,
-            "unconfirmed_positive_sent_orthogonal": fn,
-            "precision_pct": round(prec, 2),
-            "positive_recall_pct": round(rec_pos, 2),
-            "negative_certification_rate_pct": round(rec_neg, 2),
-            "false_discovery_rate_pct": round(fdr, 2),
+            "unconfirmed_positive_sent_orthogonal": total_pos - pos_admitted,
+            "admitted_fraction_pct": round(100.0 * admitted / n_runs, 2) if n_runs else 0.0,
+            "positive_recall_pct": (
+                round(100.0 * pos_admitted / total_pos, 2) if total_pos else 0.0
+            ),
+            "negative_certification_rate_pct": (
+                round(100.0 * neg_admitted / total_neg, 2) if total_neg else 0.0
+            ),
         }
 
     outcome_counts = {
@@ -2380,6 +2387,8 @@ def calibrate_alab_rwp_thresholds(
         stick_summary = {
             "calibrated_stick_nnls_max_rwp_permille": cal_stick,
             "lean_constant_stick_nnls_max_rwp_permille": MAX_STICK_NNLS_RESIDUAL_PERMILLE,
+            "label_source": "per-scan clean-spinel-hit flag from the Rietveld weight fraction",
+            "label_independent_of_gate": True,
             "train_split": _eval_stick(s_train, MAX_STICK_NNLS_RESIDUAL_PERMILLE),
             "held_out_split": _eval_stick(s_test, MAX_STICK_NNLS_RESIDUAL_PERMILLE),
         }
@@ -2389,6 +2398,15 @@ def calibrate_alab_rwp_thresholds(
         "split_rule": "even sample_index -> train (50%), odd sample_index -> held_out (50%)",
         "calibrated_rietveld_max_rwp_permille": calibrated_rietveld_permille,
         "lean_constant_rietveld_max_rwp_permille": MAX_SPECTRAL_RESIDUAL_PERMILLE,
+        "label_source": "target_weight_fraction >= 0.50 from the same Rietveld refinement the gate reads",
+        "label_independent_of_gate": False,
+        "note": (
+            "The gate input target_signal_present is the same Rietveld weight-fraction threshold "
+            "used as the label, so precision is 100% by construction and is not reported. The "
+            "split metrics are coverage: the fraction of runs the Rwp/overlap filter admits. "
+            "stick_nnls_calibration is the gate-independent check (the call comes from the "
+            "repo's own deconvolver)."
+        ),
         "train_split": _eval_split(train_recs, MAX_SPECTRAL_RESIDUAL_PERMILLE),
         "held_out_split": _eval_split(heldout_recs, MAX_SPECTRAL_RESIDUAL_PERMILLE),
         "all_352_outcomes": outcome_counts,

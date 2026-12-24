@@ -151,6 +151,9 @@
         "split_rule": "even sample_index -> train (50%), odd sample_index -> held_out (50%)",
         "calibrated_rietveld_max_rwp_permille": 90,
         "lean_constant_rietveld_max_rwp_permille": 100,
+        "label_source": "target_weight_fraction >= 0.50 from the same Rietveld refinement the gate reads",
+        "label_independent_of_gate": false,
+        "note": "The gate input target_signal_present is the same Rietveld weight-fraction threshold used as the label, so precision is 100% by construction and is not reported. The split metrics are coverage: the fraction of runs the Rwp/overlap filter admits. stick_nnls_calibration is the gate-independent check (the call comes from the repo's own deconvolver).",
         "train_split": {
           "n_runs": 176,
           "n_ground_truth_positive": 159,
@@ -158,12 +161,10 @@
           "certified_positive": 120,
           "certified_negative": 10,
           "ambiguous_characterization": 46,
-          "false_positive": 0,
           "unconfirmed_positive_sent_orthogonal": 39,
-          "precision_pct": 100.0,
+          "admitted_fraction_pct": 73.86,
           "positive_recall_pct": 75.47,
-          "negative_certification_rate_pct": 58.82,
-          "false_discovery_rate_pct": 0.0
+          "negative_certification_rate_pct": 58.82
         },
         "held_out_split": {
           "n_runs": 176,
@@ -172,12 +173,10 @@
           "certified_positive": 111,
           "certified_negative": 5,
           "ambiguous_characterization": 60,
-          "false_positive": 0,
           "unconfirmed_positive_sent_orthogonal": 48,
-          "precision_pct": 100.0,
+          "admitted_fraction_pct": 65.91,
           "positive_recall_pct": 69.81,
-          "negative_certification_rate_pct": 29.41,
-          "false_discovery_rate_pct": 0.0
+          "negative_certification_rate_pct": 29.41
         },
         "all_352_outcomes": {
           "CERTIFIED_POSITIVE": 231,
@@ -188,6 +187,8 @@
         "stick_nnls_calibration": {
           "calibrated_stick_nnls_max_rwp_permille": 200,
           "lean_constant_stick_nnls_max_rwp_permille": 200,
+          "label_source": "per-scan clean-spinel-hit flag from the Rietveld weight fraction",
+          "label_independent_of_gate": true,
           "train_split": {
             "n_scans": 4,
             "tp": 1,

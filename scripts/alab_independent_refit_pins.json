@@ -1,0 +1,2162 @@
+{
+  "repository": "CederGroupHub/alab_gpss_public",
+  "commit": "1be61e7751553d6725d9bd1825dabf7ced186101",
+  "spdx_license": "CC-BY-4.0",
+  "selection_rule": "sample_index % 4 == 0",
+  "n_samples": 88,
+  "n_files": 256,
+  "samples": [
+    {
+      "sample_index": 0,
+      "composition": "Li2MgCl4",
+      "run_dir": "000_Li2MgCl4",
+      "files": [
+        {
+          "upstream_path": "data/000_Li2MgCl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/000_Li2MgCl4/pattern.xrdml",
+          "bytes": 39065,
+          "sha256": "8bcebe14c13276fa93fd456f79e5ff120206582c99be05586a00de8a67d0e38f"
+        },
+        {
+          "upstream_path": "data/000_Li2MgCl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/000_Li2MgCl4/phases/spinel.cif",
+          "bytes": 5383,
+          "sha256": "680dfdfbdd1a7281b7e60fd460065522b08e99975b35f718b98d2e4be646faa8"
+        }
+      ]
+    },
+    {
+      "sample_index": 4,
+      "composition": "Li2Co0.5Zn0.5Cl4",
+      "run_dir": "004_Li2Co0.5Zn0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/004_Li2Co0.5Zn0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/004_Li2Co0.5Zn0.5Cl4/pattern.xrdml",
+          "bytes": 40111,
+          "sha256": "eb639905a4746f6f7773b04df032e4332c245bc9b24586bf1b5bb331ab1ec34f"
+        },
+        {
+          "upstream_path": "data/004_Li2Co0.5Zn0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/004_Li2Co0.5Zn0.5Cl4/phases/spinel.cif",
+          "bytes": 6287,
+          "sha256": "94952e2dcccfb70110fdc4877b7a850a811dd8c4ee238b65af6fa0284ba6f669"
+        }
+      ]
+    },
+    {
+      "sample_index": 8,
+      "composition": "Li2ZnCl4",
+      "run_dir": "008_Li2ZnCl4",
+      "files": [
+        {
+          "upstream_path": "data/008_Li2ZnCl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/008_Li2ZnCl4/pattern.xrdml",
+          "bytes": 39153,
+          "sha256": "127a1c735ea2ed2e747239ba99da8f97b5ae592548d9fef80ed932f1c27f8fe9"
+        },
+        {
+          "upstream_path": "data/008_Li2ZnCl4/phases/Li2ZnCl4_62_(icsd_73222)-2.cif",
+          "relative_path": "alab_gpss_refit/008_Li2ZnCl4/phases/Li2ZnCl4_62_(icsd_73222)-2.cif",
+          "bytes": 2005,
+          "sha256": "2926cd31f025f15aef4b7bcb5f2c240aea0f22c69b9e677ea39a57bfeb99e0d7"
+        }
+      ]
+    },
+    {
+      "sample_index": 12,
+      "composition": "Li1.6Mn0.8Zr0.2Cl4",
+      "run_dir": "012_Li1.6Mn0.8Zr0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/012_Li1.6Mn0.8Zr0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/012_Li1.6Mn0.8Zr0.2Cl4/pattern.xrdml",
+          "bytes": 41685,
+          "sha256": "7eddfbd7948acc4214b5ef00eb3dbff10d46994e53c2b2962c6e856a91112151"
+        },
+        {
+          "upstream_path": "data/012_Li1.6Mn0.8Zr0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/012_Li1.6Mn0.8Zr0.2Cl4/phases/spinel.cif",
+          "bytes": 6561,
+          "sha256": "d5be67e5946241b4cb95b4c644d69a57a0bd9336b6caee6c76c274f09028c756"
+        }
+      ]
+    },
+    {
+      "sample_index": 16,
+      "composition": "Li1.4Mn0.8Nb0.2Cl4",
+      "run_dir": "016_Li1.4Mn0.8Nb0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/016_Li1.4Mn0.8Nb0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/016_Li1.4Mn0.8Nb0.2Cl4/pattern.xrdml",
+          "bytes": 40148,
+          "sha256": "24ab18fbb6ff57eec1cf62eb493db3136b994d2495576c27892a9c4bba674c39"
+        },
+        {
+          "upstream_path": "data/016_Li1.4Mn0.8Nb0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/016_Li1.4Mn0.8Nb0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/016_Li1.4Mn0.8Nb0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/016_Li1.4Mn0.8Nb0.2Cl4/phases/spinel.cif",
+          "bytes": 6577,
+          "sha256": "4ddf1eb9528dfe4b3fd8f61a39f0b13e71ff85ad54761579792025c8903d4e19"
+        }
+      ]
+    },
+    {
+      "sample_index": 20,
+      "composition": "Li1.8Fe0.8In0.2Cl4",
+      "run_dir": "020_Li1.8Fe0.8In0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/020_Li1.8Fe0.8In0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/020_Li1.8Fe0.8In0.2Cl4/pattern.xrdml",
+          "bytes": 45108,
+          "sha256": "19eb00cc7b60e0deb09321e7b5d9a0265b2badd51a5a073d27ebf0f12876c837"
+        },
+        {
+          "upstream_path": "data/020_Li1.8Fe0.8In0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/020_Li1.8Fe0.8In0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/020_Li1.8Fe0.8In0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/020_Li1.8Fe0.8In0.2Cl4/phases/spinel.cif",
+          "bytes": 6577,
+          "sha256": "43d9a65d4279d3fbb9989d3c81ad6be1769bf452ae5fcf56b3a9be191f2830c8"
+        }
+      ]
+    },
+    {
+      "sample_index": 24,
+      "composition": "Li1.4Mn0.8Ta0.2Cl4",
+      "run_dir": "024_Li1.4Mn0.8Ta0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/024_Li1.4Mn0.8Ta0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/024_Li1.4Mn0.8Ta0.2Cl4/pattern.xrdml",
+          "bytes": 43386,
+          "sha256": "4eb9f6a164cf13191043a878ea7bc564cbb7a91e93ed5367e985bd6125db48e1"
+        },
+        {
+          "upstream_path": "data/024_Li1.4Mn0.8Ta0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/024_Li1.4Mn0.8Ta0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/024_Li1.4Mn0.8Ta0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/024_Li1.4Mn0.8Ta0.2Cl4/phases/spinel.cif",
+          "bytes": 6577,
+          "sha256": "0ec2342c186ddd0e79983b655686e708417ed080080f07ac90b8b5a1fd0cd630"
+        }
+      ]
+    },
+    {
+      "sample_index": 28,
+      "composition": "Li2FeCl4",
+      "run_dir": "028_Li2FeCl4",
+      "files": [
+        {
+          "upstream_path": "data/028_Li2FeCl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/028_Li2FeCl4/pattern.xrdml",
+          "bytes": 45110,
+          "sha256": "4404c21ce00ac9ca7c1642ad7f97a486a507637e656924950e8e8f9fbe187228"
+        },
+        {
+          "upstream_path": "data/028_Li2FeCl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/028_Li2FeCl4/phases/spinel.cif",
+          "bytes": 5383,
+          "sha256": "4a4c3dd2927eec3663779dc1216001a553827fbbb7ee2375e551cd04e9b13019"
+        }
+      ]
+    },
+    {
+      "sample_index": 32,
+      "composition": "Li2Fe0.8Mn0.2Cl4",
+      "run_dir": "032_Li2Fe0.8Mn0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/032_Li2Fe0.8Mn0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/032_Li2Fe0.8Mn0.2Cl4/pattern.xrdml",
+          "bytes": 45106,
+          "sha256": "826176cce8fe6479e60e18dbedcacaac9a259d474e72a3769a8688dfcfa1640b"
+        },
+        {
+          "upstream_path": "data/032_Li2Fe0.8Mn0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/032_Li2Fe0.8Mn0.2Cl4/phases/spinel.cif",
+          "bytes": 6275,
+          "sha256": "99bf8a18587288f7687781170370056846d170c579aefee9c343c0b0fb6c5895"
+        }
+      ]
+    },
+    {
+      "sample_index": 36,
+      "composition": "Li1.5Fe0.5V0.5Cl4",
+      "run_dir": "036_Li1.5Fe0.5V0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/036_Li1.5Fe0.5V0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/036_Li1.5Fe0.5V0.5Cl4/pattern.xrdml",
+          "bytes": 45080,
+          "sha256": "f34344c36854b5db17983418d9d2a6e5fd4cf7a1d01b7fa38e08297d72b2940b"
+        },
+        {
+          "upstream_path": "data/036_Li1.5Fe0.5V0.5Cl4/phases/Li3.66Fe2.17Cl8_65_(icsd_73950)-None.cif",
+          "relative_path": "alab_gpss_refit/036_Li1.5Fe0.5V0.5Cl4/phases/Li3.66Fe2.17Cl8_65_(icsd_73950)-None.cif",
+          "bytes": 1987,
+          "sha256": "0625d26cffe85944023cdb81e298360959d443b9cd84f9af477405f943874fda"
+        },
+        {
+          "upstream_path": "data/036_Li1.5Fe0.5V0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/036_Li1.5Fe0.5V0.5Cl4/phases/spinel.cif",
+          "bytes": 6700,
+          "sha256": "ed78750f18ab1fc86d28f74d82f7f2246f92d2e3b693136a44da37c2b7739b77"
+        }
+      ]
+    },
+    {
+      "sample_index": 40,
+      "composition": "Li1.5Fe0.5Cr0.5Cl4",
+      "run_dir": "040_Li1.5Fe0.5Cr0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/040_Li1.5Fe0.5Cr0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/040_Li1.5Fe0.5Cr0.5Cl4/pattern.xrdml",
+          "bytes": 45105,
+          "sha256": "5dc5d6fa06f39dbf21a2b7c0562b32f03fcedc32f39986f45c322a7f384f85b6"
+        },
+        {
+          "upstream_path": "data/040_Li1.5Fe0.5Cr0.5Cl4/phases/CrCl3.cif",
+          "relative_path": "alab_gpss_refit/040_Li1.5Fe0.5Cr0.5Cl4/phases/CrCl3.cif",
+          "bytes": 2036,
+          "sha256": "641c6b9d16cb0e1b587a92df04adeaddc5df4104b270e78b57d17f58377139e5"
+        },
+        {
+          "upstream_path": "data/040_Li1.5Fe0.5Cr0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/040_Li1.5Fe0.5Cr0.5Cl4/phases/spinel.cif",
+          "bytes": 6719,
+          "sha256": "916462571485609c369cfff4b91d099d45adeefe5a4342c37e7360a894e2e113"
+        }
+      ]
+    },
+    {
+      "sample_index": 44,
+      "composition": "Li1.5Fe0.5Y0.5Cl4",
+      "run_dir": "044_Li1.5Fe0.5Y0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/044_Li1.5Fe0.5Y0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/044_Li1.5Fe0.5Y0.5Cl4/pattern.xrdml",
+          "bytes": 45107,
+          "sha256": "dbc7578ecf4a3a81819e17a15baf1706314b3db89f65abaeb3c13ac3fdc1f108"
+        },
+        {
+          "upstream_path": "data/044_Li1.5Fe0.5Y0.5Cl4/phases/FeCl2_166_(icsd_27810)-0.cif",
+          "relative_path": "alab_gpss_refit/044_Li1.5Fe0.5Y0.5Cl4/phases/FeCl2_166_(icsd_27810)-0.cif",
+          "bytes": 2417,
+          "sha256": "5a10b2f1be680609148ce9ff698fdc216fa48abdc03e273f22b37e814db88e50"
+        },
+        {
+          "upstream_path": "data/044_Li1.5Fe0.5Y0.5Cl4/phases/Li3YCl6_164_(icsd_29968)-None.cif",
+          "relative_path": "alab_gpss_refit/044_Li1.5Fe0.5Y0.5Cl4/phases/Li3YCl6_164_(icsd_29968)-None.cif",
+          "bytes": 2046,
+          "sha256": "6b9911260928635ac23b2dfef03e9ac26991217769a6b4e9019addb4dd9d233a"
+        },
+        {
+          "upstream_path": "data/044_Li1.5Fe0.5Y0.5Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "relative_path": "alab_gpss_refit/044_Li1.5Fe0.5Y0.5Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "bytes": 5659,
+          "sha256": "8d55624499811d7a4cdbb1c8e22fa340127231d7e0172c7d63c4b94fc7300d68"
+        },
+        {
+          "upstream_path": "data/044_Li1.5Fe0.5Y0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/044_Li1.5Fe0.5Y0.5Cl4/phases/spinel.cif",
+          "bytes": 6700,
+          "sha256": "56ab1a4a6ef7d0b53559312bb3cab892f89f53e8319270b7300a19578647d505"
+        }
+      ]
+    },
+    {
+      "sample_index": 48,
+      "composition": "Li1.4Cr0.6Fe0.2Ta0.2Cl4",
+      "run_dir": "048_Li1.4Cr0.6Fe0.2Ta0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/048_Li1.4Cr0.6Fe0.2Ta0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/048_Li1.4Cr0.6Fe0.2Ta0.2Cl4/pattern.xrdml",
+          "bytes": 41643,
+          "sha256": "240f94e53add96c50ab61aef89bd0d3942d1d7cc99b78e7e591d66d37a9f47a9"
+        },
+        {
+          "upstream_path": "data/048_Li1.4Cr0.6Fe0.2Ta0.2Cl4/phases/Li2CrCl4_12_(icsd_403035)-50.cif",
+          "relative_path": "alab_gpss_refit/048_Li1.4Cr0.6Fe0.2Ta0.2Cl4/phases/Li2CrCl4_12_(icsd_403035)-50.cif",
+          "bytes": 1725,
+          "sha256": "cb8b7c113887801373283b0ada15a8f30d604cd2a2072f5aa2075585d9825855"
+        }
+      ]
+    },
+    {
+      "sample_index": 52,
+      "composition": "Li1.6Co0.4Cr0.4Zn0.2Cl4",
+      "run_dir": "052_Li1.6Co0.4Cr0.4Zn0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/052_Li1.6Co0.4Cr0.4Zn0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/052_Li1.6Co0.4Cr0.4Zn0.2Cl4/pattern.xrdml",
+          "bytes": 39060,
+          "sha256": "16ec311ec0946fc6ce3e10e08a8936af24d71f1897318be5cc86e9fbbad4d60c"
+        },
+        {
+          "upstream_path": "data/052_Li1.6Co0.4Cr0.4Zn0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/052_Li1.6Co0.4Cr0.4Zn0.2Cl4/phases/spinel.cif",
+          "bytes": 7441,
+          "sha256": "9b2bf3997fc65894e090630b8cd5c1a9a167547d3f5caf9279aebbb20c30379d"
+        }
+      ]
+    },
+    {
+      "sample_index": 56,
+      "composition": "Li1.4Ca0.6Co0.2Ta0.2Cl4",
+      "run_dir": "056_Li1.4Ca0.6Co0.2Ta0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/056_Li1.4Ca0.6Co0.2Ta0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/056_Li1.4Ca0.6Co0.2Ta0.2Cl4/pattern.xrdml",
+          "bytes": 45112,
+          "sha256": "09ceedf7435eefd2b7b52e70b29c5770934e3893a4ec9df1f9c90af40eedbb36"
+        },
+        {
+          "upstream_path": "data/056_Li1.4Ca0.6Co0.2Ta0.2Cl4/phases/CaCl2_58_(icsd_246416)-0.cif",
+          "relative_path": "alab_gpss_refit/056_Li1.4Ca0.6Co0.2Ta0.2Cl4/phases/CaCl2_58_(icsd_246416)-0.cif",
+          "bytes": 2050,
+          "sha256": "23bc1c98c319f48f26fe429d3ce01d56c73a48433b1bee8ff4442d0a17d07223"
+        },
+        {
+          "upstream_path": "data/056_Li1.4Ca0.6Co0.2Ta0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/056_Li1.4Ca0.6Co0.2Ta0.2Cl4/phases/spinel.cif",
+          "bytes": 7457,
+          "sha256": "6046c4779aa8267d2ce915bfe2c991032212149ef73ca4857f8788404f4477df"
+        }
+      ]
+    },
+    {
+      "sample_index": 60,
+      "composition": "Li1.8Bi0.2Ca0.2Mg0.6Cl4",
+      "run_dir": "060_Li1.8Bi0.2Ca0.2Mg0.6Cl4",
+      "files": [
+        {
+          "upstream_path": "data/060_Li1.8Bi0.2Ca0.2Mg0.6Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/060_Li1.8Bi0.2Ca0.2Mg0.6Cl4/pattern.xrdml",
+          "bytes": 38921,
+          "sha256": "5784987c74f3a050e41f8139fe7aad609a9b5c3e5502bb9d582e9b1863820303"
+        },
+        {
+          "upstream_path": "data/060_Li1.8Bi0.2Ca0.2Mg0.6Cl4/phases/CaCl2.cif",
+          "relative_path": "alab_gpss_refit/060_Li1.8Bi0.2Ca0.2Mg0.6Cl4/phases/CaCl2.cif",
+          "bytes": 2050,
+          "sha256": "23bc1c98c319f48f26fe429d3ce01d56c73a48433b1bee8ff4442d0a17d07223"
+        },
+        {
+          "upstream_path": "data/060_Li1.8Bi0.2Ca0.2Mg0.6Cl4/phases/MgCl2_166_(icsd_26157)-0.cif",
+          "relative_path": "alab_gpss_refit/060_Li1.8Bi0.2Ca0.2Mg0.6Cl4/phases/MgCl2_166_(icsd_26157)-0.cif",
+          "bytes": 2368,
+          "sha256": "d43c68b745df923a0ac023c05218b0b767e44d0e9d78973b9a148c55385694c8"
+        },
+        {
+          "upstream_path": "data/060_Li1.8Bi0.2Ca0.2Mg0.6Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/060_Li1.8Bi0.2Ca0.2Mg0.6Cl4/phases/spinel.cif",
+          "bytes": 7457,
+          "sha256": "f990b821ee0a9271a4e6ae769ca4ca0cf894f121569990156a3fa37e034dd423"
+        }
+      ]
+    },
+    {
+      "sample_index": 64,
+      "composition": "Li1.6Fe0.8Mn0.4Cl4",
+      "run_dir": "064_Li1.6Fe0.8Mn0.4Cl4",
+      "files": [
+        {
+          "upstream_path": "data/064_Li1.6Fe0.8Mn0.4Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/064_Li1.6Fe0.8Mn0.4Cl4/pattern.xrdml",
+          "bytes": 45105,
+          "sha256": "d65ebee17f518f3419f98790d4888b4caf12edd52f3d6cccff4e19405d1ba2f9"
+        },
+        {
+          "upstream_path": "data/064_Li1.6Fe0.8Mn0.4Cl4/phases/LiCl.cif",
+          "relative_path": "alab_gpss_refit/064_Li1.6Fe0.8Mn0.4Cl4/phases/LiCl.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/064_Li1.6Fe0.8Mn0.4Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/064_Li1.6Fe0.8Mn0.4Cl4/phases/spinel.cif",
+          "bytes": 6561,
+          "sha256": "baa4aebe4145d652dc2fcf12d034d3538451a7b6c4b6cdff96fe2d8458504179"
+        }
+      ]
+    },
+    {
+      "sample_index": 68,
+      "composition": "Li1.6Fe0.9Sc0.2Cl4",
+      "run_dir": "068_Li1.6Fe0.9Sc0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/068_Li1.6Fe0.9Sc0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/068_Li1.6Fe0.9Sc0.2Cl4/pattern.xrdml",
+          "bytes": 45105,
+          "sha256": "0b2e49b01e1f2edbbe828e4fe90851e7d66b38f7d5f8b7f03646f3c56206091f"
+        },
+        {
+          "upstream_path": "data/068_Li1.6Fe0.9Sc0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/068_Li1.6Fe0.9Sc0.2Cl4/phases/spinel.cif",
+          "bytes": 6577,
+          "sha256": "a1d03a1655e62c6c8a328880a4bd0911577d3ef65d97c176fc2098881e45b67a"
+        }
+      ]
+    },
+    {
+      "sample_index": 72,
+      "composition": "Li2CrCl4",
+      "run_dir": "072_Li2CrCl4",
+      "files": [
+        {
+          "upstream_path": "data/072_Li2CrCl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/072_Li2CrCl4/pattern.xrdml",
+          "bytes": 38896,
+          "sha256": "a21a2bd38592cc9e79933262f28306383c241e6f2beca93f281eb69929083396"
+        },
+        {
+          "upstream_path": "data/072_Li2CrCl4/phases/CrCl2_58_(icsd_192942)-70.cif",
+          "relative_path": "alab_gpss_refit/072_Li2CrCl4/phases/CrCl2_58_(icsd_192942)-70.cif",
+          "bytes": 1733,
+          "sha256": "3eed98edc3e6e540c6cc2f9529faf604631c0a217fc81c6d602292e3daa6f5dc"
+        },
+        {
+          "upstream_path": "data/072_Li2CrCl4/phases/Li2CrCl4_12_(icsd_403035)-50.cif",
+          "relative_path": "alab_gpss_refit/072_Li2CrCl4/phases/Li2CrCl4_12_(icsd_403035)-50.cif",
+          "bytes": 1725,
+          "sha256": "cb8b7c113887801373283b0ada15a8f30d604cd2a2072f5aa2075585d9825855"
+        },
+        {
+          "upstream_path": "data/072_Li2CrCl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/072_Li2CrCl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        }
+      ]
+    },
+    {
+      "sample_index": 76,
+      "composition": "Li1.4Co0.8Ta0.2Cl4",
+      "run_dir": "076_Li1.4Co0.8Ta0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/076_Li1.4Co0.8Ta0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/076_Li1.4Co0.8Ta0.2Cl4/pattern.xrdml",
+          "bytes": 45105,
+          "sha256": "58004162d493ce4661e861dec97f8f45cbdfcaa3e7913e9192100c97f727186c"
+        },
+        {
+          "upstream_path": "data/076_Li1.4Co0.8Ta0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/076_Li1.4Co0.8Ta0.2Cl4/phases/spinel.cif",
+          "bytes": 6577,
+          "sha256": "6a4354954be84fd377807c85d4622d114fbe76a4a0cc965540565ddae8be22fb"
+        }
+      ]
+    },
+    {
+      "sample_index": 80,
+      "composition": "Li1.6Mn0.8Zr0.2Cl4",
+      "run_dir": "080_Li1.6Mn0.8Zr0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/080_Li1.6Mn0.8Zr0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/080_Li1.6Mn0.8Zr0.2Cl4/pattern.xrdml",
+          "bytes": 40162,
+          "sha256": "2dcb2bf4e2749dfecd2dad103e8151e94deaa8e87abbe31eae9e9b6f48d95455"
+        },
+        {
+          "upstream_path": "data/080_Li1.6Mn0.8Zr0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/080_Li1.6Mn0.8Zr0.2Cl4/phases/spinel.cif",
+          "bytes": 6561,
+          "sha256": "d5be67e5946241b4cb95b4c644d69a57a0bd9336b6caee6c76c274f09028c756"
+        }
+      ]
+    },
+    {
+      "sample_index": 84,
+      "composition": "Li1.5Mg0.5Sc0.5Cl4",
+      "run_dir": "084_Li1.5Mg0.5Sc0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/084_Li1.5Mg0.5Sc0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/084_Li1.5Mg0.5Sc0.5Cl4/pattern.xrdml",
+          "bytes": 39041,
+          "sha256": "9d7b82c6043eec5563a752d40bd5284511124d2b2a769c265dc051aab7342a8d"
+        },
+        {
+          "upstream_path": "data/084_Li1.5Mg0.5Sc0.5Cl4/phases/Li3ScCl6_12_(icsd_50153)-None.cif",
+          "relative_path": "alab_gpss_refit/084_Li1.5Mg0.5Sc0.5Cl4/phases/Li3ScCl6_12_(icsd_50153)-None.cif",
+          "bytes": 2525,
+          "sha256": "382873430f2f766fd4a286dc736c6a77f418ad13f2d372456d1b11cf4636ee2f"
+        },
+        {
+          "upstream_path": "data/084_Li1.5Mg0.5Sc0.5Cl4/phases/ScCl3_148_(icsd_38235)-0.cif",
+          "relative_path": "alab_gpss_refit/084_Li1.5Mg0.5Sc0.5Cl4/phases/ScCl3_148_(icsd_38235)-0.cif",
+          "bytes": 1901,
+          "sha256": "baac8aac74a326a14592184cd96214934664bcbdd8e3cc534e4f824af9174523"
+        },
+        {
+          "upstream_path": "data/084_Li1.5Mg0.5Sc0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/084_Li1.5Mg0.5Sc0.5Cl4/phases/spinel.cif",
+          "bytes": 6719,
+          "sha256": "2812c1dda23b859699e44aac5274f468e553da356688c4648217f3ba3726f008"
+        }
+      ]
+    },
+    {
+      "sample_index": 88,
+      "composition": "Li2Co0.9Zn0.1Cl4",
+      "run_dir": "088_Li2Co0.9Zn0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/088_Li2Co0.9Zn0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/088_Li2Co0.9Zn0.1Cl4/pattern.xrdml",
+          "bytes": 45103,
+          "sha256": "85c259125881926f18b58ea6464e8c46f97ddf6b9ee275dcfedfded4da30c99c"
+        },
+        {
+          "upstream_path": "data/088_Li2Co0.9Zn0.1Cl4/phases/Li6CoCl8_225_(icsd_202401)-31.cif",
+          "relative_path": "alab_gpss_refit/088_Li2Co0.9Zn0.1Cl4/phases/Li6CoCl8_225_(icsd_202401)-31.cif",
+          "bytes": 5767,
+          "sha256": "ad2228b4eb8f5d152eaca49d2abdf6c6de848af7d25ac3d84c0fb48cba6c6222"
+        },
+        {
+          "upstream_path": "data/088_Li2Co0.9Zn0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/088_Li2Co0.9Zn0.1Cl4/phases/spinel.cif",
+          "bytes": 6307,
+          "sha256": "56b98c5fb2c0663030319ad82162237d0f58c0608a3cb14de0dc4a68cc5b202b"
+        }
+      ]
+    },
+    {
+      "sample_index": 92,
+      "composition": "Li1.55Fe0.85Ta0.15Cl4",
+      "run_dir": "092_Li1.55Fe0.85Ta0.15Cl4",
+      "files": [
+        {
+          "upstream_path": "data/092_Li1.55Fe0.85Ta0.15Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/092_Li1.55Fe0.85Ta0.15Cl4/pattern.xrdml",
+          "bytes": 45108,
+          "sha256": "89410575dda148eee8ff3f7846c6ffbc0fe45c8d7a40d9f66eafa2de9ee15232"
+        },
+        {
+          "upstream_path": "data/092_Li1.55Fe0.85Ta0.15Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/092_Li1.55Fe0.85Ta0.15Cl4/phases/spinel.cif",
+          "bytes": 6793,
+          "sha256": "47d9a1404728cb4cfc2764a2f20548c6390cb97cf5748ae995454b1d9d7e57fa"
+        }
+      ]
+    },
+    {
+      "sample_index": 96,
+      "composition": "Li1.6Mn0.6Sc0.4Cl4",
+      "run_dir": "096_Li1.6Mn0.6Sc0.4Cl4",
+      "files": [
+        {
+          "upstream_path": "data/096_Li1.6Mn0.6Sc0.4Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/096_Li1.6Mn0.6Sc0.4Cl4/pattern.xrdml",
+          "bytes": 39874,
+          "sha256": "b597f67c80506be0fb45c2e84987b1c791cb56f8cdc33100e18e0a87af5edd6f"
+        },
+        {
+          "upstream_path": "data/096_Li1.6Mn0.6Sc0.4Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/096_Li1.6Mn0.6Sc0.4Cl4/phases/spinel.cif",
+          "bytes": 6561,
+          "sha256": "e0d14240c8e6ed87a7fea04f6b7e62d1394d4e803b413de1abb06b5153384873"
+        }
+      ]
+    },
+    {
+      "sample_index": 100,
+      "composition": "Li1.5Mn0.5Sc0.5Cl4",
+      "run_dir": "100_Li1.5Mn0.5Sc0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/100_Li1.5Mn0.5Sc0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/100_Li1.5Mn0.5Sc0.5Cl4/pattern.xrdml",
+          "bytes": 39638,
+          "sha256": "52998519b33784b2cebaf3fae57a77b431c25f348fbbc637100b374c97b81141"
+        },
+        {
+          "upstream_path": "data/100_Li1.5Mn0.5Sc0.5Cl4/phases/Li3ScCl6_12_(icsd_50153)-None.cif",
+          "relative_path": "alab_gpss_refit/100_Li1.5Mn0.5Sc0.5Cl4/phases/Li3ScCl6_12_(icsd_50153)-None.cif",
+          "bytes": 2525,
+          "sha256": "382873430f2f766fd4a286dc736c6a77f418ad13f2d372456d1b11cf4636ee2f"
+        },
+        {
+          "upstream_path": "data/100_Li1.5Mn0.5Sc0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/100_Li1.5Mn0.5Sc0.5Cl4/phases/spinel.cif",
+          "bytes": 6719,
+          "sha256": "87b7ee7d9cb7a7f475176969ee495e2aacd12d80ce06ae60101dae07addc6984"
+        }
+      ]
+    },
+    {
+      "sample_index": 104,
+      "composition": "Li1.85Fe0.85V0.15Cl4",
+      "run_dir": "104_Li1.85Fe0.85V0.15Cl4",
+      "files": [
+        {
+          "upstream_path": "data/104_Li1.85Fe0.85V0.15Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/104_Li1.85Fe0.85V0.15Cl4/pattern.xrdml",
+          "bytes": 45124,
+          "sha256": "6dd6dd86a3de6602d4510a3f766ca2209f4e84e1fcde4e849d7f60373b764f6e"
+        },
+        {
+          "upstream_path": "data/104_Li1.85Fe0.85V0.15Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/104_Li1.85Fe0.85V0.15Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/104_Li1.85Fe0.85V0.15Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/104_Li1.85Fe0.85V0.15Cl4/phases/spinel.cif",
+          "bytes": 6662,
+          "sha256": "53a2d51dcbce5f7c26c63eaeed09b963c3317024a0da18e44ac2de66d36764d7"
+        }
+      ]
+    },
+    {
+      "sample_index": 108,
+      "composition": "Li2MnCl4",
+      "run_dir": "108_Li2MnCl4",
+      "files": [
+        {
+          "upstream_path": "data/108_Li2MnCl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/108_Li2MnCl4/pattern.xrdml",
+          "bytes": 43247,
+          "sha256": "03d1a72cc8e0a0745a8d58a1318087d43f1792328c2a3f734f044193164638ab"
+        },
+        {
+          "upstream_path": "data/108_Li2MnCl4/phases/MnCl2_166_(icsd_33752)-0.cif",
+          "relative_path": "alab_gpss_refit/108_Li2MnCl4/phases/MnCl2_166_(icsd_33752)-0.cif",
+          "bytes": 2620,
+          "sha256": "346d005f7ef07c6c77bcaf099bd60a6e94ccbc6324cf1e558ad21b085e82350c"
+        },
+        {
+          "upstream_path": "data/108_Li2MnCl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/108_Li2MnCl4/phases/spinel.cif",
+          "bytes": 5383,
+          "sha256": "6450be5e275ae4fb016386c6e668e71186804f87d0e63c7935f204b8589747a8"
+        }
+      ]
+    },
+    {
+      "sample_index": 112,
+      "composition": "Li1.8Fe0.9Mn0.2Cl4",
+      "run_dir": "112_Li1.8Fe0.9Mn0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/112_Li1.8Fe0.9Mn0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/112_Li1.8Fe0.9Mn0.2Cl4/pattern.xrdml",
+          "bytes": 45105,
+          "sha256": "494f4d836bf6d786ebf5337183955dc12362dfbbeda3edceea238ba309ce1602"
+        },
+        {
+          "upstream_path": "data/112_Li1.8Fe0.9Mn0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/112_Li1.8Fe0.9Mn0.2Cl4/phases/spinel.cif",
+          "bytes": 6593,
+          "sha256": "86a4394bde97939e7d5ba7f6c7aa38402601c997f65846ca508811828017c84d"
+        }
+      ]
+    },
+    {
+      "sample_index": 116,
+      "composition": "Li1.6In0.1Mn0.8Ta0.1Cl4",
+      "run_dir": "116_Li1.6In0.1Mn0.8Ta0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/116_Li1.6In0.1Mn0.8Ta0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/116_Li1.6In0.1Mn0.8Ta0.1Cl4/pattern.xrdml",
+          "bytes": 39290,
+          "sha256": "4bd3153408cb66b827244ce8232f781fcf8e0a749fc60e95869784002b81d139"
+        },
+        {
+          "upstream_path": "data/116_Li1.6In0.1Mn0.8Ta0.1Cl4/phases/Li6In2.12Cl12_12_(icsd_17638)-None.cif",
+          "relative_path": "alab_gpss_refit/116_Li1.6In0.1Mn0.8Ta0.1Cl4/phases/Li6In2.12Cl12_12_(icsd_17638)-None.cif",
+          "bytes": 2015,
+          "sha256": "2567e0632bc8497cfbf00c00fb1a80fcc6a61d20955dbc871f9c7b4018b4ec6c"
+        }
+      ]
+    },
+    {
+      "sample_index": 120,
+      "composition": "Li1.6Hf0.2Zn0.8Cl4",
+      "run_dir": "120_Li1.6Hf0.2Zn0.8Cl4",
+      "files": [
+        {
+          "upstream_path": "data/120_Li1.6Hf0.2Zn0.8Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/120_Li1.6Hf0.2Zn0.8Cl4/pattern.xrdml",
+          "bytes": 39078,
+          "sha256": "f70383165d9cb1a9758cb642b4427f967e5e18fbd99f54d64d5e410f4956ed0b"
+        },
+        {
+          "upstream_path": "data/120_Li1.6Hf0.2Zn0.8Cl4/phases/Li2ZnCl4_62_(icsd_73222)-2.cif",
+          "relative_path": "alab_gpss_refit/120_Li1.6Hf0.2Zn0.8Cl4/phases/Li2ZnCl4_62_(icsd_73222)-2.cif",
+          "bytes": 2005,
+          "sha256": "2926cd31f025f15aef4b7bcb5f2c240aea0f22c69b9e677ea39a57bfeb99e0d7"
+        }
+      ]
+    },
+    {
+      "sample_index": 124,
+      "composition": "Li1.8Fe0.8Cr0.2Cl4",
+      "run_dir": "124_Li1.8Fe0.8Cr0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/124_Li1.8Fe0.8Cr0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/124_Li1.8Fe0.8Cr0.2Cl4/pattern.xrdml",
+          "bytes": 45116,
+          "sha256": "223c46e7f66394ff6d970f21f3f11dc47bf262af3fb66a1e4a21b5f47b02e8bb"
+        },
+        {
+          "upstream_path": "data/124_Li1.8Fe0.8Cr0.2Cl4/phases/LiCl.cif",
+          "relative_path": "alab_gpss_refit/124_Li1.8Fe0.8Cr0.2Cl4/phases/LiCl.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/124_Li1.8Fe0.8Cr0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/124_Li1.8Fe0.8Cr0.2Cl4/phases/spinel.cif",
+          "bytes": 6577,
+          "sha256": "38dff96f51ab40ef51325e7d0a89b149629e9b347934439c36168f38fa3a5871"
+        }
+      ]
+    },
+    {
+      "sample_index": 128,
+      "composition": "Li1.8Mn0.8Cr0.2Cl4",
+      "run_dir": "128_Li1.8Mn0.8Cr0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/128_Li1.8Mn0.8Cr0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/128_Li1.8Mn0.8Cr0.2Cl4/pattern.xrdml",
+          "bytes": 41610,
+          "sha256": "39868dff87d8f992fff299225fb40b518c29e077f949016f3eed9aa8828243bd"
+        },
+        {
+          "upstream_path": "data/128_Li1.8Mn0.8Cr0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/128_Li1.8Mn0.8Cr0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/128_Li1.8Mn0.8Cr0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/128_Li1.8Mn0.8Cr0.2Cl4/phases/spinel.cif",
+          "bytes": 6577,
+          "sha256": "20a539e504d03b967380f175aebac1a7b16a1f43ac7ad1a200aa1c759fbf3979"
+        }
+      ]
+    },
+    {
+      "sample_index": 132,
+      "composition": "Li1.6Fe0.8Co0.4Cl4",
+      "run_dir": "132_Li1.6Fe0.8Co0.4Cl4",
+      "files": [
+        {
+          "upstream_path": "data/132_Li1.6Fe0.8Co0.4Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/132_Li1.6Fe0.8Co0.4Cl4/pattern.xrdml",
+          "bytes": 40868,
+          "sha256": "8aa3b368d14cfcc9ef41daf65ff05281cadb5d7348b0af3e2fd1d3e3f5b3b03d"
+        },
+        {
+          "upstream_path": "data/132_Li1.6Fe0.8Co0.4Cl4/phases/FeCl2_164_(icsd_64831)-0.cif",
+          "relative_path": "alab_gpss_refit/132_Li1.6Fe0.8Co0.4Cl4/phases/FeCl2_164_(icsd_64831)-0.cif",
+          "bytes": 1663,
+          "sha256": "a3531f78bd3a75f9fd9123326a4ef041c215ef7bf88ba2270264051278d7e6db"
+        },
+        {
+          "upstream_path": "data/132_Li1.6Fe0.8Co0.4Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/132_Li1.6Fe0.8Co0.4Cl4/phases/spinel.cif",
+          "bytes": 6561,
+          "sha256": "38313a6d0d48f18494f77965eec3bbf4aa2bbe43a7b035fb49dfdf4f0517d37d"
+        }
+      ]
+    },
+    {
+      "sample_index": 136,
+      "composition": "Li1.65Mn0.85In0.05Ta0.10Cl4",
+      "run_dir": "136_Li1.65Mn0.85In0.05Ta0.10Cl4",
+      "files": [
+        {
+          "upstream_path": "data/136_Li1.65Mn0.85In0.05Ta0.10Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/136_Li1.65Mn0.85In0.05Ta0.10Cl4/pattern.xrdml",
+          "bytes": 39969,
+          "sha256": "e560c9a2ebcd14b02854df1fe999d2f74fafd205c88d65e610c19742432ffadf"
+        },
+        {
+          "upstream_path": "data/136_Li1.65Mn0.85In0.05Ta0.10Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/136_Li1.65Mn0.85In0.05Ta0.10Cl4/phases/spinel.cif",
+          "bytes": 7449,
+          "sha256": "12996851723e00ebffa79945b72e638e88a9630f208efbc7c6bbea0aab5bce5a"
+        }
+      ]
+    },
+    {
+      "sample_index": 140,
+      "composition": "Li1.5Mn0.7Y0.2Ta0.1Cl4",
+      "run_dir": "140_Li1.5Mn0.7Y0.2Ta0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/140_Li1.5Mn0.7Y0.2Ta0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/140_Li1.5Mn0.7Y0.2Ta0.1Cl4/pattern.xrdml",
+          "bytes": 40433,
+          "sha256": "8da0a6d2f848e903e28a6d68dfd5880a98ed3ef34e087c500ec06a1245d40286"
+        },
+        {
+          "upstream_path": "data/140_Li1.5Mn0.7Y0.2Ta0.1Cl4/phases/Li3YCl6_164_(icsd_29967)-None.cif",
+          "relative_path": "alab_gpss_refit/140_Li1.5Mn0.7Y0.2Ta0.1Cl4/phases/Li3YCl6_164_(icsd_29967)-None.cif",
+          "bytes": 2068,
+          "sha256": "a439fdbeb3c93b6ae7a01dc2c34d0627cfe236d62e5b17644219c2d9fa9e7403"
+        },
+        {
+          "upstream_path": "data/140_Li1.5Mn0.7Y0.2Ta0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/140_Li1.5Mn0.7Y0.2Ta0.1Cl4/phases/spinel.cif",
+          "bytes": 7600,
+          "sha256": "10e71b52996c70bcf1d042a8194f579456b6cbdd8bd965080562225d675f5f3f"
+        }
+      ]
+    },
+    {
+      "sample_index": 144,
+      "composition": "Li1.8Mg0.6Fe0.2Y0.2Cl4",
+      "run_dir": "144_Li1.8Mg0.6Fe0.2Y0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/144_Li1.8Mg0.6Fe0.2Y0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/144_Li1.8Mg0.6Fe0.2Y0.2Cl4/pattern.xrdml",
+          "bytes": 40095,
+          "sha256": "4c45444caaea3bb31d6e7567eebc4b2b6ee3b5ac129d52700b1c3db8dc441725"
+        },
+        {
+          "upstream_path": "data/144_Li1.8Mg0.6Fe0.2Y0.2Cl4/phases/Li3YCl6_164_(icsd_29969)-None.cif",
+          "relative_path": "alab_gpss_refit/144_Li1.8Mg0.6Fe0.2Y0.2Cl4/phases/Li3YCl6_164_(icsd_29969)-None.cif",
+          "bytes": 2070,
+          "sha256": "b8e44d27369c8397ae2634518f3df32be70b5d9ff4a373df204441e0dcd57575"
+        },
+        {
+          "upstream_path": "data/144_Li1.8Mg0.6Fe0.2Y0.2Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "relative_path": "alab_gpss_refit/144_Li1.8Mg0.6Fe0.2Y0.2Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "bytes": 5659,
+          "sha256": "8d55624499811d7a4cdbb1c8e22fa340127231d7e0172c7d63c4b94fc7300d68"
+        },
+        {
+          "upstream_path": "data/144_Li1.8Mg0.6Fe0.2Y0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/144_Li1.8Mg0.6Fe0.2Y0.2Cl4/phases/spinel.cif",
+          "bytes": 7438,
+          "sha256": "e79d6c6fce9137ee9045414a8504ed5c5100db8dbb3489a6ebe772169470ccb9"
+        }
+      ]
+    },
+    {
+      "sample_index": 148,
+      "composition": "Li2Fe0.5Zn0.5Cl4",
+      "run_dir": "148_Li2Fe0.5Zn0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/148_Li2Fe0.5Zn0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/148_Li2Fe0.5Zn0.5Cl4/pattern.xrdml",
+          "bytes": 39314,
+          "sha256": "62a4f457c51f16000f0cfaa75b57b6ac7ba08f0a1ac87adc258d1131a468fda0"
+        },
+        {
+          "upstream_path": "data/148_Li2Fe0.5Zn0.5Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "relative_path": "alab_gpss_refit/148_Li2Fe0.5Zn0.5Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "bytes": 5659,
+          "sha256": "8d55624499811d7a4cdbb1c8e22fa340127231d7e0172c7d63c4b94fc7300d68"
+        },
+        {
+          "upstream_path": "data/148_Li2Fe0.5Zn0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/148_Li2Fe0.5Zn0.5Cl4/phases/spinel.cif",
+          "bytes": 6287,
+          "sha256": "1dedd1f00f1851b10e87ffbe8eb9b6cbe6166a58a44f0a2d802ae1587134f54f"
+        }
+      ]
+    },
+    {
+      "sample_index": 152,
+      "composition": "Li2Zn0.5Mg0.5Cl4",
+      "run_dir": "152_Li2Zn0.5Mg0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/152_Li2Zn0.5Mg0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/152_Li2Zn0.5Mg0.5Cl4/pattern.xrdml",
+          "bytes": 38978,
+          "sha256": "4bbf0f53afa7db885fcd767eaa6014c04cbed27882745af03731a7327ce9dd8a"
+        },
+        {
+          "upstream_path": "data/152_Li2Zn0.5Mg0.5Cl4/phases/Li2ZnCl4_62_(icsd_73222)-2.cif",
+          "relative_path": "alab_gpss_refit/152_Li2Zn0.5Mg0.5Cl4/phases/Li2ZnCl4_62_(icsd_73222)-2.cif",
+          "bytes": 2005,
+          "sha256": "2926cd31f025f15aef4b7bcb5f2c240aea0f22c69b9e677ea39a57bfeb99e0d7"
+        },
+        {
+          "upstream_path": "data/152_Li2Zn0.5Mg0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/152_Li2Zn0.5Mg0.5Cl4/phases/spinel.cif",
+          "bytes": 6287,
+          "sha256": "c207f03be7e2cda071663c84fbd0fadbb997e09a8f1986b32a8aba39a25c0480"
+        }
+      ]
+    },
+    {
+      "sample_index": 156,
+      "composition": "Li1.6Mn0.875Zr0.05V0.15Cl4",
+      "run_dir": "156_Li1.6Mn0.875Zr0.05V0.15Cl4",
+      "files": [
+        {
+          "upstream_path": "data/156_Li1.6Mn0.875Zr0.05V0.15Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/156_Li1.6Mn0.875Zr0.05V0.15Cl4/pattern.xrdml",
+          "bytes": 41084,
+          "sha256": "1587660b6115714e8e12031d35fe2c330df3207ed4268016fd0b70f21b80a325"
+        },
+        {
+          "upstream_path": "data/156_Li1.6Mn0.875Zr0.05V0.15Cl4/phases/LiCl.cif",
+          "relative_path": "alab_gpss_refit/156_Li1.6Mn0.875Zr0.05V0.15Cl4/phases/LiCl.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/156_Li1.6Mn0.875Zr0.05V0.15Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/156_Li1.6Mn0.875Zr0.05V0.15Cl4/phases/spinel.cif",
+          "bytes": 7528,
+          "sha256": "954cf2c426e20f4159d1b57b4152c334eb004d977c602aafe6b66c8ef3490169"
+        }
+      ]
+    },
+    {
+      "sample_index": 160,
+      "composition": "Li1.5Mg0.55Mn0.15Y0.2Nb0.1Cl4",
+      "run_dir": "160_Li1.5Mg0.55Mn0.15Y0.2Nb0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/160_Li1.5Mg0.55Mn0.15Y0.2Nb0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/160_Li1.5Mg0.55Mn0.15Y0.2Nb0.1Cl4/pattern.xrdml",
+          "bytes": 39278,
+          "sha256": "c5298ee547a72f352b8e2e92b487a946af4283fef5f78952ad8c3f1adfb07393"
+        },
+        {
+          "upstream_path": "data/160_Li1.5Mg0.55Mn0.15Y0.2Nb0.1Cl4/phases/Li3YCl6_164_(icsd_29969)-None.cif",
+          "relative_path": "alab_gpss_refit/160_Li1.5Mg0.55Mn0.15Y0.2Nb0.1Cl4/phases/Li3YCl6_164_(icsd_29969)-None.cif",
+          "bytes": 2070,
+          "sha256": "b8e44d27369c8397ae2634518f3df32be70b5d9ff4a373df204441e0dcd57575"
+        },
+        {
+          "upstream_path": "data/160_Li1.5Mg0.55Mn0.15Y0.2Nb0.1Cl4/phases/MgCl2_166_(icsd_26157)-0.cif",
+          "relative_path": "alab_gpss_refit/160_Li1.5Mg0.55Mn0.15Y0.2Nb0.1Cl4/phases/MgCl2_166_(icsd_26157)-0.cif",
+          "bytes": 2368,
+          "sha256": "d43c68b745df923a0ac023c05218b0b767e44d0e9d78973b9a148c55385694c8"
+        },
+        {
+          "upstream_path": "data/160_Li1.5Mg0.55Mn0.15Y0.2Nb0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/160_Li1.5Mg0.55Mn0.15Y0.2Nb0.1Cl4/phases/spinel.cif",
+          "bytes": 8528,
+          "sha256": "e2dd4368b415468ec14085fc9dc47ce08890bc9e3a698abbbafd358c80271de4"
+        }
+      ]
+    },
+    {
+      "sample_index": 164,
+      "composition": "Li1.75Mn0.80V0.15Hf0.05Cl4",
+      "run_dir": "164_Li1.75Mn0.80V0.15Hf0.05Cl4",
+      "files": [
+        {
+          "upstream_path": "data/164_Li1.75Mn0.80V0.15Hf0.05Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/164_Li1.75Mn0.80V0.15Hf0.05Cl4/pattern.xrdml",
+          "bytes": 41034,
+          "sha256": "3e0afe3a787b45e763d1087ba9999eb18e7d590292147ce21b4bf867c674cee1"
+        },
+        {
+          "upstream_path": "data/164_Li1.75Mn0.80V0.15Hf0.05Cl4/phases/MnCl2.cif",
+          "relative_path": "alab_gpss_refit/164_Li1.75Mn0.80V0.15Hf0.05Cl4/phases/MnCl2.cif",
+          "bytes": 2620,
+          "sha256": "346d005f7ef07c6c77bcaf099bd60a6e94ccbc6324cf1e558ad21b085e82350c"
+        },
+        {
+          "upstream_path": "data/164_Li1.75Mn0.80V0.15Hf0.05Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/164_Li1.75Mn0.80V0.15Hf0.05Cl4/phases/spinel.cif",
+          "bytes": 7536,
+          "sha256": "ea3407b1b3ffc72e9f828c811e30c5bea228cf8ad019da84ed1519d14f9ab900"
+        }
+      ]
+    },
+    {
+      "sample_index": 168,
+      "composition": "Li1.45Mn0.45Sc0.55Cl4",
+      "run_dir": "168_Li1.45Mn0.45Sc0.55Cl4",
+      "files": [
+        {
+          "upstream_path": "data/168_Li1.45Mn0.45Sc0.55Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/168_Li1.45Mn0.45Sc0.55Cl4/pattern.xrdml",
+          "bytes": 39392,
+          "sha256": "b36165f09a889f8085c34e2b0766f6a66fc85522e0ede30e67eade81fab528cc"
+        },
+        {
+          "upstream_path": "data/168_Li1.45Mn0.45Sc0.55Cl4/phases/MnCl2_166_(icsd_33752)-0.cif",
+          "relative_path": "alab_gpss_refit/168_Li1.45Mn0.45Sc0.55Cl4/phases/MnCl2_166_(icsd_33752)-0.cif",
+          "bytes": 2620,
+          "sha256": "346d005f7ef07c6c77bcaf099bd60a6e94ccbc6324cf1e558ad21b085e82350c"
+        },
+        {
+          "upstream_path": "data/168_Li1.45Mn0.45Sc0.55Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/168_Li1.45Mn0.45Sc0.55Cl4/phases/spinel.cif",
+          "bytes": 6441,
+          "sha256": "522c2629ec47acda5dd4d0bfea987fd7a23cbc642644bc9121a2b90799985ecb"
+        }
+      ]
+    },
+    {
+      "sample_index": 172,
+      "composition": "Li1.8Mn0.7Sn0.4Cl4",
+      "run_dir": "172_Li1.8Mn0.7Sn0.4Cl4",
+      "files": [
+        {
+          "upstream_path": "data/172_Li1.8Mn0.7Sn0.4Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/172_Li1.8Mn0.7Sn0.4Cl4/pattern.xrdml",
+          "bytes": 38644,
+          "sha256": "52fc42988519f31b468dcd3208830ad53d3fb5e94d25bf05b8e8c09187d809ef"
+        },
+        {
+          "upstream_path": "data/172_Li1.8Mn0.7Sn0.4Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/172_Li1.8Mn0.7Sn0.4Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/172_Li1.8Mn0.7Sn0.4Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/172_Li1.8Mn0.7Sn0.4Cl4/phases/spinel.cif",
+          "bytes": 6593,
+          "sha256": "aed77ba38819757852ecfdad7fb353ae16380d2eb373543f9d668b6aa6f94be9"
+        }
+      ]
+    },
+    {
+      "sample_index": 176,
+      "composition": "Li1.5Mn0.4Ni0.3V0.2Ta0.1Cl4",
+      "run_dir": "176_Li1.5Mn0.4Ni0.3V0.2Ta0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/176_Li1.5Mn0.4Ni0.3V0.2Ta0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/176_Li1.5Mn0.4Ni0.3V0.2Ta0.1Cl4/pattern.xrdml",
+          "bytes": 45114,
+          "sha256": "32c10696c83949a86309353325396b04f0551a76c68822bdc41a79fb43228634"
+        },
+        {
+          "upstream_path": "data/176_Li1.5Mn0.4Ni0.3V0.2Ta0.1Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/176_Li1.5Mn0.4Ni0.3V0.2Ta0.1Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/176_Li1.5Mn0.4Ni0.3V0.2Ta0.1Cl4/phases/MnCl2_166_(icsd_33752)-0.cif",
+          "relative_path": "alab_gpss_refit/176_Li1.5Mn0.4Ni0.3V0.2Ta0.1Cl4/phases/MnCl2_166_(icsd_33752)-0.cif",
+          "bytes": 2620,
+          "sha256": "346d005f7ef07c6c77bcaf099bd60a6e94ccbc6324cf1e558ad21b085e82350c"
+        },
+        {
+          "upstream_path": "data/176_Li1.5Mn0.4Ni0.3V0.2Ta0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/176_Li1.5Mn0.4Ni0.3V0.2Ta0.1Cl4/phases/spinel.cif",
+          "bytes": 8480,
+          "sha256": "2cb875095fa6bcc9b834a6e2e4abd9a187a7d77902cdf9b0adcd1ea6b59cde03"
+        }
+      ]
+    },
+    {
+      "sample_index": 180,
+      "composition": "Li1.5Mn0.5Sc0.5Cl4",
+      "run_dir": "180_Li1.5Mn0.5Sc0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/180_Li1.5Mn0.5Sc0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/180_Li1.5Mn0.5Sc0.5Cl4/pattern.xrdml",
+          "bytes": 39085,
+          "sha256": "bb30234bb21dd275759d0fc8d0830477a17479a87f66d60e88be50d709c22b8f"
+        },
+        {
+          "upstream_path": "data/180_Li1.5Mn0.5Sc0.5Cl4/phases/Li6.02Sc2Cl12_12_(icsd_18229)-None.cif",
+          "relative_path": "alab_gpss_refit/180_Li1.5Mn0.5Sc0.5Cl4/phases/Li6.02Sc2Cl12_12_(icsd_18229)-None.cif",
+          "bytes": 2086,
+          "sha256": "b0cbd7ede7ef24785a27ff6c7c8789eb356654c074c5c4ce96ef58be5ef863a4"
+        },
+        {
+          "upstream_path": "data/180_Li1.5Mn0.5Sc0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/180_Li1.5Mn0.5Sc0.5Cl4/phases/spinel.cif",
+          "bytes": 6719,
+          "sha256": "87b7ee7d9cb7a7f475176969ee495e2aacd12d80ce06ae60101dae07addc6984"
+        }
+      ]
+    },
+    {
+      "sample_index": 184,
+      "composition": "Li1.4Fe0.8Ta0.2Cl4",
+      "run_dir": "184_Li1.4Fe0.8Ta0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/184_Li1.4Fe0.8Ta0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/184_Li1.4Fe0.8Ta0.2Cl4/pattern.xrdml",
+          "bytes": 45105,
+          "sha256": "39925961de7617c441384b1b0be7477e79defb4a39d3b8978495aa141101d754"
+        },
+        {
+          "upstream_path": "data/184_Li1.4Fe0.8Ta0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/184_Li1.4Fe0.8Ta0.2Cl4/phases/spinel.cif",
+          "bytes": 6577,
+          "sha256": "2fe515fd9aeb69f480fc6f7dd28670863b1985f36cba396390077bcf9e726d82"
+        }
+      ]
+    },
+    {
+      "sample_index": 188,
+      "composition": "Li1.95Fe0.95Bi0.05Cl4",
+      "run_dir": "188_Li1.95Fe0.95Bi0.05Cl4",
+      "files": [
+        {
+          "upstream_path": "data/188_Li1.95Fe0.95Bi0.05Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/188_Li1.95Fe0.95Bi0.05Cl4/pattern.xrdml",
+          "bytes": 41160,
+          "sha256": "ff0e011debffdd18cd5ae0be14d4c92237cf13856928d6eb9d2e06ec03681449"
+        },
+        {
+          "upstream_path": "data/188_Li1.95Fe0.95Bi0.05Cl4/phases/Li2FeCl4_227_(icsd_73951)-None.cif",
+          "relative_path": "alab_gpss_refit/188_Li1.95Fe0.95Bi0.05Cl4/phases/Li2FeCl4_227_(icsd_73951)-None.cif",
+          "bytes": 6348,
+          "sha256": "7b5af03887cc54aa55d72ad4bf9c5fa8e8f2bb3ec3184afb3cb64de28fbc5d99"
+        },
+        {
+          "upstream_path": "data/188_Li1.95Fe0.95Bi0.05Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "relative_path": "alab_gpss_refit/188_Li1.95Fe0.95Bi0.05Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "bytes": 5659,
+          "sha256": "8d55624499811d7a4cdbb1c8e22fa340127231d7e0172c7d63c4b94fc7300d68"
+        }
+      ]
+    },
+    {
+      "sample_index": 192,
+      "composition": "Li1.4Mg0.4Y0.6Cl4",
+      "run_dir": "192_Li1.4Mg0.4Y0.6Cl4",
+      "files": [
+        {
+          "upstream_path": "data/192_Li1.4Mg0.4Y0.6Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/192_Li1.4Mg0.4Y0.6Cl4/pattern.xrdml",
+          "bytes": 39166,
+          "sha256": "c30116bea8fb0c09a56cdc5c045cb531dba7fbdc9df6f0f3cd006054a6a004df"
+        },
+        {
+          "upstream_path": "data/192_Li1.4Mg0.4Y0.6Cl4/phases/Li3YCl6_164_(icsd_29966)-None.cif",
+          "relative_path": "alab_gpss_refit/192_Li1.4Mg0.4Y0.6Cl4/phases/Li3YCl6_164_(icsd_29966)-None.cif",
+          "bytes": 2066,
+          "sha256": "51a68d2022eaaf8900b17036e8a368f6e81bbd4500c037ccfd35b98e226a82bc"
+        },
+        {
+          "upstream_path": "data/192_Li1.4Mg0.4Y0.6Cl4/phases/MgCl2_164_(icsd_17063)-1.cif",
+          "relative_path": "alab_gpss_refit/192_Li1.4Mg0.4Y0.6Cl4/phases/MgCl2_164_(icsd_17063)-1.cif",
+          "bytes": 1692,
+          "sha256": "7ab878bc0d0c3551ebd9d589807267d0ea41c4151d994628bde18c25f287df6e"
+        }
+      ]
+    },
+    {
+      "sample_index": 196,
+      "composition": "Li1.5Mn0.5Y0.25In0.25Cl4",
+      "run_dir": "196_Li1.5Mn0.5Y0.25In0.25Cl4",
+      "files": [
+        {
+          "upstream_path": "data/196_Li1.5Mn0.5Y0.25In0.25Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/196_Li1.5Mn0.5Y0.25In0.25Cl4/pattern.xrdml",
+          "bytes": 39126,
+          "sha256": "ffa672084e88880368af4e1f003e29544eb703adfd657da25d9b205f8e144e62"
+        },
+        {
+          "upstream_path": "data/196_Li1.5Mn0.5Y0.25In0.25Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/196_Li1.5Mn0.5Y0.25In0.25Cl4/phases/spinel.cif",
+          "bytes": 7624,
+          "sha256": "4778238b59d7e40f657713208f77d5d7bc3b112cc413e516416c5253e5ec3abc"
+        }
+      ]
+    },
+    {
+      "sample_index": 200,
+      "composition": "Li1.8Fe0.6Mn0.2Y0.2Cl4",
+      "run_dir": "200_Li1.8Fe0.6Mn0.2Y0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/200_Li1.8Fe0.6Mn0.2Y0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/200_Li1.8Fe0.6Mn0.2Y0.2Cl4/pattern.xrdml",
+          "bytes": 45109,
+          "sha256": "b39f41e4e31cd5e453f89a5f4fdaa25656d60519a7654697687a0e3c98a64e26"
+        },
+        {
+          "upstream_path": "data/200_Li1.8Fe0.6Mn0.2Y0.2Cl4/phases/Li3YCl6_164_(icsd_29962)-None.cif",
+          "relative_path": "alab_gpss_refit/200_Li1.8Fe0.6Mn0.2Y0.2Cl4/phases/Li3YCl6_164_(icsd_29962)-None.cif",
+          "bytes": 2072,
+          "sha256": "975fd1aa5500186f422ffb0a52418760ef31cbb8f3ad3bbdf893a6f2de349450"
+        },
+        {
+          "upstream_path": "data/200_Li1.8Fe0.6Mn0.2Y0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/200_Li1.8Fe0.6Mn0.2Y0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/200_Li1.8Fe0.6Mn0.2Y0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/200_Li1.8Fe0.6Mn0.2Y0.2Cl4/phases/spinel.cif",
+          "bytes": 7438,
+          "sha256": "0f64008322a34ea67915beaea72e6a61c621b143cf87604ea19d138420b0f218"
+        }
+      ]
+    },
+    {
+      "sample_index": 204,
+      "composition": "Li1.4Fe0.8Mn0.3Zr0.1Cl4",
+      "run_dir": "204_Li1.4Fe0.8Mn0.3Zr0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/204_Li1.4Fe0.8Mn0.3Zr0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/204_Li1.4Fe0.8Mn0.3Zr0.1Cl4/pattern.xrdml",
+          "bytes": 45110,
+          "sha256": "3b049c0881190bd46888b02a455140101ac4f2c4f3cb0590eb2e6ddac9f37402"
+        },
+        {
+          "upstream_path": "data/204_Li1.4Fe0.8Mn0.3Zr0.1Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/204_Li1.4Fe0.8Mn0.3Zr0.1Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/204_Li1.4Fe0.8Mn0.3Zr0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/204_Li1.4Fe0.8Mn0.3Zr0.1Cl4/phases/spinel.cif",
+          "bytes": 7489,
+          "sha256": "258c7820d2b253d4947144a56d940bfcc0849be9da082720079c54588c68fdd9"
+        }
+      ]
+    },
+    {
+      "sample_index": 208,
+      "composition": "Li1.65Fe0.95V0.15Cl4",
+      "run_dir": "208_Li1.65Fe0.95V0.15Cl4",
+      "files": [
+        {
+          "upstream_path": "data/208_Li1.65Fe0.95V0.15Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/208_Li1.65Fe0.95V0.15Cl4/pattern.xrdml",
+          "bytes": 45107,
+          "sha256": "7e66ffb8e8e9e025719040ca5f8333c88a71858243d4e04519fc354db51f8914"
+        },
+        {
+          "upstream_path": "data/208_Li1.65Fe0.95V0.15Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/208_Li1.65Fe0.95V0.15Cl4/phases/spinel.cif",
+          "bytes": 6534,
+          "sha256": "ac73cfbc6209474b52887b2c23cf98e7f49768392cc44f62bdfbe72b6cc66ab4"
+        }
+      ]
+    },
+    {
+      "sample_index": 212,
+      "composition": "Li1.4Mg0.6Mn0.15Hf0.15Nb0.1Cl4",
+      "run_dir": "212_Li1.4Mg0.6Mn0.15Hf0.15Nb0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/212_Li1.4Mg0.6Mn0.15Hf0.15Nb0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/212_Li1.4Mg0.6Mn0.15Hf0.15Nb0.1Cl4/pattern.xrdml",
+          "bytes": 39236,
+          "sha256": "6a61221efeede334ef35bad90ed63f05f3f1d8370e0c8fda02e836ed3bb0cba6"
+        },
+        {
+          "upstream_path": "data/212_Li1.4Mg0.6Mn0.15Hf0.15Nb0.1Cl4/phases/Li2MgCl4_227_(icsd_74957)-None.cif",
+          "relative_path": "alab_gpss_refit/212_Li1.4Mg0.6Mn0.15Hf0.15Nb0.1Cl4/phases/Li2MgCl4_227_(icsd_74957)-None.cif",
+          "bytes": 6728,
+          "sha256": "75a24e96961200764c7819650a26af4eddf3bd6e498089e6984f7664d9b564d5"
+        },
+        {
+          "upstream_path": "data/212_Li1.4Mg0.6Mn0.15Hf0.15Nb0.1Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/212_Li1.4Mg0.6Mn0.15Hf0.15Nb0.1Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/212_Li1.4Mg0.6Mn0.15Hf0.15Nb0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/212_Li1.4Mg0.6Mn0.15Hf0.15Nb0.1Cl4/phases/spinel.cif",
+          "bytes": 8417,
+          "sha256": "9a30868fa7ac0d144336839d7eb1afd8ea0e307333deeb21a7ce7171fcf85038"
+        }
+      ]
+    },
+    {
+      "sample_index": 216,
+      "composition": "Li1.6Fe0.9Y0.2Cl4",
+      "run_dir": "216_Li1.6Fe0.9Y0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/216_Li1.6Fe0.9Y0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/216_Li1.6Fe0.9Y0.2Cl4/pattern.xrdml",
+          "bytes": 45059,
+          "sha256": "0d0d4c9b303a749fd1f0b710321b17405f965085c6088c09b75b6fbd0adbb06d"
+        },
+        {
+          "upstream_path": "data/216_Li1.6Fe0.9Y0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/216_Li1.6Fe0.9Y0.2Cl4/phases/spinel.cif",
+          "bytes": 6558,
+          "sha256": "0eb323cb03c004d9a1c31f93040e3e1bde4c44b4ee2cedf7db2a67e94e7eb0bd"
+        }
+      ]
+    },
+    {
+      "sample_index": 220,
+      "composition": "Li1.5Co0.5Cr0.5Cl4",
+      "run_dir": "220_Li1.5Co0.5Cr0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/220_Li1.5Co0.5Cr0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/220_Li1.5Co0.5Cr0.5Cl4/pattern.xrdml",
+          "bytes": 45105,
+          "sha256": "5b913d1a51797f4a778a39b8652293a409be224d90aae6a3ea589a43e0b8cc19"
+        },
+        {
+          "upstream_path": "data/220_Li1.5Co0.5Cr0.5Cl4/phases/Li2CrCl4_12_(icsd_403035)-50.cif",
+          "relative_path": "alab_gpss_refit/220_Li1.5Co0.5Cr0.5Cl4/phases/Li2CrCl4_12_(icsd_403035)-50.cif",
+          "bytes": 1725,
+          "sha256": "cb8b7c113887801373283b0ada15a8f30d604cd2a2072f5aa2075585d9825855"
+        },
+        {
+          "upstream_path": "data/220_Li1.5Co0.5Cr0.5Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/220_Li1.5Co0.5Cr0.5Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/220_Li1.5Co0.5Cr0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/220_Li1.5Co0.5Cr0.5Cl4/phases/spinel.cif",
+          "bytes": 6719,
+          "sha256": "9979efaca8d4f682b96fc4d8c188f41c3dc7a3cda147e6da6df9d2ce5210a534"
+        }
+      ]
+    },
+    {
+      "sample_index": 224,
+      "composition": "Li2Zn0.5Mn0.5Cl4",
+      "run_dir": "224_Li2Zn0.5Mn0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/224_Li2Zn0.5Mn0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/224_Li2Zn0.5Mn0.5Cl4/pattern.xrdml",
+          "bytes": 39241,
+          "sha256": "63e78d13c04414064879f03133548f34ff53000b10d411d3bde93fa87c7f508e"
+        },
+        {
+          "upstream_path": "data/224_Li2Zn0.5Mn0.5Cl4/phases/Li2ZnCl4_227_(icsd_202743)-0.cif",
+          "relative_path": "alab_gpss_refit/224_Li2Zn0.5Mn0.5Cl4/phases/Li2ZnCl4_227_(icsd_202743)-0.cif",
+          "bytes": 6180,
+          "sha256": "d23398d01d245bfc6af7aad04b463186bb13c4f83fcacd24410c368c068a5228"
+        },
+        {
+          "upstream_path": "data/224_Li2Zn0.5Mn0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/224_Li2Zn0.5Mn0.5Cl4/phases/spinel.cif",
+          "bytes": 6287,
+          "sha256": "7d69859f3637e60f05780ae804b2a4072b2f7d6f8f2f16efce5470e95f0bb41b"
+        }
+      ]
+    },
+    {
+      "sample_index": 228,
+      "composition": "Li1.8Fe0.55Zn0.55Cl4",
+      "run_dir": "228_Li1.8Fe0.55Zn0.55Cl4",
+      "files": [
+        {
+          "upstream_path": "data/228_Li1.8Fe0.55Zn0.55Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/228_Li1.8Fe0.55Zn0.55Cl4/pattern.xrdml",
+          "bytes": 39047,
+          "sha256": "afc98060fd807389a16e52f0486e0d6b9103167adbad4d6fe0bb0c3eb0c8ff3b"
+        },
+        {
+          "upstream_path": "data/228_Li1.8Fe0.55Zn0.55Cl4/phases/Li2ZnCl4_62_(icsd_73222)-2.cif",
+          "relative_path": "alab_gpss_refit/228_Li1.8Fe0.55Zn0.55Cl4/phases/Li2ZnCl4_62_(icsd_73222)-2.cif",
+          "bytes": 2005,
+          "sha256": "2926cd31f025f15aef4b7bcb5f2c240aea0f22c69b9e677ea39a57bfeb99e0d7"
+        },
+        {
+          "upstream_path": "data/228_Li1.8Fe0.55Zn0.55Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/228_Li1.8Fe0.55Zn0.55Cl4/phases/spinel.cif",
+          "bytes": 6641,
+          "sha256": "90c8cbdfef3bfd4df63df751e36fb53edefe8d74cee12817ba82a7c605362dfc"
+        }
+      ]
+    },
+    {
+      "sample_index": 232,
+      "composition": "Li1.5Mg0.3Ni0.2Y0.5Cl4",
+      "run_dir": "232_Li1.5Mg0.3Ni0.2Y0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/232_Li1.5Mg0.3Ni0.2Y0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/232_Li1.5Mg0.3Ni0.2Y0.5Cl4/pattern.xrdml",
+          "bytes": 45109,
+          "sha256": "f2d8879504ca549cd4f972f827fef844bcdb13c64473eec0f3383baf167e703b"
+        },
+        {
+          "upstream_path": "data/232_Li1.5Mg0.3Ni0.2Y0.5Cl4/phases/Li3YCl6_164_(icsd_29966)-None.cif",
+          "relative_path": "alab_gpss_refit/232_Li1.5Mg0.3Ni0.2Y0.5Cl4/phases/Li3YCl6_164_(icsd_29966)-None.cif",
+          "bytes": 2066,
+          "sha256": "51a68d2022eaaf8900b17036e8a368f6e81bbd4500c037ccfd35b98e226a82bc"
+        },
+        {
+          "upstream_path": "data/232_Li1.5Mg0.3Ni0.2Y0.5Cl4/phases/NiCl2_166_(icsd_14208)-0.cif",
+          "relative_path": "alab_gpss_refit/232_Li1.5Mg0.3Ni0.2Y0.5Cl4/phases/NiCl2_166_(icsd_14208)-0.cif",
+          "bytes": 2382,
+          "sha256": "2c1adbe76772f105a37a506fc5af742fc8f00fad3b19c664901a22d0b3c73216"
+        },
+        {
+          "upstream_path": "data/232_Li1.5Mg0.3Ni0.2Y0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/232_Li1.5Mg0.3Ni0.2Y0.5Cl4/phases/spinel.cif",
+          "bytes": 7594,
+          "sha256": "f05cdc1fdc655adceffeef8f4348bb18a69ef0368b8286e71b040fc676b5543d"
+        }
+      ]
+    },
+    {
+      "sample_index": 236,
+      "composition": "Li2Co0.5Zn0.5Cl4",
+      "run_dir": "236_Li2Co0.5Zn0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/236_Li2Co0.5Zn0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/236_Li2Co0.5Zn0.5Cl4/pattern.xrdml",
+          "bytes": 39888,
+          "sha256": "1f6eed4b75cc55d91e287e7a6cbb7a367bbf361765502b6e8d350db2ad35589d"
+        },
+        {
+          "upstream_path": "data/236_Li2Co0.5Zn0.5Cl4/phases/Li6CoCl8_225_(icsd_202401)-31.cif",
+          "relative_path": "alab_gpss_refit/236_Li2Co0.5Zn0.5Cl4/phases/Li6CoCl8_225_(icsd_202401)-31.cif",
+          "bytes": 5767,
+          "sha256": "ad2228b4eb8f5d152eaca49d2abdf6c6de848af7d25ac3d84c0fb48cba6c6222"
+        },
+        {
+          "upstream_path": "data/236_Li2Co0.5Zn0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/236_Li2Co0.5Zn0.5Cl4/phases/spinel.cif",
+          "bytes": 6287,
+          "sha256": "94952e2dcccfb70110fdc4877b7a850a811dd8c4ee238b65af6fa0284ba6f669"
+        }
+      ]
+    },
+    {
+      "sample_index": 240,
+      "composition": "Li1.875Mg0.7Y0.2Nb0.025Cl4",
+      "run_dir": "240_Li1.875Mg0.7Y0.2Nb0.025Cl4",
+      "files": [
+        {
+          "upstream_path": "data/240_Li1.875Mg0.7Y0.2Nb0.025Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/240_Li1.875Mg0.7Y0.2Nb0.025Cl4/pattern.xrdml",
+          "bytes": 39020,
+          "sha256": "bfc6e1d05807047c64e43d4a26c97fc507782c0cfad39f993acb37fe29310f3c"
+        },
+        {
+          "upstream_path": "data/240_Li1.875Mg0.7Y0.2Nb0.025Cl4/phases/Li3YCl6.cif",
+          "relative_path": "alab_gpss_refit/240_Li1.875Mg0.7Y0.2Nb0.025Cl4/phases/Li3YCl6.cif",
+          "bytes": 2072,
+          "sha256": "975fd1aa5500186f422ffb0a52418760ef31cbb8f3ad3bbdf893a6f2de349450"
+        },
+        {
+          "upstream_path": "data/240_Li1.875Mg0.7Y0.2Nb0.025Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/240_Li1.875Mg0.7Y0.2Nb0.025Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/240_Li1.875Mg0.7Y0.2Nb0.025Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/240_Li1.875Mg0.7Y0.2Nb0.025Cl4/phases/spinel.cif",
+          "bytes": 7336,
+          "sha256": "daeef07c14b6f905c69985425c369e7e88d4fdfa0a81bda13bf5baec2b765e67"
+        }
+      ]
+    },
+    {
+      "sample_index": 244,
+      "composition": "Li1.5Mn0.5Bi0.3V0.2Cl4",
+      "run_dir": "244_Li1.5Mn0.5Bi0.3V0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/244_Li1.5Mn0.5Bi0.3V0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/244_Li1.5Mn0.5Bi0.3V0.2Cl4/pattern.xrdml",
+          "bytes": 39264,
+          "sha256": "335764d09694cfcd53539491139cbac2a2a255cb3dcdf1823d2dc46dd7c29cbe"
+        },
+        {
+          "upstream_path": "data/244_Li1.5Mn0.5Bi0.3V0.2Cl4/phases/Li10.352V9.648Cl32_216_(icsd_50006)-None.cif",
+          "relative_path": "alab_gpss_refit/244_Li1.5Mn0.5Bi0.3V0.2Cl4/phases/Li10.352V9.648Cl32_216_(icsd_50006)-None.cif",
+          "bytes": 4172,
+          "sha256": "b88fdf6cdc8f1aa41ec62ca96645cc11a69fe267c0ae6c00c27c387c6c2be509"
+        },
+        {
+          "upstream_path": "data/244_Li1.5Mn0.5Bi0.3V0.2Cl4/phases/Li12.8Mn9.6Cl32_227_(icsd_74872)-None.cif",
+          "relative_path": "alab_gpss_refit/244_Li1.5Mn0.5Bi0.3V0.2Cl4/phases/Li12.8Mn9.6Cl32_227_(icsd_74872)-None.cif",
+          "bytes": 6343,
+          "sha256": "bd687e36763dab97e12c279e9a334e6c5de70c948e37cc655da23878e4bf804e"
+        }
+      ]
+    },
+    {
+      "sample_index": 248,
+      "composition": "Li1.7Fe0.7Zr0.2Cu0.1Cl4",
+      "run_dir": "248_Li1.7Fe0.7Zr0.2Cu0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/248_Li1.7Fe0.7Zr0.2Cu0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/248_Li1.7Fe0.7Zr0.2Cu0.1Cl4/pattern.xrdml",
+          "bytes": 45110,
+          "sha256": "130de25cdbe8455681331e5f6f7df93f468dcb841f70146c7c067f00bef19617"
+        },
+        {
+          "upstream_path": "data/248_Li1.7Fe0.7Zr0.2Cu0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/248_Li1.7Fe0.7Zr0.2Cu0.1Cl4/phases/spinel.cif",
+          "bytes": 7249,
+          "sha256": "873602766113a0a6386cbbbb6c2671d2220ab9cd21332a20884fd0dba10147e2"
+        }
+      ]
+    },
+    {
+      "sample_index": 252,
+      "composition": "Li1.65Co0.75Cu0.10Nb0.15Cl4",
+      "run_dir": "252_Li1.65Co0.75Cu0.10Nb0.15Cl4",
+      "files": [
+        {
+          "upstream_path": "data/252_Li1.65Co0.75Cu0.10Nb0.15Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/252_Li1.65Co0.75Cu0.10Nb0.15Cl4/pattern.xrdml",
+          "bytes": 45114,
+          "sha256": "be347edc243c88b1fe3279968168c513302cbd21dfb0f3a45728a33cf4b6ccfc"
+        },
+        {
+          "upstream_path": "data/252_Li1.65Co0.75Cu0.10Nb0.15Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/252_Li1.65Co0.75Cu0.10Nb0.15Cl4/phases/spinel.cif",
+          "bytes": 7443,
+          "sha256": "b464e253f065584e6d9cca9d5057d914782f7de65509921ae95d24b527bcb1a0"
+        }
+      ]
+    },
+    {
+      "sample_index": 256,
+      "composition": "Li1.6Fe0.6In0.4Cl4",
+      "run_dir": "256_Li1.6Fe0.6In0.4Cl4",
+      "files": [
+        {
+          "upstream_path": "data/256_Li1.6Fe0.6In0.4Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/256_Li1.6Fe0.6In0.4Cl4/pattern.xrdml",
+          "bytes": 41127,
+          "sha256": "a1b657cded9b94e5182b4d990fb49ed348dd446a7efca5cc2c874bb055cbad87"
+        },
+        {
+          "upstream_path": "data/256_Li1.6Fe0.6In0.4Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/256_Li1.6Fe0.6In0.4Cl4/phases/spinel.cif",
+          "bytes": 6561,
+          "sha256": "1501caad39c268929bed98ac8f2996f47975440b21508d3cf0e4a5f4f9598945"
+        }
+      ]
+    },
+    {
+      "sample_index": 260,
+      "composition": "Li1.6Ni0.6V0.4Cl4",
+      "run_dir": "260_Li1.6Ni0.6V0.4Cl4",
+      "files": [
+        {
+          "upstream_path": "data/260_Li1.6Ni0.6V0.4Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/260_Li1.6Ni0.6V0.4Cl4/pattern.xrdml",
+          "bytes": 42207,
+          "sha256": "b63d6128050e3e9adf2f1604443e15f98093df7169c7cdc86eca9c0aa577eb24"
+        },
+        {
+          "upstream_path": "data/260_Li1.6Ni0.6V0.4Cl4/phases/Li10.352V9.648Cl32_216_(icsd_50006)-None.cif",
+          "relative_path": "alab_gpss_refit/260_Li1.6Ni0.6V0.4Cl4/phases/Li10.352V9.648Cl32_216_(icsd_50006)-None.cif",
+          "bytes": 4172,
+          "sha256": "b88fdf6cdc8f1aa41ec62ca96645cc11a69fe267c0ae6c00c27c387c6c2be509"
+        },
+        {
+          "upstream_path": "data/260_Li1.6Ni0.6V0.4Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/260_Li1.6Ni0.6V0.4Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/260_Li1.6Ni0.6V0.4Cl4/phases/NiCl2.cif",
+          "relative_path": "alab_gpss_refit/260_Li1.6Ni0.6V0.4Cl4/phases/NiCl2.cif",
+          "bytes": 2382,
+          "sha256": "2c1adbe76772f105a37a506fc5af742fc8f00fad3b19c664901a22d0b3c73216"
+        },
+        {
+          "upstream_path": "data/260_Li1.6Ni0.6V0.4Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/260_Li1.6Ni0.6V0.4Cl4/phases/spinel.cif",
+          "bytes": 6542,
+          "sha256": "c00d29505072e00bd2acff5054c7df5316020c57b80539808eab1517f0a59bb1"
+        }
+      ]
+    },
+    {
+      "sample_index": 264,
+      "composition": "Li1.8Co0.4Fe0.4Sc0.2Cl4",
+      "run_dir": "264_Li1.8Co0.4Fe0.4Sc0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/264_Li1.8Co0.4Fe0.4Sc0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/264_Li1.8Co0.4Fe0.4Sc0.2Cl4/pattern.xrdml",
+          "bytes": 45110,
+          "sha256": "27d3294fb72141342cecce2678f3bc883f75c67e64f4782c1fc20ed0e28aadb3"
+        },
+        {
+          "upstream_path": "data/264_Li1.8Co0.4Fe0.4Sc0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/264_Li1.8Co0.4Fe0.4Sc0.2Cl4/phases/spinel.cif",
+          "bytes": 7457,
+          "sha256": "809a0825402674e8d76013c4b3118e2db172161c198365e439030a77bfda31be"
+        }
+      ]
+    },
+    {
+      "sample_index": 268,
+      "composition": "Li1.4Fe0.8Mn0.3Zr0.1Cl4",
+      "run_dir": "268_Li1.4Fe0.8Mn0.3Zr0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/268_Li1.4Fe0.8Mn0.3Zr0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/268_Li1.4Fe0.8Mn0.3Zr0.1Cl4/pattern.xrdml",
+          "bytes": 45110,
+          "sha256": "de44003b9adbf9f687b4ed1b756782a18aa3d4d1d812fb9c87e112366f899b62"
+        },
+        {
+          "upstream_path": "data/268_Li1.4Fe0.8Mn0.3Zr0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/268_Li1.4Fe0.8Mn0.3Zr0.1Cl4/phases/spinel.cif",
+          "bytes": 7489,
+          "sha256": "258c7820d2b253d4947144a56d940bfcc0849be9da082720079c54588c68fdd9"
+        }
+      ]
+    },
+    {
+      "sample_index": 272,
+      "composition": "Li1.6Ni0.6Y0.2In0.2Cl4",
+      "run_dir": "272_Li1.6Ni0.6Y0.2In0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/272_Li1.6Ni0.6Y0.2In0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/272_Li1.6Ni0.6Y0.2In0.2Cl4/pattern.xrdml",
+          "bytes": 39635,
+          "sha256": "94d0940c1e37b3324465f4bcdfd771bd4b45fcf51f6954c6ce81aa32273cc01c"
+        },
+        {
+          "upstream_path": "data/272_Li1.6Ni0.6Y0.2In0.2Cl4/phases/Li6In2.12Cl12_12_(icsd_17638)-None.cif",
+          "relative_path": "alab_gpss_refit/272_Li1.6Ni0.6Y0.2In0.2Cl4/phases/Li6In2.12Cl12_12_(icsd_17638)-None.cif",
+          "bytes": 2015,
+          "sha256": "2567e0632bc8497cfbf00c00fb1a80fcc6a61d20955dbc871f9c7b4018b4ec6c"
+        },
+        {
+          "upstream_path": "data/272_Li1.6Ni0.6Y0.2In0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/272_Li1.6Ni0.6Y0.2In0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/272_Li1.6Ni0.6Y0.2In0.2Cl4/phases/NiCl2_166_(icsd_14208)-0.cif",
+          "relative_path": "alab_gpss_refit/272_Li1.6Ni0.6Y0.2In0.2Cl4/phases/NiCl2_166_(icsd_14208)-0.cif",
+          "bytes": 2382,
+          "sha256": "2c1adbe76772f105a37a506fc5af742fc8f00fad3b19c664901a22d0b3c73216"
+        },
+        {
+          "upstream_path": "data/272_Li1.6Ni0.6Y0.2In0.2Cl4/phases/YCl3_12_(icsd_15684)-0.cif",
+          "relative_path": "alab_gpss_refit/272_Li1.6Ni0.6Y0.2In0.2Cl4/phases/YCl3_12_(icsd_15684)-0.cif",
+          "bytes": 1653,
+          "sha256": "a77fc1f7b553cbf0cab6176b6dc3f2178fde35ac79301c2272edf79866713e72"
+        }
+      ]
+    },
+    {
+      "sample_index": 276,
+      "composition": "Li1.6Mn0.8V0.1Nb0.1Cl4",
+      "run_dir": "276_Li1.6Mn0.8V0.1Nb0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/276_Li1.6Mn0.8V0.1Nb0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/276_Li1.6Mn0.8V0.1Nb0.1Cl4/pattern.xrdml",
+          "bytes": 39384,
+          "sha256": "39cd4b4a3fc7d1e17be51f3f5a3b569db5c1408cb47e1afb0361feaeff67db15"
+        },
+        {
+          "upstream_path": "data/276_Li1.6Mn0.8V0.1Nb0.1Cl4/phases/Li10.352V9.648Cl32_216_(icsd_50006)-None.cif",
+          "relative_path": "alab_gpss_refit/276_Li1.6Mn0.8V0.1Nb0.1Cl4/phases/Li10.352V9.648Cl32_216_(icsd_50006)-None.cif",
+          "bytes": 4172,
+          "sha256": "b88fdf6cdc8f1aa41ec62ca96645cc11a69fe267c0ae6c00c27c387c6c2be509"
+        },
+        {
+          "upstream_path": "data/276_Li1.6Mn0.8V0.1Nb0.1Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/276_Li1.6Mn0.8V0.1Nb0.1Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/276_Li1.6Mn0.8V0.1Nb0.1Cl4/phases/NbCl5_14_(icsd_66537)-1.cif",
+          "relative_path": "alab_gpss_refit/276_Li1.6Mn0.8V0.1Nb0.1Cl4/phases/NbCl5_14_(icsd_66537)-1.cif",
+          "bytes": 2435,
+          "sha256": "ac94b2742625b47b2526f60289ce918fe0c9e530781b0a1781798e1678df4c76"
+        },
+        {
+          "upstream_path": "data/276_Li1.6Mn0.8V0.1Nb0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/276_Li1.6Mn0.8V0.1Nb0.1Cl4/phases/spinel.cif",
+          "bytes": 7454,
+          "sha256": "6322eb11575d00fe03380a4b0a73077aec2963fc7d57800b604ca932af37d2f4"
+        }
+      ]
+    },
+    {
+      "sample_index": 280,
+      "composition": "Li1.4Mg0.6Bi0.2Zr0.2Cl4",
+      "run_dir": "280_Li1.4Mg0.6Bi0.2Zr0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/280_Li1.4Mg0.6Bi0.2Zr0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/280_Li1.4Mg0.6Bi0.2Zr0.2Cl4/pattern.xrdml",
+          "bytes": 39261,
+          "sha256": "886d034547023ca54080b622e16896928d8c2a4770613b43189b4c5399a9341e"
+        },
+        {
+          "upstream_path": "data/280_Li1.4Mg0.6Bi0.2Zr0.2Cl4/phases/Li13.52Mg9.28Cl32_227_(icsd_409001)-None.cif",
+          "relative_path": "alab_gpss_refit/280_Li1.4Mg0.6Bi0.2Zr0.2Cl4/phases/Li13.52Mg9.28Cl32_227_(icsd_409001)-None.cif",
+          "bytes": 6711,
+          "sha256": "d09237cbb381f1ccdb35afd19865dc2e0421ec9e293d05128274acbe7d4f6379"
+        },
+        {
+          "upstream_path": "data/280_Li1.4Mg0.6Bi0.2Zr0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/280_Li1.4Mg0.6Bi0.2Zr0.2Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        }
+      ]
+    },
+    {
+      "sample_index": 284,
+      "composition": "Li1.7Fe0.62Sn0.2Ta0.06Y0.12Cl4",
+      "run_dir": "284_Li1.7Fe0.62Sn0.2Ta0.06Y0.12Cl4",
+      "files": [
+        {
+          "upstream_path": "data/284_Li1.7Fe0.62Sn0.2Ta0.06Y0.12Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/284_Li1.7Fe0.62Sn0.2Ta0.06Y0.12Cl4/pattern.xrdml",
+          "bytes": 45117,
+          "sha256": "b6c712707aa1b87f3887e25d890e09eea55a0478e9d0c21811f8b4648e7bef9b"
+        },
+        {
+          "upstream_path": "data/284_Li1.7Fe0.62Sn0.2Ta0.06Y0.12Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/284_Li1.7Fe0.62Sn0.2Ta0.06Y0.12Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/284_Li1.7Fe0.62Sn0.2Ta0.06Y0.12Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/284_Li1.7Fe0.62Sn0.2Ta0.06Y0.12Cl4/phases/spinel.cif",
+          "bytes": 8135,
+          "sha256": "5d21934484d1b0b50b98b1d502baa9e689a8ebf6b74523221b0066e9ee25a875"
+        }
+      ]
+    },
+    {
+      "sample_index": 288,
+      "composition": "Li1.5V0.2Mn0.2In0.1Fe0.6Cl4",
+      "run_dir": "288_Li1.5V0.2Mn0.2In0.1Fe0.6Cl4",
+      "files": [
+        {
+          "upstream_path": "data/288_Li1.5V0.2Mn0.2In0.1Fe0.6Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/288_Li1.5V0.2Mn0.2In0.1Fe0.6Cl4/pattern.xrdml",
+          "bytes": 43573,
+          "sha256": "25d536fff0f570fd0a89347f9b03c04e1ccd856d0176dcec5b9cf222167b3531"
+        },
+        {
+          "upstream_path": "data/288_Li1.5V0.2Mn0.2In0.1Fe0.6Cl4/phases/Li2FeCl4_74_(icsd_202519)-21.cif",
+          "relative_path": "alab_gpss_refit/288_Li1.5V0.2Mn0.2In0.1Fe0.6Cl4/phases/Li2FeCl4_74_(icsd_202519)-21.cif",
+          "bytes": 2198,
+          "sha256": "9d2fb3e821b583133997b550eae21ac5c60a46308683e588357b61602498f2e1"
+        },
+        {
+          "upstream_path": "data/288_Li1.5V0.2Mn0.2In0.1Fe0.6Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/288_Li1.5V0.2Mn0.2In0.1Fe0.6Cl4/phases/spinel.cif",
+          "bytes": 8464,
+          "sha256": "445887d2fd6c7c176814b9c129f399c4d14812b76905c4392c24b55a656cdc89"
+        }
+      ]
+    },
+    {
+      "sample_index": 292,
+      "composition": "Li1.4Hf0.1Mg0.3Fe0.5Mn0.3Cl4",
+      "run_dir": "292_Li1.4Hf0.1Mg0.3Fe0.5Mn0.3Cl4",
+      "files": [
+        {
+          "upstream_path": "data/292_Li1.4Hf0.1Mg0.3Fe0.5Mn0.3Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/292_Li1.4Hf0.1Mg0.3Fe0.5Mn0.3Cl4/pattern.xrdml",
+          "bytes": 45109,
+          "sha256": "06865d464bdd54cf546faf7a578e046044ab115ff13ca314ada43e175e9627c0"
+        },
+        {
+          "upstream_path": "data/292_Li1.4Hf0.1Mg0.3Fe0.5Mn0.3Cl4/phases/FeCl2.cif",
+          "relative_path": "alab_gpss_refit/292_Li1.4Hf0.1Mg0.3Fe0.5Mn0.3Cl4/phases/FeCl2.cif",
+          "bytes": 2417,
+          "sha256": "5a10b2f1be680609148ce9ff698fdc216fa48abdc03e273f22b37e814db88e50"
+        },
+        {
+          "upstream_path": "data/292_Li1.4Hf0.1Mg0.3Fe0.5Mn0.3Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "relative_path": "alab_gpss_refit/292_Li1.4Hf0.1Mg0.3Fe0.5Mn0.3Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "bytes": 5659,
+          "sha256": "8d55624499811d7a4cdbb1c8e22fa340127231d7e0172c7d63c4b94fc7300d68"
+        },
+        {
+          "upstream_path": "data/292_Li1.4Hf0.1Mg0.3Fe0.5Mn0.3Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/292_Li1.4Hf0.1Mg0.3Fe0.5Mn0.3Cl4/phases/spinel.cif",
+          "bytes": 8395,
+          "sha256": "665738a810ca97855389ca96afb4817a3064e7a1215103c03da4590edb9137f5"
+        }
+      ]
+    },
+    {
+      "sample_index": 296,
+      "composition": "Li1.7Fe0.8V0.1Hf0.1Cl4",
+      "run_dir": "296_Li1.7Fe0.8V0.1Hf0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/296_Li1.7Fe0.8V0.1Hf0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/296_Li1.7Fe0.8V0.1Hf0.1Cl4/pattern.xrdml",
+          "bytes": 45109,
+          "sha256": "3ce1124ddf803b23e30dafc64dfe13c000585196708c51a6b6ae792f540cd7e7"
+        },
+        {
+          "upstream_path": "data/296_Li1.7Fe0.8V0.1Hf0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/296_Li1.7Fe0.8V0.1Hf0.1Cl4/phases/spinel.cif",
+          "bytes": 7230,
+          "sha256": "589324df60aa263be3ff81f33d747cf2ec4d0cd7e81d5216cdb5bc1daa2a0f5b"
+        }
+      ]
+    },
+    {
+      "sample_index": 300,
+      "composition": "Li1.8Mg0.1Fe0.1Ta0.1Y0.1Mn0.5Cl4",
+      "run_dir": "300_Li1.8Mg0.1Fe0.1Ta0.1Y0.1Mn0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/300_Li1.8Mg0.1Fe0.1Ta0.1Y0.1Mn0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/300_Li1.8Mg0.1Fe0.1Ta0.1Y0.1Mn0.5Cl4/pattern.xrdml",
+          "bytes": 42475,
+          "sha256": "31bc89abaa8d7ed3ad76d1050b3b54ed5dbadfbecc3478b325a863cc5fddcb87"
+        },
+        {
+          "upstream_path": "data/300_Li1.8Mg0.1Fe0.1Ta0.1Y0.1Mn0.5Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/300_Li1.8Mg0.1Fe0.1Ta0.1Y0.1Mn0.5Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/300_Li1.8Mg0.1Fe0.1Ta0.1Y0.1Mn0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/300_Li1.8Mg0.1Fe0.1Ta0.1Y0.1Mn0.5Cl4/phases/spinel.cif",
+          "bytes": 9272,
+          "sha256": "6932c117705d16e99b051f56c9fdd4c5bb006e1e00333fdecf382a82ff1a6e8e"
+        }
+      ]
+    },
+    {
+      "sample_index": 304,
+      "composition": "Li1.5Co0.2Nb0.1Mn0.4Cu0.1Y0.2Cl4",
+      "run_dir": "304_Li1.5Co0.2Nb0.1Mn0.4Cu0.1Y0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/304_Li1.5Co0.2Nb0.1Mn0.4Cu0.1Y0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/304_Li1.5Co0.2Nb0.1Mn0.4Cu0.1Y0.2Cl4/pattern.xrdml",
+          "bytes": 45119,
+          "sha256": "38fc29a4aec679e47033e6d281518f7d076cb384774c8c4b78b8780d1c033b5f"
+        },
+        {
+          "upstream_path": "data/304_Li1.5Co0.2Nb0.1Mn0.4Cu0.1Y0.2Cl4/phases/Li3YCl6_164_(icsd_29968)-None.cif",
+          "relative_path": "alab_gpss_refit/304_Li1.5Co0.2Nb0.1Mn0.4Cu0.1Y0.2Cl4/phases/Li3YCl6_164_(icsd_29968)-None.cif",
+          "bytes": 2046,
+          "sha256": "6b9911260928635ac23b2dfef03e9ac26991217769a6b4e9019addb4dd9d233a"
+        },
+        {
+          "upstream_path": "data/304_Li1.5Co0.2Nb0.1Mn0.4Cu0.1Y0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/304_Li1.5Co0.2Nb0.1Mn0.4Cu0.1Y0.2Cl4/phases/spinel.cif",
+          "bytes": 9360,
+          "sha256": "04fcd0b2724fd5b9a1b0823b36bd11ab9d6f5aca7a8c078fbf5240d4e6c61f04"
+        }
+      ]
+    },
+    {
+      "sample_index": 308,
+      "composition": "Li1.8Bi0.2Mg0.8Cl4",
+      "run_dir": "308_Li1.8Bi0.2Mg0.8Cl4",
+      "files": [
+        {
+          "upstream_path": "data/308_Li1.8Bi0.2Mg0.8Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/308_Li1.8Bi0.2Mg0.8Cl4/pattern.xrdml",
+          "bytes": 39014,
+          "sha256": "8bcda49a9ff5e350cb3d2cf63b77dcf98c8720e96f165a8210ae5f9aa49c4f5d"
+        },
+        {
+          "upstream_path": "data/308_Li1.8Bi0.2Mg0.8Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/308_Li1.8Bi0.2Mg0.8Cl4/phases/spinel.cif",
+          "bytes": 6577,
+          "sha256": "ee7d23791c903b1a36500ac982acf3b5080e986fde3c95e0b4c34b42b15b8a5f"
+        }
+      ]
+    },
+    {
+      "sample_index": 312,
+      "composition": "Li1.6Mg0.6Y0.4Cl4",
+      "run_dir": "312_Li1.6Mg0.6Y0.4Cl4",
+      "files": [
+        {
+          "upstream_path": "data/312_Li1.6Mg0.6Y0.4Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/312_Li1.6Mg0.6Y0.4Cl4/pattern.xrdml",
+          "bytes": 39249,
+          "sha256": "9eef86b35e0e1f8ac19a24b8076d4f9fab339105d3afa5a9e0dd9a1f144ef0c3"
+        },
+        {
+          "upstream_path": "data/312_Li1.6Mg0.6Y0.4Cl4/phases/Li3YCl6.cif",
+          "relative_path": "alab_gpss_refit/312_Li1.6Mg0.6Y0.4Cl4/phases/Li3YCl6.cif",
+          "bytes": 2072,
+          "sha256": "975fd1aa5500186f422ffb0a52418760ef31cbb8f3ad3bbdf893a6f2de349450"
+        },
+        {
+          "upstream_path": "data/312_Li1.6Mg0.6Y0.4Cl4/phases/MgCl2_166_(icsd_26157)-0.cif",
+          "relative_path": "alab_gpss_refit/312_Li1.6Mg0.6Y0.4Cl4/phases/MgCl2_166_(icsd_26157)-0.cif",
+          "bytes": 2368,
+          "sha256": "d43c68b745df923a0ac023c05218b0b767e44d0e9d78973b9a148c55385694c8"
+        },
+        {
+          "upstream_path": "data/312_Li1.6Mg0.6Y0.4Cl4/phases/YCl3.cif",
+          "relative_path": "alab_gpss_refit/312_Li1.6Mg0.6Y0.4Cl4/phases/YCl3.cif",
+          "bytes": 1653,
+          "sha256": "a77fc1f7b553cbf0cab6176b6dc3f2178fde35ac79301c2272edf79866713e72"
+        },
+        {
+          "upstream_path": "data/312_Li1.6Mg0.6Y0.4Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/312_Li1.6Mg0.6Y0.4Cl4/phases/spinel.cif",
+          "bytes": 6542,
+          "sha256": "f1c4108ea0334f62bc5df79eede103567b4284602f8b4cc0c5219847c2cc4c53"
+        }
+      ]
+    },
+    {
+      "sample_index": 316,
+      "composition": "Li1.6Ta0.1V0.1Fe0.1Mn0.4Mg0.3Cl4",
+      "run_dir": "316_Li1.6Ta0.1V0.1Fe0.1Mn0.4Mg0.3Cl4",
+      "files": [
+        {
+          "upstream_path": "data/316_Li1.6Ta0.1V0.1Fe0.1Mn0.4Mg0.3Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/316_Li1.6Ta0.1V0.1Fe0.1Mn0.4Mg0.3Cl4/pattern.xrdml",
+          "bytes": 40228,
+          "sha256": "4a84d3a8be411329f6aefa481ae232bc86e8abd8fc3d7a15e3c03ae8759fad24"
+        },
+        {
+          "upstream_path": "data/316_Li1.6Ta0.1V0.1Fe0.1Mn0.4Mg0.3Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "relative_path": "alab_gpss_refit/316_Li1.6Ta0.1V0.1Fe0.1Mn0.4Mg0.3Cl4/phases/LiCl_225_(icsd_26909)-0.cif",
+          "bytes": 5652,
+          "sha256": "7efa7baf4b5ed1e86980c0e17334c9048c863723c0c12d2d6735c24d90e396b6"
+        },
+        {
+          "upstream_path": "data/316_Li1.6Ta0.1V0.1Fe0.1Mn0.4Mg0.3Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/316_Li1.6Ta0.1V0.1Fe0.1Mn0.4Mg0.3Cl4/phases/spinel.cif",
+          "bytes": 9246,
+          "sha256": "ef094b7cd57b7baf0973421992234976a2a7ba38251caa9ae8e851dd59593b35"
+        }
+      ]
+    },
+    {
+      "sample_index": 320,
+      "composition": "Li1.4Fe1.1Zr0.1Cl4",
+      "run_dir": "320_Li1.4Fe1.1Zr0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/320_Li1.4Fe1.1Zr0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/320_Li1.4Fe1.1Zr0.1Cl4/pattern.xrdml",
+          "bytes": 45105,
+          "sha256": "f199a1429911d4edbc62e0c9718d79de371ea923ee29e8073d7c641e1ab939d5"
+        },
+        {
+          "upstream_path": "data/320_Li1.4Fe1.1Zr0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/320_Li1.4Fe1.1Zr0.1Cl4/phases/spinel.cif",
+          "bytes": 6609,
+          "sha256": "21dc131542ac9c8a41513484bcd906f64602ada743a9d6dec0f457cfe43e8d4b"
+        }
+      ]
+    },
+    {
+      "sample_index": 324,
+      "composition": "Li1.5Mn0.25Fe0.25Y0.25In0.25Cl4",
+      "run_dir": "324_Li1.5Mn0.25Fe0.25Y0.25In0.25Cl4",
+      "files": [
+        {
+          "upstream_path": "data/324_Li1.5Mn0.25Fe0.25Y0.25In0.25Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/324_Li1.5Mn0.25Fe0.25Y0.25In0.25Cl4/pattern.xrdml",
+          "bytes": 39922,
+          "sha256": "31373ff58755db3fd9a14ff3ba620ae4d2bfe67e1fa725c39262c72d327847fb"
+        },
+        {
+          "upstream_path": "data/324_Li1.5Mn0.25Fe0.25Y0.25In0.25Cl4/phases/Li3YCl6_164_(icsd_29965)-None.cif",
+          "relative_path": "alab_gpss_refit/324_Li1.5Mn0.25Fe0.25Y0.25In0.25Cl4/phases/Li3YCl6_164_(icsd_29965)-None.cif",
+          "bytes": 2068,
+          "sha256": "106b12f27aac7bf39bab9af7c78ee19c88b6c815adcd24883d90a0456f820811"
+        },
+        {
+          "upstream_path": "data/324_Li1.5Mn0.25Fe0.25Y0.25In0.25Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/324_Li1.5Mn0.25Fe0.25Y0.25In0.25Cl4/phases/spinel.cif",
+          "bytes": 8542,
+          "sha256": "bc8910f360581806bd01533d21d76366ae3f80ab5d274e3db3d2ad08147a9662"
+        }
+      ]
+    },
+    {
+      "sample_index": 328,
+      "composition": "Li1.4Co0.1Mg0.4Hf0.1Fe0.2Zr0.2Cl4",
+      "run_dir": "328_Li1.4Co0.1Mg0.4Hf0.1Fe0.2Zr0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/328_Li1.4Co0.1Mg0.4Hf0.1Fe0.2Zr0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/328_Li1.4Co0.1Mg0.4Hf0.1Fe0.2Zr0.2Cl4/pattern.xrdml",
+          "bytes": 45120,
+          "sha256": "a50b9bc9252ca7a9c92f9d43aef9b46491d7340067efe1b8738b32d7e619c0f7"
+        },
+        {
+          "upstream_path": "data/328_Li1.4Co0.1Mg0.4Hf0.1Fe0.2Zr0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/328_Li1.4Co0.1Mg0.4Hf0.1Fe0.2Zr0.2Cl4/phases/spinel.cif",
+          "bytes": 9249,
+          "sha256": "af808bf6a3a8598a182c74d3851f8d9c6f9596a0f216320267e2b54ac0aaffd8"
+        }
+      ]
+    },
+    {
+      "sample_index": 332,
+      "composition": "Li1.4Mg0.2Cu0.1In0.2Fe0.2Mn0.5Cl4",
+      "run_dir": "332_Li1.4Mg0.2Cu0.1In0.2Fe0.2Mn0.5Cl4",
+      "files": [
+        {
+          "upstream_path": "data/332_Li1.4Mg0.2Cu0.1In0.2Fe0.2Mn0.5Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/332_Li1.4Mg0.2Cu0.1In0.2Fe0.2Mn0.5Cl4/pattern.xrdml",
+          "bytes": 39570,
+          "sha256": "9cfc9d06c700acd623fcfb3003c4ca30724d24eaeace4c3b3e432f5adfbcf228"
+        },
+        {
+          "upstream_path": "data/332_Li1.4Mg0.2Cu0.1In0.2Fe0.2Mn0.5Cl4/phases/Li6In2.12Cl12_12_(icsd_17638)-None.cif",
+          "relative_path": "alab_gpss_refit/332_Li1.4Mg0.2Cu0.1In0.2Fe0.2Mn0.5Cl4/phases/Li6In2.12Cl12_12_(icsd_17638)-None.cif",
+          "bytes": 2015,
+          "sha256": "2567e0632bc8497cfbf00c00fb1a80fcc6a61d20955dbc871f9c7b4018b4ec6c"
+        },
+        {
+          "upstream_path": "data/332_Li1.4Mg0.2Cu0.1In0.2Fe0.2Mn0.5Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/332_Li1.4Mg0.2Cu0.1In0.2Fe0.2Mn0.5Cl4/phases/spinel.cif",
+          "bytes": 9243,
+          "sha256": "c374a1f272a22d8a4afdefd3793973e7b96396d5f1de13a68e17d007207cdd22"
+        }
+      ]
+    },
+    {
+      "sample_index": 336,
+      "composition": "Li1.6Ni0.3V0.4Zn0.3Cl4",
+      "run_dir": "336_Li1.6Ni0.3V0.4Zn0.3Cl4",
+      "files": [
+        {
+          "upstream_path": "data/336_Li1.6Ni0.3V0.4Zn0.3Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/336_Li1.6Ni0.3V0.4Zn0.3Cl4/pattern.xrdml",
+          "bytes": 39597,
+          "sha256": "5719698d630f5cb48f53e2328fe4a84c30a27d2b463f0ca3d933244b86b8a3a7"
+        },
+        {
+          "upstream_path": "data/336_Li1.6Ni0.3V0.4Zn0.3Cl4/phases/Li6VCl8_225_(icsd_100834)-0.cif",
+          "relative_path": "alab_gpss_refit/336_Li1.6Ni0.3V0.4Zn0.3Cl4/phases/Li6VCl8_225_(icsd_100834)-0.cif",
+          "bytes": 5574,
+          "sha256": "3b8d27488193a1a74deb82b1ec8a5909273501ef5931b86b252c24f2bc5e53ff"
+        },
+        {
+          "upstream_path": "data/336_Li1.6Ni0.3V0.4Zn0.3Cl4/phases/NiCl2_166_(icsd_14208)-0.cif",
+          "relative_path": "alab_gpss_refit/336_Li1.6Ni0.3V0.4Zn0.3Cl4/phases/NiCl2_166_(icsd_14208)-0.cif",
+          "bytes": 2382,
+          "sha256": "2c1adbe76772f105a37a506fc5af742fc8f00fad3b19c664901a22d0b3c73216"
+        },
+        {
+          "upstream_path": "data/336_Li1.6Ni0.3V0.4Zn0.3Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/336_Li1.6Ni0.3V0.4Zn0.3Cl4/phases/spinel.cif",
+          "bytes": 7454,
+          "sha256": "3c754203c78bf219773808ad28afc52f39c22a7870083aa21753cc3ebf2c93fb"
+        }
+      ]
+    },
+    {
+      "sample_index": 340,
+      "composition": "Li1.5Mg0.6In0.3Zr0.1Cl4",
+      "run_dir": "340_Li1.5Mg0.6In0.3Zr0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/340_Li1.5Mg0.6In0.3Zr0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/340_Li1.5Mg0.6In0.3Zr0.1Cl4/pattern.xrdml",
+          "bytes": 39045,
+          "sha256": "37a43fa5c7701b30439183a210fb0b77578c0ab11e324ae582b5e5105a8ebd65"
+        },
+        {
+          "upstream_path": "data/340_Li1.5Mg0.6In0.3Zr0.1Cl4/phases/Li5.32Zr0.58In1.38Cl12_12_(icsd_122398)-None.cif",
+          "relative_path": "alab_gpss_refit/340_Li1.5Mg0.6In0.3Zr0.1Cl4/phases/Li5.32Zr0.58In1.38Cl12_12_(icsd_122398)-None.cif",
+          "bytes": 2249,
+          "sha256": "8cb36ebfd732672075d72d991cb9987619fd42e89b5cd8e118dc3c2f34cc3881"
+        },
+        {
+          "upstream_path": "data/340_Li1.5Mg0.6In0.3Zr0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/340_Li1.5Mg0.6In0.3Zr0.1Cl4/phases/spinel.cif",
+          "bytes": 7619,
+          "sha256": "346a6725abef43532f4ca7203f2d89ab59e869ed54e7786d3989a05a425bba52"
+        }
+      ]
+    },
+    {
+      "sample_index": 344,
+      "composition": "Li1.4Fe0.65Mn0.45Zr0.1Cl4",
+      "run_dir": "344_Li1.4Fe0.65Mn0.45Zr0.1Cl4",
+      "files": [
+        {
+          "upstream_path": "data/344_Li1.4Fe0.65Mn0.45Zr0.1Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/344_Li1.4Fe0.65Mn0.45Zr0.1Cl4/pattern.xrdml",
+          "bytes": 44726,
+          "sha256": "914ea1c4f787452b0469ffe465949c440a9b158361d342be522f87f290a5d1d4"
+        },
+        {
+          "upstream_path": "data/344_Li1.4Fe0.65Mn0.45Zr0.1Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/344_Li1.4Fe0.65Mn0.45Zr0.1Cl4/phases/spinel.cif",
+          "bytes": 7537,
+          "sha256": "09aebceaadc56f2871256b504566fd26478d7d74769f03597fd9a1b373362aaf"
+        }
+      ]
+    },
+    {
+      "sample_index": 348,
+      "composition": "Li1.4Fe0.2Mg0.6Ta0.2Cl4",
+      "run_dir": "348_Li1.4Fe0.2Mg0.6Ta0.2Cl4",
+      "files": [
+        {
+          "upstream_path": "data/348_Li1.4Fe0.2Mg0.6Ta0.2Cl4/pattern.xrdml",
+          "relative_path": "alab_gpss_refit/348_Li1.4Fe0.2Mg0.6Ta0.2Cl4/pattern.xrdml",
+          "bytes": 40543,
+          "sha256": "70f31f37603fece9625e88794baa1015b2232948b3a4c93815b71828f6a7cca9"
+        },
+        {
+          "upstream_path": "data/348_Li1.4Fe0.2Mg0.6Ta0.2Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "relative_path": "alab_gpss_refit/348_Li1.4Fe0.2Mg0.6Ta0.2Cl4/phases/Li6FeCl8_225_(icsd_73217)-31.cif",
+          "bytes": 5659,
+          "sha256": "8d55624499811d7a4cdbb1c8e22fa340127231d7e0172c7d63c4b94fc7300d68"
+        },
+        {
+          "upstream_path": "data/348_Li1.4Fe0.2Mg0.6Ta0.2Cl4/phases/spinel.cif",
+          "relative_path": "alab_gpss_refit/348_Li1.4Fe0.2Mg0.6Ta0.2Cl4/phases/spinel.cif",
+          "bytes": 7457,
+          "sha256": "949f27f1ecc1b3323b2c20a92bb8d2b4cb6accb2b9fade000642cef627fabfed"
+        }
+      ]
+    }
+  ]
+}
