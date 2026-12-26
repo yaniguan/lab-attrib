@@ -47,6 +47,8 @@ import argparse
 from collections import defaultdict
 from dataclasses import dataclass
 import hashlib
+import http.client
+import urllib.error
 import json
 import math
 import random
@@ -768,6 +770,83 @@ PINNED_REAL_SPECTRA_ASSETS: tuple[PinnedSpectralAsset, ...] = (
 )
 
 
+# COD serves each CIF with expanded Subversion keywords (`#$Date`, `#$Revision`, `#$URL`).
+# The `$Date$` expansion depends on the mirror's locale and time zone (for example
+# "Mon, 06 May 2024" on www.crystallography.net and "Mon 06 de May de 2024" on
+# qiserver.ugr.es), and the Vilnius host intermittently drops TLS connections. The
+# pinned byte hashes below therefore no longer match every copy COD serves, so COD
+# CIFs are also accepted when their content, ignoring those three keyword lines,
+# matches the pinned canonical digest. The crystal data itself is still pinned.
+COD_CIF_PRIMARY_PREFIX = "https://www.crystallography.net/cod/"
+COD_CIF_MIRROR_PREFIXES: tuple[str, ...] = (
+    "https://qiserver.ugr.es/cod/",
+)
+COD_KEYWORD_PREFIXES: tuple[bytes, ...] = (b"#$Date", b"#$Revision", b"#$URL")
+COD_CANONICAL_SHA256: dict[str, str] = {
+    "cod_quartz_cif": "9730ce62a69f50b58c9c58a6dcfed2026f3527f5f9a5e843227fd461de9df43e",
+    "cod_calcite_cif": "85f1f13c8d08d6052d06d0900026675478c98d86246cfa2920e05d5c9394a413",
+    "cod_aragonite_cif": "df607c08c8859ae307ee06ee6a1b35f47e11cfd12d2a1bf8dd0699adeb7d55ea",
+    "cod_anatase_cif": "9ecd639ee82a3757be7f09120c36f0b7d54bb253be4f3f87879c3616fc78ee34",
+    "cod_rutile_cif": "60fec9ea7fb6fb2f169f800eec7c125dbead68688f9c78ed7d43e3eb7973326b",
+    "cod_halite_cif": "4f736725cbbb77b3f44c6f6b23865f013c1dd7179cc723341aa1962d8884c2ca",
+    "cod_zincite_cif": "e639ca0b52cce709cb3251c0e98bb1a59e511631721311174ebe6484257150ad",
+    "cod_baddeleyite_cif": "21142462ad8da94bb9594662f14d518a1b10289d489723161f5b5d42c4291a46",
+    "cod_zabuyelite_cif": "e846a7109854c80861c708a0917e078282cc1e7b7e5593b29a24bc5d7b18ba52",
+    "cod_shcherbinaite_cif": "416c5448427cfecda8cc30b677cbe093df1c9785a7972cb9f7936976bd408a71",
+    "cod_bixbyite_in2o3_cif": "ba1bfa97e05e13e87e9583bd9c6548629fc972882eb81223b9b9f6222ef2fa2e",
+    "cod_bunsenite_nio_cif": "e0426337e5f841b4da0b3836136349d4cec23160c4eeb4991fddddf8d07f20fe",
+}
+
+
+def canonical_cod_cif_bytes(raw: bytes) -> bytes:
+    """Return CIF bytes without the expanded Subversion keyword lines, with LF line ends."""
+    lines = raw.replace(b"\r\n", b"\n").split(b"\n")
+    return b"\n".join(line for line in lines if not line.startswith(COD_KEYWORD_PREFIXES))
+
+
+def pinned_asset_matches(asset: PinnedSpectralAsset, raw: bytes) -> bool:
+    """Return True when bytes match the pinned SHA-256, or the canonical COD digest for COD CIFs."""
+    if hashlib.sha256(raw).hexdigest() == asset.sha256:
+        return True
+    canonical = COD_CANONICAL_SHA256.get(asset.asset_id)
+    if canonical is None or not asset.url.startswith(COD_CIF_PRIMARY_PREFIX):
+        return False
+    return hashlib.sha256(canonical_cod_cif_bytes(raw)).hexdigest() == canonical
+
+
+def pinned_asset_urls(asset: PinnedSpectralAsset) -> list[str]:
+    """Return the download URLs to try in order, adding COD mirrors for COD CIFs."""
+    urls = [asset.url]
+    if asset.url.startswith(COD_CIF_PRIMARY_PREFIX):
+        suffix = asset.url[len(COD_CIF_PRIMARY_PREFIX):]
+        urls.extend(prefix + suffix for prefix in COD_CIF_MIRROR_PREFIXES)
+    return urls
+
+
+def download_pinned_asset(asset: PinnedSpectralAsset, *, timeout_sec: float = 30.0) -> bytes:
+    """Download one pinned asset, falling back to COD mirrors, and verify it."""
+    headers = {"User-Agent": USER_AGENT}
+    if asset.byte_range is not None:
+        headers["Range"] = asset.byte_range
+    errors: list[str] = []
+    for url in pinned_asset_urls(asset):
+        try:
+            req = urllib.request.Request(url, headers=headers)
+            with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
+                raw = resp.read()
+        except (urllib.error.URLError, OSError, http.client.HTTPException) as exc:
+            errors.append(f"{url}: {exc}")
+            continue
+        if pinned_asset_matches(asset, raw):
+            return raw
+        errors.append(
+            f"{url}: SHA-256 mismatch (expected {asset.sha256}, got {hashlib.sha256(raw).hexdigest()})"
+        )
+    raise MissingOrCorruptedSpectraError(
+        f"Could not fetch verified pinned asset {asset.asset_id}: " + "; ".join(errors)
+    )
+
+
 class MissingOrCorruptedSpectraError(RuntimeError):
     """Raised when `--offline` is requested without SHA-256-verified cached real spectra."""
 
@@ -813,7 +892,7 @@ def ensure_pinned_assets(
         dest = data_dir / asset.relative_path
         if dest.is_file():
             actual_sha = _sha256_file(dest)
-            if actual_sha == asset.sha256:
+            if pinned_asset_matches(asset, dest.read_bytes()):
                 manifest_rows.append(
                     {
                         "asset_id": asset.asset_id,
@@ -838,18 +917,8 @@ def ensure_pinned_assets(
             continue
 
         dest.parent.mkdir(parents=True, exist_ok=True)
-        headers = {"User-Agent": USER_AGENT}
-        if asset.byte_range is not None:
-            headers["Range"] = asset.byte_range
-        req = urllib.request.Request(asset.url, headers=headers)
-        with urllib.request.urlopen(req, timeout=timeout_sec) as resp:
-            raw = resp.read()
+        raw = download_pinned_asset(asset, timeout_sec=timeout_sec)
         actual_sha = hashlib.sha256(raw).hexdigest()
-        if actual_sha != asset.sha256:
-            raise MissingOrCorruptedSpectraError(
-                f"Downloaded asset {asset.asset_id} failed SHA-256 verification: "
-                f"expected {asset.sha256}, got {actual_sha}"
-            )
         dest.write_bytes(raw)
         manifest_rows.append(
             {
