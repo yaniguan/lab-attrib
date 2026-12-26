@@ -990,6 +990,44 @@ def _build_vegard_fd3m_spinel_cif(formula: str, template_cif_text: str) -> str:
 # Suite 1: Real Ceder Group `A-Lab GPSS` Solid-State Synthesis `.xrdml` Scans
 # ---------------------------------------------------------------------------
 
+ALAB_TWO_THETA_GRID: list[float] = [28.0 + 0.05 * i for i in range(761)]
+ALAB_FRONTIER_FIT_KWARGS: dict[str, Any] = {
+    "max_peak_shift_deg": 0.55,
+    "max_precursor_shift_deg": 0.12,
+    "broadening_fwhm_candidates": (0.0, 0.14, 0.28, 0.45),
+    "pseudo_voigt_eta": 0.50,
+    "background_poly_degree": 3,
+    "min_hit_amplitude": 0.20,
+    "noise_sigma": 0.025,
+}
+
+
+def _max_normalized(ys: Sequence[float]) -> list[float]:
+    peak = max(ys) or 1.0
+    return [v / peak for v in ys]
+
+
+def load_alab_scan_normalized(path: Path, grid: Sequence[float]) -> list[float]:
+    """Resample an A-Lab `.xrdml` scan onto `grid`, strip the rolling baseline, max-normalize."""
+    obs_rec = load_xy_diffractogram(path, resample_grid=list(grid))
+    return _max_normalized(_strip_rolling_baseline(obs_rec.intensities, window_half=50))
+
+
+def fit_alab_scan_frontier(
+    obs_normed: Sequence[float],
+    precursor_ys: Sequence[Sequence[float]],
+    target_y: Sequence[float],
+    grid: Sequence[float],
+) -> Any:
+    """Shift-tolerant Pseudo-Voigt L1-NNLS fit used for every A-Lab `.xrdml` scan."""
+    return deconvolve_frontier_spectrum(
+        list(obs_normed),
+        [list(p) for p in precursor_ys],
+        list(target_y),
+        two_theta_grid=list(grid),
+        **ALAB_FRONTIER_FIT_KWARGS,
+    )
+
 
 def run_alab_gpss_suite(data_dir: Path) -> dict[str, Any]:
     """Evaluate 8 real A-Lab GPSS `.xrdml` scans under equal rules + 352-run calibrated summary."""
@@ -1008,7 +1046,7 @@ def run_alab_gpss_suite(data_dir: Path) -> dict[str, Any]:
         1 for r in summary_records if r["attribution"]["outcome"] == "AMBIGUOUS_CHARACTERIZATION"
     )
 
-    grid = [28.0 + 0.05 * i for i in range(761)]
+    grid = list(ALAB_TWO_THETA_GRID)
 
     licl_ref = load_cif_diffractogram(alab_dir / "LiCl_225.cif", grid=grid, fwhm_deg=0.22)
     mncl2_ref = load_cif_diffractogram(alab_dir / "MnCl2_166.cif", grid=grid, fwhm_deg=0.22)
@@ -1075,17 +1113,9 @@ def run_alab_gpss_suite(data_dir: Path) -> dict[str, Any]:
             bucket[2] += 1
 
     for sidx, sid, fname, targ_rec, cif_src, prec_recs, is_clean_hit, gt_spinel in scan_specs:
-        obs_rec = load_xy_diffractogram(alab_dir / fname, resample_grid=grid)
-        obs_clean = _strip_rolling_baseline(obs_rec.intensities, window_half=50)
-        obs_max = max(obs_clean) or 1.0
-        obs_normed = [v / obs_max for v in obs_clean]
-
-        targ_max = max(targ_rec.intensities) or 1.0
-        targ_y = [v / targ_max for v in targ_rec.intensities]
-        prec_ys = []
-        for p in prec_recs:
-            pm = max(p.intensities) or 1.0
-            prec_ys.append([v / pm for v in p.intensities])
+        obs_normed = load_alab_scan_normalized(alab_dir / fname, grid)
+        targ_y = _max_normalized(targ_rec.intensities)
+        prec_ys = [_max_normalized(p.intensities) for p in prec_recs]
 
         # 1. Naive shifted-window cosine matcher (fixed NAIVE_BINARY_TARGET_COSINE_THRESHOLD = 0.50)
         best_naive_cos = 0.0
@@ -1119,19 +1149,7 @@ def run_alab_gpss_suite(data_dir: Path) -> dict[str, Any]:
         rigid_rwps.append(rigid_res.spectral_residual_permille)
 
         # 3. Shift-Tolerant Pseudo-Voigt L1-NNLS (`fit_method="stick_nnls"`)
-        front_res = deconvolve_frontier_spectrum(
-            obs_normed,
-            prec_ys,
-            targ_y,
-            two_theta_grid=grid,
-            max_peak_shift_deg=0.55,
-            max_precursor_shift_deg=0.12,
-            broadening_fwhm_candidates=(0.0, 0.14, 0.28, 0.45),
-            pseudo_voigt_eta=0.50,
-            background_poly_degree=3,
-            min_hit_amplitude=0.20,
-            noise_sigma=0.025,
-        )
+        front_res = fit_alab_scan_frontier(obs_normed, prec_ys, targ_y, grid)
         front_diag = diagnose_assay(
             front_res.to_assay_telemetry(fit_method=SpectralFitMethod.STICK_NNLS)
         )

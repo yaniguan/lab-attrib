@@ -1,0 +1,1547 @@
+{
+  "issue": 27,
+  "benchmark": "alab_independent_refit",
+  "upstream": {
+    "repository": "CederGroupHub/alab_gpss_public",
+    "commit": "1be61e7751553d6725d9bd1825dabf7ced186101",
+    "spdx_license": "CC-BY-4.0"
+  },
+  "selection_rule": "sample_index % 4 == 0",
+  "n_selected": 88,
+  "decision_rule": "diagnose_assay(fit_method='stick_nnls') == CERTIFIED_POSITIVE on fit_alab_scan_frontier",
+  "label_source": "Rietveld target_weight_fraction >= 0.50 from dataset.json",
+  "label_independent_of_gate": true,
+  "dictionary_rule": "LiCl_225.cif plus every non-spinel CIF in the run's upstream phases/ directory",
+  "dictionary_note": "The phases/ CIFs come from the upstream phase search, so the dictionary knows which phases were considered; the fit never reads the Rietveld weight fractions.",
+  "assets": {
+    "verified": true,
+    "detail": "259 pinned asset(s) SHA-256 verified"
+  },
+  "status": "evaluated",
+  "metrics": {
+    "n_scans": 88,
+    "n_label_positive": 80,
+    "n_label_negative": 8,
+    "tp": 7,
+    "fp": 0,
+    "fn": 73,
+    "tn": 8,
+    "precision_pct": 100.0,
+    "precision_wilson_95_ci_pct": [
+      64.57,
+      100.0
+    ],
+    "recall_pct": 8.75,
+    "recall_wilson_95_ci_pct": [
+      4.3,
+      16.98
+    ],
+    "false_discovery_rate_pct": 0.0
+  },
+  "outcome_counts": {
+    "AMBIGUOUS_CHARACTERIZATION": 81,
+    "CERTIFIED_POSITIVE": 7
+  },
+  "n_own_spinel_cif": 78,
+  "cases": [
+    {
+      "sample_index": 0,
+      "composition": "Li2MgCl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9616,
+      "label": true,
+      "frontier_rwp_permille": 126,
+      "frontier_precursor_overlap_permille": 102,
+      "frontier_target_signal_present": true,
+      "outcome": "CERTIFIED_POSITIVE",
+      "call": true
+    },
+    {
+      "sample_index": 4,
+      "composition": "Li2Co0.5Zn0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 402,
+      "frontier_precursor_overlap_permille": 496,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 8,
+      "composition": "Li2ZnCl4",
+      "target_cif_source": "composition_vegard_fd3m_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li2ZnCl4_62_(icsd_73222)-2.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.0,
+      "label": false,
+      "frontier_rwp_permille": 236,
+      "frontier_precursor_overlap_permille": 552,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 12,
+      "composition": "Li1.6Mn0.8Zr0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 274,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 16,
+      "composition": "Li1.4Mn0.8Nb0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9456,
+      "label": true,
+      "frontier_rwp_permille": 299,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 20,
+      "composition": "Li1.8Fe0.8In0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8558,
+      "label": true,
+      "frontier_rwp_permille": 258,
+      "frontier_precursor_overlap_permille": 122,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 24,
+      "composition": "Li1.4Mn0.8Ta0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9103,
+      "label": true,
+      "frontier_rwp_permille": 334,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 28,
+      "composition": "Li2FeCl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 334,
+      "frontier_precursor_overlap_permille": 158,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 32,
+      "composition": "Li2Fe0.8Mn0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 218,
+      "frontier_precursor_overlap_permille": 185,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 36,
+      "composition": "Li1.5Fe0.5V0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3.66Fe2.17Cl8_65_(icsd_73950)-None.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8673,
+      "label": true,
+      "frontier_rwp_permille": 450,
+      "frontier_precursor_overlap_permille": 730,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 40,
+      "composition": "Li1.5Fe0.5Cr0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "CrCl3.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 385,
+      "frontier_precursor_overlap_permille": 593,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 44,
+      "composition": "Li1.5Fe0.5Y0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "FeCl2_166_(icsd_27810)-0.cif",
+        "Li3YCl6_164_(icsd_29968)-None.cif",
+        "Li6FeCl8_225_(icsd_73217)-31.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.3153,
+      "label": false,
+      "frontier_rwp_permille": 435,
+      "frontier_precursor_overlap_permille": 314,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 48,
+      "composition": "Li1.4Cr0.6Fe0.2Ta0.2Cl4",
+      "target_cif_source": "composition_vegard_fd3m_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li2CrCl4_12_(icsd_403035)-50.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.0,
+      "label": false,
+      "frontier_rwp_permille": 500,
+      "frontier_precursor_overlap_permille": 488,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 52,
+      "composition": "Li1.6Co0.4Cr0.4Zn0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 327,
+      "frontier_precursor_overlap_permille": 477,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 56,
+      "composition": "Li1.4Ca0.6Co0.2Ta0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "CaCl2_58_(icsd_246416)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.6228,
+      "label": true,
+      "frontier_rwp_permille": 302,
+      "frontier_precursor_overlap_permille": 705,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 60,
+      "composition": "Li1.8Bi0.2Ca0.2Mg0.6Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "CaCl2.cif",
+        "MgCl2_166_(icsd_26157)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 438,
+      "frontier_precursor_overlap_permille": 85,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 64,
+      "composition": "Li1.6Fe0.8Mn0.4Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 219,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 68,
+      "composition": "Li1.6Fe0.9Sc0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 237,
+      "frontier_precursor_overlap_permille": 409,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 72,
+      "composition": "Li2CrCl4",
+      "target_cif_source": "composition_vegard_fd3m_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "CrCl2_58_(icsd_192942)-70.cif",
+        "Li2CrCl4_12_(icsd_403035)-50.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.0,
+      "label": false,
+      "frontier_rwp_permille": 237,
+      "frontier_precursor_overlap_permille": 487,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 76,
+      "composition": "Li1.4Co0.8Ta0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 405,
+      "frontier_precursor_overlap_permille": 699,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 80,
+      "composition": "Li1.6Mn0.8Zr0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 310,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 84,
+      "composition": "Li1.5Mg0.5Sc0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3ScCl6_12_(icsd_50153)-None.cif",
+        "ScCl3_148_(icsd_38235)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8909,
+      "label": true,
+      "frontier_rwp_permille": 241,
+      "frontier_precursor_overlap_permille": 28,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 88,
+      "composition": "Li2Co0.9Zn0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li6CoCl8_225_(icsd_202401)-31.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 471,
+      "frontier_precursor_overlap_permille": 603,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 92,
+      "composition": "Li1.55Fe0.85Ta0.15Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 181,
+      "frontier_precursor_overlap_permille": 277,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 96,
+      "composition": "Li1.6Mn0.6Sc0.4Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 269,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 100,
+      "composition": "Li1.5Mn0.5Sc0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3ScCl6_12_(icsd_50153)-None.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9754,
+      "label": true,
+      "frontier_rwp_permille": 251,
+      "frontier_precursor_overlap_permille": 172,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 104,
+      "composition": "Li1.85Fe0.85V0.15Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9117,
+      "label": true,
+      "frontier_rwp_permille": 321,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 108,
+      "composition": "Li2MnCl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "MnCl2_166_(icsd_33752)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.85,
+      "label": true,
+      "frontier_rwp_permille": 234,
+      "frontier_precursor_overlap_permille": 376,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 112,
+      "composition": "Li1.8Fe0.9Mn0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 134,
+      "frontier_precursor_overlap_permille": 91,
+      "frontier_target_signal_present": true,
+      "outcome": "CERTIFIED_POSITIVE",
+      "call": true
+    },
+    {
+      "sample_index": 116,
+      "composition": "Li1.6In0.1Mn0.8Ta0.1Cl4",
+      "target_cif_source": "composition_vegard_fd3m_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li6In2.12Cl12_12_(icsd_17638)-None.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 467,
+      "frontier_precursor_overlap_permille": 429,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 120,
+      "composition": "Li1.6Hf0.2Zn0.8Cl4",
+      "target_cif_source": "composition_vegard_fd3m_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li2ZnCl4_62_(icsd_73222)-2.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.0,
+      "label": false,
+      "frontier_rwp_permille": 222,
+      "frontier_precursor_overlap_permille": 452,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 124,
+      "composition": "Li1.8Fe0.8Cr0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 332,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 128,
+      "composition": "Li1.8Mn0.8Cr0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8042,
+      "label": true,
+      "frontier_rwp_permille": 282,
+      "frontier_precursor_overlap_permille": 21,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 132,
+      "composition": "Li1.6Fe0.8Co0.4Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "FeCl2_164_(icsd_64831)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.954,
+      "label": true,
+      "frontier_rwp_permille": 338,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 136,
+      "composition": "Li1.65Mn0.85In0.05Ta0.10Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 292,
+      "frontier_precursor_overlap_permille": 39,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 140,
+      "composition": "Li1.5Mn0.7Y0.2Ta0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3YCl6_164_(icsd_29967)-None.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.7481,
+      "label": true,
+      "frontier_rwp_permille": 280,
+      "frontier_precursor_overlap_permille": 45,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 144,
+      "composition": "Li1.8Mg0.6Fe0.2Y0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3YCl6_164_(icsd_29969)-None.cif",
+        "Li6FeCl8_225_(icsd_73217)-31.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9005,
+      "label": true,
+      "frontier_rwp_permille": 206,
+      "frontier_precursor_overlap_permille": 14,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 148,
+      "composition": "Li2Fe0.5Zn0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li6FeCl8_225_(icsd_73217)-31.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 306,
+      "frontier_precursor_overlap_permille": 160,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 152,
+      "composition": "Li2Zn0.5Mg0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li2ZnCl4_62_(icsd_73222)-2.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.5995,
+      "label": true,
+      "frontier_rwp_permille": 420,
+      "frontier_precursor_overlap_permille": 67,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 156,
+      "composition": "Li1.6Mn0.875Zr0.05V0.15Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 230,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 160,
+      "composition": "Li1.5Mg0.55Mn0.15Y0.2Nb0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3YCl6_164_(icsd_29969)-None.cif",
+        "MgCl2_166_(icsd_26157)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8002,
+      "label": true,
+      "frontier_rwp_permille": 232,
+      "frontier_precursor_overlap_permille": 11,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 164,
+      "composition": "Li1.75Mn0.80V0.15Hf0.05Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "MnCl2.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 200,
+      "frontier_precursor_overlap_permille": 90,
+      "frontier_target_signal_present": true,
+      "outcome": "CERTIFIED_POSITIVE",
+      "call": true
+    },
+    {
+      "sample_index": 168,
+      "composition": "Li1.45Mn0.45Sc0.55Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "MnCl2_166_(icsd_33752)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8998,
+      "label": true,
+      "frontier_rwp_permille": 199,
+      "frontier_precursor_overlap_permille": 119,
+      "frontier_target_signal_present": true,
+      "outcome": "CERTIFIED_POSITIVE",
+      "call": true
+    },
+    {
+      "sample_index": 172,
+      "composition": "Li1.8Mn0.7Sn0.4Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8591,
+      "label": true,
+      "frontier_rwp_permille": 400,
+      "frontier_precursor_overlap_permille": 4,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 176,
+      "composition": "Li1.5Mn0.4Ni0.3V0.2Ta0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl_225_(icsd_26909)-0.cif",
+        "MnCl2_166_(icsd_33752)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.7675,
+      "label": true,
+      "frontier_rwp_permille": 210,
+      "frontier_precursor_overlap_permille": 375,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 180,
+      "composition": "Li1.5Mn0.5Sc0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li6.02Sc2Cl12_12_(icsd_18229)-None.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 237,
+      "frontier_precursor_overlap_permille": 329,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 184,
+      "composition": "Li1.4Fe0.8Ta0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 243,
+      "frontier_precursor_overlap_permille": 97,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 188,
+      "composition": "Li1.95Fe0.95Bi0.05Cl4",
+      "target_cif_source": "composition_vegard_fd3m_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li2FeCl4_227_(icsd_73951)-None.cif",
+        "Li6FeCl8_225_(icsd_73217)-31.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 288,
+      "frontier_precursor_overlap_permille": 199,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 192,
+      "composition": "Li1.4Mg0.4Y0.6Cl4",
+      "target_cif_source": "composition_vegard_fd3m_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3YCl6_164_(icsd_29966)-None.cif",
+        "MgCl2_164_(icsd_17063)-1.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.0,
+      "label": false,
+      "frontier_rwp_permille": 309,
+      "frontier_precursor_overlap_permille": 271,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 196,
+      "composition": "Li1.5Mn0.5Y0.25In0.25Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 244,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 200,
+      "composition": "Li1.8Fe0.6Mn0.2Y0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3YCl6_164_(icsd_29962)-None.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8573,
+      "label": true,
+      "frontier_rwp_permille": 210,
+      "frontier_precursor_overlap_permille": 11,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 204,
+      "composition": "Li1.4Fe0.8Mn0.3Zr0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9419,
+      "label": true,
+      "frontier_rwp_permille": 204,
+      "frontier_precursor_overlap_permille": 27,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 208,
+      "composition": "Li1.65Fe0.95V0.15Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 286,
+      "frontier_precursor_overlap_permille": 275,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 212,
+      "composition": "Li1.4Mg0.6Mn0.15Hf0.15Nb0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li2MgCl4_227_(icsd_74957)-None.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8534,
+      "label": true,
+      "frontier_rwp_permille": 134,
+      "frontier_precursor_overlap_permille": 798,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 216,
+      "composition": "Li1.6Fe0.9Y0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 235,
+      "frontier_precursor_overlap_permille": 88,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 220,
+      "composition": "Li1.5Co0.5Cr0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li2CrCl4_12_(icsd_403035)-50.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 344,
+      "frontier_precursor_overlap_permille": 700,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 224,
+      "composition": "Li2Zn0.5Mn0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li2ZnCl4_227_(icsd_202743)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.821,
+      "label": true,
+      "frontier_rwp_permille": 262,
+      "frontier_precursor_overlap_permille": 107,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 228,
+      "composition": "Li1.8Fe0.55Zn0.55Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li2ZnCl4_62_(icsd_73222)-2.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8617,
+      "label": true,
+      "frontier_rwp_permille": 301,
+      "frontier_precursor_overlap_permille": 184,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 232,
+      "composition": "Li1.5Mg0.3Ni0.2Y0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3YCl6_164_(icsd_29966)-None.cif",
+        "NiCl2_166_(icsd_14208)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.2375,
+      "label": false,
+      "frontier_rwp_permille": 254,
+      "frontier_precursor_overlap_permille": 135,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 236,
+      "composition": "Li2Co0.5Zn0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li6CoCl8_225_(icsd_202401)-31.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 435,
+      "frontier_precursor_overlap_permille": 159,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 240,
+      "composition": "Li1.875Mg0.7Y0.2Nb0.025Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3YCl6.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.7782,
+      "label": true,
+      "frontier_rwp_permille": 275,
+      "frontier_precursor_overlap_permille": 143,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 244,
+      "composition": "Li1.5Mn0.5Bi0.3V0.2Cl4",
+      "target_cif_source": "composition_vegard_fd3m_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li10.352V9.648Cl32_216_(icsd_50006)-None.cif",
+        "Li12.8Mn9.6Cl32_227_(icsd_74872)-None.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.0,
+      "label": false,
+      "frontier_rwp_permille": 245,
+      "frontier_precursor_overlap_permille": 716,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 248,
+      "composition": "Li1.7Fe0.7Zr0.2Cu0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 330,
+      "frontier_precursor_overlap_permille": 512,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 252,
+      "composition": "Li1.65Co0.75Cu0.10Nb0.15Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 441,
+      "frontier_precursor_overlap_permille": 720,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 256,
+      "composition": "Li1.6Fe0.6In0.4Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 232,
+      "frontier_precursor_overlap_permille": 165,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 260,
+      "composition": "Li1.6Ni0.6V0.4Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li10.352V9.648Cl32_216_(icsd_50006)-None.cif",
+        "LiCl_225_(icsd_26909)-0.cif",
+        "NiCl2.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9043,
+      "label": true,
+      "frontier_rwp_permille": 329,
+      "frontier_precursor_overlap_permille": 731,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 264,
+      "composition": "Li1.8Co0.4Fe0.4Sc0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 285,
+      "frontier_precursor_overlap_permille": 420,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 268,
+      "composition": "Li1.4Fe0.8Mn0.3Zr0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 173,
+      "frontier_precursor_overlap_permille": 107,
+      "frontier_target_signal_present": true,
+      "outcome": "CERTIFIED_POSITIVE",
+      "call": true
+    },
+    {
+      "sample_index": 272,
+      "composition": "Li1.6Ni0.6Y0.2In0.2Cl4",
+      "target_cif_source": "composition_vegard_fd3m_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li6In2.12Cl12_12_(icsd_17638)-None.cif",
+        "LiCl_225_(icsd_26909)-0.cif",
+        "NiCl2_166_(icsd_14208)-0.cif",
+        "YCl3_12_(icsd_15684)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.7651,
+      "label": true,
+      "frontier_rwp_permille": 312,
+      "frontier_precursor_overlap_permille": 415,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 276,
+      "composition": "Li1.6Mn0.8V0.1Nb0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li10.352V9.648Cl32_216_(icsd_50006)-None.cif",
+        "LiCl_225_(icsd_26909)-0.cif",
+        "NbCl5_14_(icsd_66537)-1.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9356,
+      "label": true,
+      "frontier_rwp_permille": 240,
+      "frontier_precursor_overlap_permille": 36,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 280,
+      "composition": "Li1.4Mg0.6Bi0.2Zr0.2Cl4",
+      "target_cif_source": "composition_vegard_fd3m_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li13.52Mg9.28Cl32_227_(icsd_409001)-None.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.6737,
+      "label": true,
+      "frontier_rwp_permille": 275,
+      "frontier_precursor_overlap_permille": 817,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 284,
+      "composition": "Li1.7Fe0.62Sn0.2Ta0.06Y0.12Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8677,
+      "label": true,
+      "frontier_rwp_permille": 242,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 288,
+      "composition": "Li1.5V0.2Mn0.2In0.1Fe0.6Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li2FeCl4_74_(icsd_202519)-21.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9631,
+      "label": true,
+      "frontier_rwp_permille": 191,
+      "frontier_precursor_overlap_permille": 159,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 292,
+      "composition": "Li1.4Hf0.1Mg0.3Fe0.5Mn0.3Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "FeCl2.cif",
+        "Li6FeCl8_225_(icsd_73217)-31.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 170,
+      "frontier_precursor_overlap_permille": 214,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 296,
+      "composition": "Li1.7Fe0.8V0.1Hf0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 240,
+      "frontier_precursor_overlap_permille": 178,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 300,
+      "composition": "Li1.8Mg0.1Fe0.1Ta0.1Y0.1Mn0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9471,
+      "label": true,
+      "frontier_rwp_permille": 231,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 304,
+      "composition": "Li1.5Co0.2Nb0.1Mn0.4Cu0.1Y0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3YCl6_164_(icsd_29968)-None.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8198,
+      "label": true,
+      "frontier_rwp_permille": 179,
+      "frontier_precursor_overlap_permille": 21,
+      "frontier_target_signal_present": true,
+      "outcome": "CERTIFIED_POSITIVE",
+      "call": true
+    },
+    {
+      "sample_index": 308,
+      "composition": "Li1.8Bi0.2Mg0.8Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 393,
+      "frontier_precursor_overlap_permille": 127,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 312,
+      "composition": "Li1.6Mg0.6Y0.4Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3YCl6.cif",
+        "MgCl2_166_(icsd_26157)-0.cif",
+        "YCl3.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 281,
+      "frontier_precursor_overlap_permille": 223,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 316,
+      "composition": "Li1.6Ta0.1V0.1Fe0.1Mn0.4Mg0.3Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "LiCl_225_(icsd_26909)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9378,
+      "label": true,
+      "frontier_rwp_permille": 152,
+      "frontier_precursor_overlap_permille": 28,
+      "frontier_target_signal_present": true,
+      "outcome": "CERTIFIED_POSITIVE",
+      "call": true
+    },
+    {
+      "sample_index": 320,
+      "composition": "Li1.4Fe1.1Zr0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 246,
+      "frontier_precursor_overlap_permille": 183,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 324,
+      "composition": "Li1.5Mn0.25Fe0.25Y0.25In0.25Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li3YCl6_164_(icsd_29965)-None.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8134,
+      "label": true,
+      "frontier_rwp_permille": 265,
+      "frontier_precursor_overlap_permille": 28,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 328,
+      "composition": "Li1.4Co0.1Mg0.4Hf0.1Fe0.2Zr0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9898,
+      "label": true,
+      "frontier_rwp_permille": 265,
+      "frontier_precursor_overlap_permille": 375,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 332,
+      "composition": "Li1.4Mg0.2Cu0.1In0.2Fe0.2Mn0.5Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li6In2.12Cl12_12_(icsd_17638)-None.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.8114,
+      "label": true,
+      "frontier_rwp_permille": 273,
+      "frontier_precursor_overlap_permille": 49,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 336,
+      "composition": "Li1.6Ni0.3V0.4Zn0.3Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li6VCl8_225_(icsd_100834)-0.cif",
+        "NiCl2_166_(icsd_14208)-0.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 0.9362,
+      "label": true,
+      "frontier_rwp_permille": 252,
+      "frontier_precursor_overlap_permille": 729,
+      "frontier_target_signal_present": false,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 340,
+      "composition": "Li1.5Mg0.6In0.3Zr0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li5.32Zr0.58In1.38Cl12_12_(icsd_122398)-None.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 441,
+      "frontier_precursor_overlap_permille": 132,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 344,
+      "composition": "Li1.4Fe0.65Mn0.45Zr0.1Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 217,
+      "frontier_precursor_overlap_permille": 0,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    },
+    {
+      "sample_index": 348,
+      "composition": "Li1.4Fe0.2Mg0.6Ta0.2Cl4",
+      "target_cif_source": "sample_own_spinel_cif",
+      "dictionary": [
+        "LiCl_225.cif",
+        "Li6FeCl8_225_(icsd_73217)-31.cif"
+      ],
+      "dictionary_cifs_skipped": [],
+      "rietveld_target_weight_fraction": 1.0,
+      "label": true,
+      "frontier_rwp_permille": 289,
+      "frontier_precursor_overlap_permille": 168,
+      "frontier_target_signal_present": true,
+      "outcome": "AMBIGUOUS_CHARACTERIZATION",
+      "call": false
+    }
+  ],
+  "elapsed_seconds": 37.6
+}

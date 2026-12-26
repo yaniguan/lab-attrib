@@ -310,6 +310,34 @@ def test_alab_gpss_summary_parser_routes_spinel_runs() -> None:
     assert cal_summary["all_352_outcomes"]["CERTIFIED_NEGATIVE"] >= 1
     assert cal_summary["all_352_outcomes"]["CERTIFIED_POSITIVE"] >= 1
 
+    # The Rietveld split label is the gate input itself, so the split reports coverage only and
+    # carries no precision / FDR / false-positive counter that could never move (issue #27).
+    assert cal_summary["label_independent_of_gate"] is False
+    assert "target_weight_fraction >= 0.50" in cal_summary["label_source"]
+    for split_name in ("train_split", "held_out_split"):
+        split = cal_summary[split_name]
+        for circular_key in ("precision_pct", "false_discovery_rate_pct", "false_positive"):
+            assert circular_key not in split, (split_name, circular_key)
+        admitted = split["certified_positive"] + split["certified_negative"]
+        assert admitted + split["ambiguous_characterization"] == split["n_runs"]
+        assert split["admitted_fraction_pct"] == round(100.0 * admitted / split["n_runs"], 2)
+        assert (
+            split["certified_positive"] + split["unconfirmed_positive_sent_orthogonal"]
+            == split["n_ground_truth_positive"]
+        )
+
+    # The stick-NNLS refit is the gate-independent route: its call comes from the deconvolver.
+    stick = calibrate_alab_rwp_thresholds(
+        alab_json,
+        stick_nnls_calibration_rwps=[
+            # even rows -> train, odd rows -> held-out
+            ("a", True, 120, 40), ("c", True, 260, 40), ("b", False, 150, 30), ("d", False, 300, 20),
+        ],
+    )["stick_nnls_calibration"]
+    assert stick["label_independent_of_gate"] is True
+    assert stick["train_split"]["fp"] == 1  # (b) is a negative the deconvolver admits
+    assert stick["train_split"]["precision_pct"] == 50.0
+
 
 def test_jcamp_dx_and_csv_raman_parsers_resolve_ambiguous_xrd() -> None:
     # Build compressed JCAMP-DX ##XYDATA=(X++(Y..Y)) spectrum with XFACTOR & YFACTOR
