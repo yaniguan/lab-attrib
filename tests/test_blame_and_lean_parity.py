@@ -873,3 +873,28 @@ def test_entire_repository_contains_strictly_zero_cjk_characters() -> None:
             offending.append(f"{rel} (char {match.group(0)!r} at offset {match.start()})")
     assert checked_count >= 10
     assert offending == [], f"CJK characters found in repository files: {offending}"
+
+
+def test_to_protoir_v1_oracle_certificate() -> None:
+    from lab_attrib.blame import to_protoir_v1_oracle_certificate
+
+    cert_hit = to_protoir_v1_oracle_certificate(
+        _clean_telemetry(target_signal_present=True),
+        claim_id="claim-hit-01",
+    )
+    assert cert_hit["schema"] == "protoir-v1-empirical-oracle/v1"
+    assert cert_hit["stratum"] == "STRATUM_3_EMPIRICAL_ORACLE_BOUNDARY"
+    assert cert_hit["provenance_kind"] == "EMPIRICAL_ORACLE"
+    assert cert_hit["attribution_outcome"] == "CERTIFIED_POSITIVE"
+    assert cert_hit["diagnostic_action"] == "COMMIT_CERTIFIED_HIT"
+    assert cert_hit["admitted_to_memory"] is True
+    assert cert_hit["claim_id"] == "claim-hit-01"
+
+    cert_fault = to_protoir_v1_oracle_certificate(
+        _clean_telemetry(dispense_error_permille=150, aspiration_clean=False),
+        claim_id="claim-fault-02",
+    )
+    assert cert_fault["attribution_outcome"] == "EXECUTION_ARTIFACT"
+    assert cert_fault["diagnostic_action"] == "RETRY_ROBOT"
+    assert cert_fault["admitted_to_memory"] is False
+    assert "DISPENSE_ERROR_EXCEEDED" in cert_fault["violated_execution_clauses"]
