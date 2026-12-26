@@ -70,3 +70,33 @@ jobs:
           python -m pip install -e . pytest
           ./lean/.lake/build/bin/lab-attrib-lean --self-test
           pytest tests/test_blame_and_lean_parity.py -v
+
+  real-receipts:
+    name: real-receipts
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install package and dependencies
+        run: |
+          python -m pip install --upgrade pip
+          pip install -e . numpy
+      - name: Restore pinned real assets
+        id: pinned-cache
+        uses: actions/cache@v4
+        with:
+          path: data/open_datasets/real_benchmark
+          key: pinned-real-assets-${{ hashFiles('scripts/benchmark_real_spectra.py') }}
+      - name: Fetch and verify pinned real assets
+        id: pinned-fetch
+        continue-on-error: true
+        run: python scripts/benchmark_real_spectra.py --no-write
+      - name: Regenerate results receipts and compare with the committed files
+        if: steps.pinned-fetch.outcome == 'success'
+        run: python scripts/check_receipt_drift.py --offline
+      - name: Report skipped receipt check after an upstream fetch failure
+        if: steps.pinned-fetch.outcome != 'success'
+        run: echo "Pinned real assets could not be fetched or verified; receipt drift check skipped."

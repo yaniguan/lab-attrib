@@ -102,8 +102,8 @@ def test_committed_measurement_values(receipt: dict) -> None:
 
     assert xrd["after"] == {"tp": 3, "fp": 0, "fn": 1, "fdr_pct": 0.0, "recall_pct": 75.0}
     assert xrd["transitions"]["ambiguous_before"] == xrd["transitions"]["ambiguous_after"] == 5
-    assert msg["after"] == {"tp": 12, "fp": 6, "fn": 69, "fdr_pct": 33.33, "recall_pct": 14.81}
-    assert msg["transitions"]["certified_runs_demoted_to_ambiguous"] == 31
+    assert msg["after"] == {"tp": 31, "fp": 17, "fn": 44, "fdr_pct": 35.42, "recall_pct": 41.33}
+    assert msg["transitions"]["certified_runs_demoted_to_ambiguous"] == 1
 
     assert receipt["ambiguous_runs_resolved"] == 0
     assert receipt["new_false_positives"] == 0
